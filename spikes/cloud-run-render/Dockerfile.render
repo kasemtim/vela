@@ -1,0 +1,37 @@
+# Cloud Run render image — delta over the local proof image.
+#
+# Build for amd64 in the cloud build service (see cloudbuild.yaml). A locally
+# built image on Apple Silicon is arm64 and is for dev iteration only — never
+# deploy it (Cloud Run is amd64 and will reject/emulate it).
+#
+# Pin the base by digest in real use: FROM <hyperframes-base>@sha256:<digest>
+# HyperFrames version is pinned per ADR-0001 (e.g. 0.6.79).
+FROM <hyperframes-base>
+
+# --- fonts: Thai + an English fallback, with cache rebuilt ---
+# A missing fallback is the #1 cause of tofu (▯) on mixed Thai/English text.
+COPY fonts/NotoSansThai-Regular.ttf /usr/share/fonts/truetype/noto/
+RUN apt-get update && apt-get install -y --no-install-recommends \
+        tini fontconfig fonts-liberation ca-certificates \
+    && fc-cache -f \
+    && fc-list | grep -i thai \
+    && rm -rf /var/lib/apt/lists/*
+
+# --- non-root ---
+RUN useradd -u 10001 -m vela
+ENV HOME=/home/vela \
+    LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    # Cloud Run has no --shm-size; --disable-dev-shm-usage is mandatory.
+    CHROME_FLAGS="--disable-dev-shm-usage --no-zygote --no-browser-gpu"
+    # Sandbox: add --no-sandbox here ONLY as the documented decision in
+    # ADR-0002 (after the surrounding isolation layers are verified).
+
+COPY render-entry.sh /usr/local/bin/render-entry.sh
+RUN chmod +x /usr/local/bin/render-entry.sh
+
+USER 10001:10001
+
+# tini as PID 1 reaps zombie Chrome and propagates SIGTERM to the process tree
+# (required for hard cancellation; otherwise ffmpeg/Chrome orphan and burn cost).
+ENTRYPOINT ["/usr/bin/tini", "--", "/usr/local/bin/render-entry.sh"]
