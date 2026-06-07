@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <style>
+    @font-face {
+      font-family: "Vela Noto Thai";
+      src: url("./assets/NotoSansThai-Regular.ttf") format("truetype");
+      font-style: normal;
+      font-weight: 100 900;
+      font-display: block;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #07111f;
+      color: #f8fafc;
+      font-family: "Vela Noto Thai", sans-serif;
+    }
+    .stage {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      padding: 120px 80px;
+      background:
+        radial-gradient(circle at 50% 25%, #17466d 0, transparent 38%),
+        linear-gradient(160deg, #07111f, #102a43);
+    }
+    .card {
+      width: 920px;
+      min-height: 760px;
+      padding: 72px 64px;
+      border: 2px solid rgba(255,255,255,.18);
+      border-radius: 48px;
+      background: rgba(8, 23, 39, .82);
+      box-shadow: 0 40px 120px rgba(0,0,0,.42);
+      animation: rise 3s cubic-bezier(.2,.8,.2,1) both;
+    }
+    h1 {
+      margin: 0 0 32px;
+      font-size: 92px;
+      line-height: 1.12;
+      letter-spacing: -1px;
+    }
+    p {
+      margin: 0;
+      font-size: 52px;
+      line-height: 1.48;
+      color: #bae6fd;
+    }
+    .price {
+      margin-top: 56px;
+      font-size: 112px;
+      font-weight: 800;
+      color: #fde68a;
+    }
+    .cta {
+      margin-top: 52px;
+      padding: 28px 36px;
+      border-radius: 999px;
+      background: #22c55e;
+      color: #052e16;
+      font-size: 50px;
+      font-weight: 800;
+      text-align: center;
+    }
+    @keyframes rise {
+      0% { opacity: 0; transform: translateY(90px) scale(.94); }
+      24% { opacity: 1; transform: translateY(0) scale(1); }
+      82% { opacity: 1; transform: translateY(0) scale(1); }
+      100% { opacity: 0; transform: translateY(-55px) scale(.98); }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"
+       data-composition-id="vela-thai-proof"
+       data-width="1080"
+       data-height="1920"
+       data-start="0"
+       data-duration="3">
+    <main id="scene-1" class="stage clip" data-start="0" data-duration="3" data-track-index="0">
+      <section class="card">
+        <h1>ทดสอบภาษาไทย</h1>
+        <p>เก้าอี้เพื่อสุขภาพ รองรับสรีระ นั่งสบายตลอดวัน</p>
+        <div class="price">฿1,290</div>
+        <div class="cta">ดูรายละเอียดสินค้า</div>
+      </section>
+    </main>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["vela-thai-proof"] = {
+      duration: () => 3,
+      totalDuration: () => 3,
+      seek: () => {},
+      pause: () => {},
+      timeScale: () => {}
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vela.local/schemas/submission/1.0.0",
+  "title": "Vela Submission",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "externalReference",
+    "locale",
+    "content",
+    "assets",
+    "video"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "externalReference": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128
+    },
+    "locale": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(?:-[A-Z]{2})?$"
+    },
+    "content": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["goal", "audience", "facts", "callToAction"],
+      "properties": {
+        "goal": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "audience": { "type": "string", "minLength": 1, "maxLength": 1000 },
+        "script": { "type": "string", "maxLength": 12000 },
+        "facts": {
+          "type": "array",
+          "maxItems": 100,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "value", "provenance"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1, "maxLength": 128 },
+              "value": { "type": "string", "minLength": 1, "maxLength": 2000 },
+              "provenance": { "type": "string", "minLength": 1, "maxLength": 2048 },
+              "verifiedAt": { "type": "string", "format": "date-time" }
+            }
+          }
+        },
+        "requiredText": {
+          "type": "array",
+          "maxItems": 30,
+          "items": { "type": "string", "minLength": 1, "maxLength": 1000 }
+        },
+        "forbiddenClaims": {
+          "type": "array",
+          "maxItems": 30,
+          "items": { "type": "string", "minLength": 1, "maxLength": 1000 }
+        },
+        "callToAction": { "type": "string", "minLength": 1, "maxLength": 500 },
+        "disclosure": { "type": "string", "maxLength": 1000 }
+      }
+    },
+    "brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tone": { "type": "string", "maxLength": 500 },
+        "colors": {
+          "type": "array",
+          "maxItems": 12,
+          "items": { "type": "string", "pattern": "^#[0-9A-Fa-f]{6}$" }
+        },
+        "requiredElements": {
+          "type": "array",
+          "maxItems": 20,
+          "items": { "type": "string", "maxLength": 500 }
+        },
+        "forbiddenElements": {
+          "type": "array",
+          "maxItems": 20,
+          "items": { "type": "string", "maxLength": 500 }
+        }
+      }
+    },
+    "assets": {
+      "type": "array",
+      "maxItems": 50,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "role", "uri", "sha256", "mediaType", "provenance"],
+        "properties": {
+          "id": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,128}$" },
+          "role": {
+            "enum": ["image", "video", "audio", "font", "logo", "caption"]
+          },
+          "uri": { "type": "string", "format": "uri", "maxLength": 4096 },
+          "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "mediaType": { "type": "string", "minLength": 3, "maxLength": 128 },
+          "provenance": { "type": "string", "minLength": 1, "maxLength": 2048 },
+          "license": { "type": "string", "maxLength": 1000 }
+        }
+      }
+    },
+    "video": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["profile", "targetDurationSeconds"],
+      "properties": {
+        "profile": { "const": "portrait-h264-v1" },
+        "targetDurationSeconds": {
+          "type": "number",
+          "minimum": 3,
+          "maximum": 30
+        },
+        "approvalRequired": { "type": "boolean", "default": true }
+      }
+    },
+    "callback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url"],
+      "properties": {
+        "url": { "type": "string", "format": "uri", "maxLength": 4096 },
+        "events": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "preview.ready",
+              "review.required",
+              "render.succeeded",
+              "render.failed",
+              "delivery.ready"
+            ]
+          }
+        }
+      }
+    }
+  }
+}
