@@ -1,0 +1,44 @@
+{
+  "schemaVersion": "1.0.0",
+  "externalReference": "campaign-item-123",
+  "locale": "th-TH",
+  "content": {
+    "goal": "แนะนำสินค้าและพาผู้ชมไปยังหน้ารายละเอียด",
+    "audience": "ผู้ใช้งานที่ทำงานหน้าคอมพิวเตอร์เป็นเวลานาน",
+    "facts": [
+      {
+        "id": "price",
+        "value": "฿1,290",
+        "provenance": "catalog:item-123",
+        "verifiedAt": "2026-06-07T07:00:00Z"
+      }
+    ],
+    "requiredText": ["฿1,290"],
+    "forbiddenClaims": ["รักษาอาการปวดหลังได้แน่นอน"],
+    "callToAction": "ดูรายละเอียดสินค้า",
+    "disclosure": "ลิงก์นี้อาจสร้างรายได้ให้ผู้เผยแพร่"
+  },
+  "brand": {
+    "tone": "ชัดเจน เป็นมิตร และไม่กล่าวอ้างเกินจริง",
+    "colors": ["#07111F", "#22C55E"]
+  },
+  "assets": [
+    {
+      "id": "product-image",
+      "role": "image",
+      "uri": "https://assets.example.test/product.png",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "mediaType": "image/png",
+      "provenance": "catalog:item-123:image"
+    }
+  ],
+  "video": {
+    "profile": "portrait-h264-v1",
+    "targetDurationSeconds": 15,
+    "approvalRequired": true
+  },
+  "callback": {
+    "url": "https://producer.example.test/hooks/vela",
+    "events": ["preview.ready", "delivery.ready"]
+  }
+}

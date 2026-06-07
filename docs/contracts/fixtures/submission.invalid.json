@@ -1,0 +1,25 @@
+{
+  "schemaVersion": "1.0.0",
+  "externalReference": "",
+  "locale": "thai",
+  "content": {
+    "goal": "",
+    "audience": "",
+    "facts": [],
+    "callToAction": ""
+  },
+  "assets": [
+    {
+      "id": "../escape",
+      "role": "executable",
+      "uri": "file:///etc/passwd",
+      "sha256": "not-a-digest",
+      "mediaType": "text/javascript",
+      "provenance": ""
+    }
+  ],
+  "video": {
+    "profile": "landscape",
+    "targetDurationSeconds": 120
+  }
+}

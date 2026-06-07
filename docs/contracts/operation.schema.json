@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://vela.local/schemas/operation/1.0.0",
+  "title": "Vela Operation",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "operationId",
+    "kind",
+    "status",
+    "stage",
+    "attempt",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0.0" },
+    "operationId": { "type": "string", "format": "uuid" },
+    "kind": { "enum": ["generation", "validation", "preview", "render", "delivery"] },
+    "status": {
+      "enum": [
+        "queued",
+        "running",
+        "retry_wait",
+        "review_required",
+        "succeeded",
+        "failed",
+        "cancel_requested",
+        "cancelled"
+      ]
+    },
+    "stage": { "type": "string", "minLength": 1, "maxLength": 64 },
+    "attempt": { "type": "integer", "minimum": 1, "maximum": 5 },
+    "progress": { "type": "number", "minimum": 0, "maximum": 1 },
+    "error": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "retryable", "message", "correlationId"],
+      "properties": {
+        "code": { "type": "string", "pattern": "^[A-Z][A-Z0-9_]+$" },
+        "retryable": { "type": "boolean" },
+        "message": { "type": "string", "maxLength": 1000 },
+        "correlationId": { "type": "string", "maxLength": 128 }
+      }
+    },
+    "createdAt": { "type": "string", "format": "date-time" },
+    "updatedAt": { "type": "string", "format": "date-time" }
+  }
+}
