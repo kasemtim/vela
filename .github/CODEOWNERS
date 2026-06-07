@@ -1,0 +1,17 @@
+# Code owners for Vela
+# These owners are requested for review automatically on every pull request.
+# See https://docs.github.com/en/repositories/managing-your-repositories-permissions-and-settings/about-code-owners
+
+# Default owner for everything in the repo
+*       @kasemtim
+
+# Contracts and specs are sensitive — keep the owner explicit
+/docs/contracts/   @kasemtim
+/docs/spec/        @kasemtim
+/docs/adr/         @kasemtim
+
+# Licensing and governance
+/LICENSE                @kasemtim
+/NOTICE                 @kasemtim
+/THIRD_PARTY_LICENSES.md @kasemtim
+/.github/               @kasemtim

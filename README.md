@@ -144,6 +144,12 @@ Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for the
 workflow and the project rules (boundaries, append-only artifacts, provenance,
 and evidence honesty) that keep Vela's guarantees intact.
 
+## Security
+
+Vela treats all generated source and external content as untrusted. To report a
+vulnerability, see [SECURITY.md](SECURITY.md) — please do not open a public
+issue for security problems.
+
 ## License
 
 Vela is licensed under the **Apache License 2.0** — see [LICENSE](LICENSE).
