@@ -138,6 +138,12 @@ Evidence states (`PROVEN` / `DESIGNED` / `BLOCKED`) are tracked in the
 `DESIGNED` or `BLOCKED` claim to `PROVEN` without attached commands,
 environment fingerprint, logs, metrics, and artifact digests.
 
+## Contributing
+
+Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) for the
+workflow and the project rules (boundaries, append-only artifacts, provenance,
+and evidence honesty) that keep Vela's guarantees intact.
+
 ## License
 
 Vela is licensed under the **Apache License 2.0** — see [LICENSE](LICENSE).
