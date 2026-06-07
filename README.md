@@ -87,20 +87,22 @@ Key boundaries:
   replace it without changing submission or workflow contracts.
 
 See [ADR-0001](docs/adr/0001-platform-foundation.md) for the full set of
-foundational decisions.
+foundational decisions, and [ADR-0002](docs/adr/0002-cloud-run-execution.md)
+for the Cloud Run execution model.
 
 ## Repository layout
 
 ```text
 docs/
   adr/          Architecture decision records
-  spec/         Implementation-readiness & master specifications
+  spec/         Implementation-readiness, master spec, cloud-run plan
   contracts/    JSON Schemas (source bundle, creative IR, submission,
                 operation) + fixtures
   evidence/     Proof evidence registry and reports
   research/     Upstream renderer evaluation
 spikes/
-  renderer-local/   Runnable local portrait + Thai render proof
+  renderer-local/    Runnable local portrait + Thai render proof
+  cloud-run-render/  Cloud Run render spike (Slice 0.5) scaffolding
 ```
 
 ## Local renderer proof

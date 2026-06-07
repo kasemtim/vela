@@ -1,0 +1,152 @@
+# ADR-0002: Cloud Run Execution Model
+
+**Status:** Accepted for cloud PoC implementation
+**Supersedes:** none
+**Relates to:** [ADR-0001](0001-platform-foundation.md),
+[Cloud Run plan](../spec/cloud-run-plan.md)
+
+## Context
+
+Vela's renderer executes **untrusted** generated source and is CPU/memory
+intensive. ADR-0001 fixed the trust boundaries and the local Docker proof. We
+now target Google Cloud Run as the production execution surface while keeping
+local Docker as the day-to-day development surface.
+
+Two facts drive this ADR:
+
+1. **Architecture split.** Local development happens on `arm64`; Cloud Run runs
+   on `linux/amd64`. Deterministic headless-browser capture (BeginFrame) and
+   font/codec output can differ across CPU architectures. Evidence produced on
+   `arm64` therefore **does not transfer** to the production surface.
+2. **Async return.** A render cannot be streamed back synchronously. Output is
+   written to object storage and delivered out-of-band.
+
+## Decisions
+
+1. **`linux/amd64` is the source of truth for render correctness.** `arm64`
+   local Docker is a development convenience only. No `arm64` output may be used
+   as production evidence or as a binding preview.
+2. **Images are built for `amd64` in the cloud build service**, not via local
+   emulation. Local `docker build` produces `arm64` images for dev iteration
+   only; never deploy a locally built image.
+3. **Rendering runs as a Cloud Run *Job*, never as a *Service* request.**
+   Render is asynchronous and may exceed request limits. Jobs provide the right
+   timeout/resource envelope.
+4. **Binding preview = first pass of the final render**, executed on the same
+   pinned `amd64` image digest as the final pass. This closes the
+   preview/render gap. See decision 7.
+5. **The container image is pinned by digest (`@sha256:…`), never by tag.**
+   The pinned digest, config fingerprint, seed, and render profile together
+   define reproducibility.
+6. **Signing and promotion happen only in the trusted control plane.** The
+   render identity may *produce bytes* (upload to its own prefix) and *publish a
+   completion claim*; it may **not** mint signed URLs (`signBlob` /
+   `serviceAccountTokenCreator`) or read secrets. The trusted orchestrator
+   verifies the artifact independently, then signs and delivers.
+7. **Two-pass pinned-replay.** Pass 1 renders the binding preview on the pinned
+   digest; on approval an Approval Manifest is signed; pass 2 replays the final
+   render on the *same* pinned digest; a Preview–Final Parity Gate must pass
+   before delivery.
+8. **A completion message is an untrusted claim.** Delivered at-least-once over
+   the event channel, it is never trusted: the orchestrator re-reads the object
+   from storage (pinned by generation), re-checks integrity (crc32c/size), and
+   re-computes parity on the trusted side before promotion.
+9. **Promotion only after verification; cancel wins at the final gate.** A
+   cancelled render is never promoted or delivered, even if a completion message
+   races ahead — the authoritative state is re-checked at delivery time.
+10. **Defer Cloud SQL and Cloud Tasks for the render PoC.** Render is a
+    stateless job (object-store in/out). Use local Postgres in development and
+    the existing event/pub-sub primitive for the outbox; add managed SQL at the
+    integration checkpoint only.
+
+## Service-account model (trust zones)
+
+Identity is the real boundary. Two distinct service accounts:
+
+| Identity | Zone | May | May NOT |
+|---|---|---|---|
+| renderer | untrusted | read its job's input prefix; write its job's output prefix; publish a completion claim | read any secret; sign URLs; impersonate; access other prefixes/buckets; reach external network from the page context |
+| orchestrator | trusted | read secrets (per-secret); trigger jobs; verify artifacts; sign delivery URLs (keyless `signBlob` on itself); subscribe to completions | — |
+
+Rules: secret grants bind **per-secret**, never project-wide. The render job
+must **not** run as a default/broad service account. All resources carry an
+`app=vela` label and a `vela-` name prefix for isolation when co-located with
+other workloads.
+
+## Render profile and flags
+
+- Fixed profile per ADR-0001: 1080×1920, 30 fps, H.264 MP4, `yuv420p`, AAC when
+  audio present, ≤30 s.
+- Container constraints: non-root user, read-only root filesystem, in-memory
+  scratch (counts against the memory limit — size accordingly).
+- Chromium: `--disable-dev-shm-usage` is **mandatory** (there is no
+  `--shm-size` knob on Cloud Run; default `/dev/shm` is ~64 MB and will OOM on a
+  1080×1920 pixmap). An init process (e.g. `tini`) reaps zombie Chrome
+  processes; signals propagate to the whole process tree for hard cancellation.
+- The page context retains "no external network" and "no secrets" from
+  ADR-0001.
+
+### Sandbox decision
+
+The common Cloud Run pattern disables the Chrome sandbox (`--no-sandbox`),
+which the platform's own isolation (managed gVisor-style sandbox; privileged
+mode is never permitted) plus Vela's defense-in-depth (no secrets in the page
+context, no external egress, non-root, read-only mount, static policy that
+strips `eval`/dynamic import/external scripts, walltime kill) are designed to
+contain. Preferred posture: keep the Chrome sandbox via a seccomp profile if it
+is compatible with the platform sandbox; otherwise accepting `--no-sandbox` is
+permitted **only** as an explicit, documented decision once the surrounding
+layers are verified — never as a copied default.
+
+## State machine and error taxonomy
+
+The project state machine gains pinning and parity transitions:
+
+```
+GENERATING (pin env_digest = D, render pass#1)
+  → REVIEW_REQUIRED
+  → [approve + sign Approval Manifest] → APPROVED
+  → [guard: content & D unchanged] → RENDERING
+  → OUTPUT_REVIEW
+  → [parity gate: (A) env match, then (B) pixel SSIM] → COMPLETED (sign + deliver)
+       | env mismatch → FAILED
+       | pixel fail   → REVIEW_REQUIRED
+       | stale content/digest → REVIEW_REQUIRED
+       | completion unverified → RETRY_WAIT → (budget exhausted → human review)
+       | cancel after render  → CANCELLED
+```
+
+New error classes:
+
+| Class | Kind | Terminal state | Notes |
+|---|---|---|---|
+| `ENV_DIGEST_MISMATCH` | terminal + human review | FAILED | structural drift; do not auto-retry (would loop) |
+| `PARITY_FAIL` | human review | REVIEW_REQUIRED | system worked; output failed the visual bar |
+| `APPROVAL_STALE` | human review | REVIEW_REQUIRED | content changed after approval; manifest void |
+| `CANCELLED_AFTER_RENDER` | terminal | CANCELLED | rendered artifact must not be promoted |
+| `COMPLETION_UNVERIFIED` | retryable (bounded) | stays OUTPUT_REVIEW | re-verify within budget; never promote meanwhile |
+
+## Provenance additions (append-only)
+
+Three new record types, each chained with `prev_hash`, written atomically with
+their state transition via the transactional outbox:
+
+- **ApprovalManifestRecord** — `manifest_digest`, `content_hash`,
+  `env_digest`, `preview_artifact_hash`, signer identity, signature, timestamp.
+- **ParityReportRecord** — `env_match`, SSIM scores, thresholds used,
+  `preview_hash`, `final_hash`, verdict, timestamp.
+- **SignedDeliveryRecord** — `final_artifact_hash`, signer = trusted
+  orchestrator, URL TTL (never the raw URL/token), referenced `manifest_digest`,
+  timestamp.
+
+## Consequences
+
+- The cross-architecture parity question becomes a daily-workflow concern, not a
+  one-time gate (dev sees `arm64`, production ships `amd64`).
+- Determinism of pass 2 is make-or-break: a CI test must render the same pinned
+  digest twice and confirm `SSIM = 1.0` (within tolerance) before production.
+- The trust boundary holds even though the renderer runs untrusted source,
+  because production-critical actions (sign, promote, verify parity) live only
+  in the trusted control plane.
+- Cloud SQL/Cloud Tasks are not required to answer the core feasibility
+  question and are deferred.
