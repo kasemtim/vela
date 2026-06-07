@@ -6,11 +6,12 @@
 Vela is a standalone operations platform that turns structured content and
 digital assets into reviewed, verified **9:16 portrait video** outputs.
 
-The project name and public contracts are independent of any upstream content
-system, AI provider, or rendering engine. The LLM provider and rendering
-engine are private adapters that never appear in the public API or domain
-model. [HyperFrames](https://github.com/heygen-com/hyperframes) is currently
-evaluated behind the renderer adapter boundary.
+Vela's public contracts and domain model are deliberately decoupled from any
+*specific* upstream content system, AI provider, or rendering engine — each sits
+behind a private adapter and never appears in the public API or domain model.
+The reference integration evaluates a pluggable rendering engine
+([HyperFrames](https://github.com/heygen-com/hyperframes)) behind the renderer
+adapter boundary; it can be swapped without changing the public contracts.
 
 > **Status:** Vela is at the **local proof-of-concept** stage. The product,
 > architecture, security model, and contracts are defined; cloud validation is
