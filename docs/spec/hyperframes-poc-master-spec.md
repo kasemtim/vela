@@ -1,8 +1,17 @@
 # Hyperframes Affiliate Video PoC - Master Specification
 
-**Status:** Draft for implementation  
+**Status:** HISTORICAL / SUPERSEDED  
 **Date:** 2026-06-07  
 **Decision owner:** TBD
+
+> **Historical document.** This is the original Docker-Compose-era PoC spec from
+> before the project became **Vela** and adopted Cloud Run. It is retained for
+> context only. For the current architecture and decisions see
+> [ADR-0001](../adr/0001-platform-foundation.md),
+> [ADR-0002](../adr/0002-cloud-run-execution.md),
+> [vela-implementation-readiness.md](vela-implementation-readiness.md), and
+> [cloud-run-plan.md](cloud-run-plan.md). Where this file conflicts with those,
+> they win.
 
 ## 1. Objective
 

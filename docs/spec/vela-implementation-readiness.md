@@ -5,6 +5,15 @@
 **Working project name:** Vela  
 **Repository name:** `vela`
 
+> **Authority note.** This document is the product / domain / API / security
+> readiness baseline. For **cloud execution, the renderer integration (fonts,
+> FFmpeg, BeginFrame determinism, sandbox/seccomp posture, Option C base
+> image), and slice sequencing**, the newer
+> [ADR-0002](../adr/0002-cloud-run-execution.md) and
+> [cloud-run-plan.md](cloud-run-plan.md) are authoritative and supersede the
+> cloud-specific details below. Evidence states are owned by
+> [docs/evidence/README.md](../evidence/README.md).
+
 ## 1. Product definition
 
 Vela is an upstream-agnostic operations platform that converts structured
@@ -322,6 +331,13 @@ Generated source and all externally supplied content are untrusted.
 Browser request interception is defense in depth, not the network security
 boundary. Cloud deployment additionally requires VPC egress and IAM evidence.
 
+> **Added by [ADR-0002](../adr/0002-cloud-run-execution.md):** keep the Chrome
+> sandbox + a seccomp profile (no `--no-sandbox`, even in the spike); embed all
+> fonts as woff2 and **block the Google-Fonts network fallback** (fail-hard on a
+> missing weight); and the renderer service account must **not** be able to sign
+> URLs (`iam.serviceAccountTokenCreator`/`signBlob`) or read secrets — signing
+> and promotion live only in the trusted control plane.
+
 ## 11. Output verification
 
 Final publication requires:
@@ -414,18 +430,34 @@ Artifact Registry
 Cloud Logging and Monitoring
 ```
 
+> **Deferred (per [ADR-0002](../adr/0002-cloud-run-execution.md) decision 10).**
+> For the render PoC, **Cloud SQL and Cloud Tasks are deferred** — render is a
+> stateless job (object-store in/out). Use local Postgres in development and the
+> Pub/Sub event primitive for the outbox; enable Cloud SQL only at Integration
+> Checkpoint A. The deterministic render runs **without** the CLI `--docker`
+> flag, keeps the Chrome sandbox (no `--no-sandbox`) under seccomp, embeds
+> fonts (no system/network font fallback), and the renderer identity may not
+> sign URLs or read secrets — see ADR-0002.
+
 The renderer downloads an immutable bundle before browser startup, renders in
 local scratch storage, uploads to an attempt staging prefix, verifies the
 result, and then requests atomic logical promotion.
 
 ## 14. Proof matrix
 
+> Evidence states use the `PROVEN / DESIGNED / BLOCKED` vocabulary defined in
+> [docs/evidence/README.md](../evidence/README.md), which is the authoritative
+> registry — this table mirrors it at a summary level. The cloud Gate-C
+> experiments (Exp1/2/3) are owned by [cloud-run-plan.md](cloud-run-plan.md) §9.
+
 | Proof | Pass criteria | Current state |
 |---|---|---|
-| Upstream adapter | documented APIs pinned and isolated | PROVEN by source inspection |
+| Upstream adapter | documented APIs pinned and isolated | PROVEN (source inspection) |
 | Local portrait render | playable 1080x1920 30 fps MP4 | PROVEN |
-| Thai typography | no missing glyph or clipping in fixture matrix | PARTIALLY PROVEN |
-| Determinism | five runs within declared frame threshold | ACCEPT WITH LIMITS on ARM |
+| Thai typography | no missing glyph or clipping in fixture matrix | DESIGNED (one fixture PROVEN; fixture matrix pending) |
+| Determinism — screenshot fallback (arm64) | sampled frames stable across 5 runs | ACCEPT_WITH_LIMITS (2.5 s frame split; system Chromium 148, not BeginFrame) |
+| Determinism — local BeginFrame (Slice 0.25, arm64) | the previously-splitting frame collapses to one variant, N≥5, capture_mode==beginframe | DESIGNED (zero datapoints) |
+| Determinism — linux/amd64 BeginFrame | per the cloud-run-plan oracle | BLOCKED (needs GCP) |
 | Preview parity | paired timecodes within threshold | DESIGNED |
 | Static source policy | malicious corpus rejected | DESIGNED |
 | Runtime isolation | no secret/file/network access | DESIGNED |
@@ -491,12 +523,32 @@ runbooks, rollback, disaster recovery, and an approved cost ceiling.
 
 ## 16. Implementation order
 
+> **Sequencing authority:** [cloud-run-plan.md](cloud-run-plan.md) §10 owns the
+> current slice ordering, which inserts **Slice 0.25** and **Slice 0.5** below
+> before Slice 1.
+
 ### Slice 0: Proof harness
 
 - Pin renderer version and image lineage.
 - Run local portrait fixture.
 - Add output verifier and environment fingerprint.
 - Add Thai stress and malicious fixtures.
+
+(Status: PROVEN 2026-06-07 on arm64 via the screenshot-fallback path — see
+[local-renderer-proof](../evidence/local-renderer-proof-2026-06-07.md).)
+
+### Slice 0.25: Local BeginFrame re-run (arm64, free)
+
+- Re-render the Slice 0 scene on the BeginFrame path (`chrome-headless-shell`,
+  `deviceScaleFactor = 1`, `--workers 1`, N≥5, gated on
+  `capture_mode == beginframe`) to get the first real determinism datapoint
+  before any cloud spend. Scope: proves arm64 BeginFrame determinism only — not
+  amd64 exactness or Cloud Run parity.
+
+### Slice 0.5: Cloud smoke test (amd64)
+
+- Build the amd64 image in the cloud build service, run the fixture as a Cloud
+  Run Job, return the MP4, and produce the determinism verdict.
 
 ### Slice 1: Contracts and domain
 

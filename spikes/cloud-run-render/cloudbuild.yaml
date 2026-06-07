@@ -4,6 +4,10 @@
 # native image identical to the runtime — no local QEMU emulation (which is slow
 # and can mis-render fonts/Chromium). Never push a locally built arm64 image.
 #
+# The :latest / :$SHORT_SHA tags below are convenience handles only. Per ADR-0002
+# the Cloud Run Job is DEPLOYED by immutable @sha256 digest, never by tag —
+# smoke-cloud.sh resolves the digest from the pushed image before deploying.
+#
 # Substitutions are passed at submit time; do NOT hardcode real values here.
 #   _AR_HOST   e.g. <REGION>-docker.pkg.dev
 #   _PROJECT   <PROJECT_ID>

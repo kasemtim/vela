@@ -11,6 +11,11 @@
 # capture, cancel-flag polling, done.marker idempotency) is described in
 # docs/spec/cloud-run-plan.md §6–§7 and is intentionally not all implemented
 # here — keep this throwaway.
+#
+# NOT yet enforced here (required before a run counts as determinism evidence —
+# see spikes/cloud-run-render/EVIDENCE.md): set deviceScaleFactor = 1, verify
+# capture_mode == beginframe (a screenshot-fallback run is VOID), and assert the
+# full output profile incl. pix_fmt == yuv420p (this spike checks width/height).
 set -euo pipefail
 
 WORK=/tmp/vela

@@ -174,7 +174,8 @@ decisions, not assumptions.
   Puppeteer, which would otherwise download an unpinned Chromium. The browser is
   provisioned explicitly instead (next point).
 - **Chrome is pinned by the renderer.** The renderer pins a specific
-  `chrome-headless-shell` build and installs it via `@puppeteer/browsers`; it is
+  `chrome-headless-shell` build (currently `131.0.6778.85`) and installs it via
+  `@puppeteer/browsers`; it is
   not "latest". Pinning the renderer version transitively pins the browser. We
   capture the resolved browser build id + checksum in the fingerprint, and may
   point at a prebuilt binary via the documented browser-path env var.

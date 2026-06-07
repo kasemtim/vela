@@ -46,6 +46,12 @@ Referencing `Noto Sans Thai` by family name caused the compiler to fetch Google
 Fonts. The proof was changed to bundle `NotoSansThai-Regular.ttf` and load it
 through a local `@font-face`. The successful runs did not require a remote font.
 
+> Note: `Noto Sans Thai` was the font used in *this* proof only. The font chosen
+> for the render pipeline is **IBM Plex Sans Thai + IBM Plex Sans** (embedded
+> woff2) — see [ADR-0002](../adr/0002-cloud-run-execution.md). This
+> Google-Fonts-fetch observation is the empirical origin of the later
+> "embed every weight, block egress, fail-hard" requirement.
+
 Font SHA-256:
 
 ```text

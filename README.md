@@ -158,6 +158,8 @@ issue for security problems.
 Vela is licensed under the **Apache License 2.0** — see [LICENSE](LICENSE).
 
 This repository references and bundles third-party works (HyperFrames under
-Apache-2.0; the Noto Sans Thai font under the SIL Open Font License 1.1). Full
-attribution is in [NOTICE](NOTICE) and
-[THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+Apache-2.0; fonts under the SIL Open Font License 1.1 — **Noto Sans Thai** is
+bundled for the historical 2026-06-07 local render proof, while **IBM Plex Sans
+Thai + IBM Plex Sans** are the fonts chosen for the render pipeline per
+[ADR-0002](docs/adr/0002-cloud-run-execution.md)). Full attribution is in
+[NOTICE](NOTICE) and [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
