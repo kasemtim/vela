@@ -3,7 +3,7 @@
 **Status:** Ready for local PoC implementation; cloud validation pending  
 **Date:** 2026-06-07  
 **Working project name:** Vela  
-**Repository name:** `vela-video-platform`
+**Repository name:** `vela`
 
 ## 1. Product definition
 
