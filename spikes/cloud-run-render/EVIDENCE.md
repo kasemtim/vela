@@ -57,9 +57,14 @@ determinism experiment (Exp3) and never adjusted after seeing the run they judge
   "arch": "amd64",                             // re-measured on amd64, never borrowed from arm64
   "os": "...", "kernel": "...",
   "container_image_digest": "sha256:...",      // the image actually run, not a tag
-  "renderer_version": "...",
-  "ffmpeg_version": "...", "encoder_build_flags": "...",
+  "renderer_version": "...",                   // pin exact; transitively pins chrome
+  "chrome_headless_shell_build": "...",        // resolved build id + checksum
+  "ffmpeg_version": "...", "libx264_version": "...", "encoder_build_flags": "...",
+  "capture_mode": "beginframe",                // MUST be "beginframe"; "screenshot" = non-deterministic = VOID
+  "device_scale_factor": 1,                    // MUST be <= 1 or BeginFrame disables
+  "workers": 1,                                // determinism baseline
   "font_lib_version": "freetype/harfbuzz ...", "font_files_digest": "sha256:...",
+  "fonts_embedded": true, "google_fonts_fallback_used": false,  // true = egress + non-determinism = VOID
   "cloud_run_revision": "...", "cpu_platform": "...", "vcpu": 0, "memory_limit": "...",
 
   "seed": "...", "tz": "...", "locale": "...", "lang": "...",
@@ -73,6 +78,18 @@ determinism experiment (Exp3) and never adjusted after seeing the run they judge
   "qa_oracle_result": { "container": "pass", "codec": "pass", "...": "..." }  // per-check, not aggregate
 }
 ```
+
+## Renderer-specific gates (verify every run; failure ⇒ VOID, not just fail)
+
+- `capture_mode == "beginframe"` — if it fell back to screenshot, the run is
+  non-deterministic; do not use it as a determinism data point.
+- `device_scale_factor == 1` and `--workers 1` for the determinism baseline.
+- `google_fonts_fallback_used == false` and no network egress occurred — a
+  network-fetched font breaks both the "no external network" invariant and
+  determinism. Bundle all weights; fail-hard on a missing font.
+- `ffmpeg_version` + `libx264_version` + encode args recorded and unchanged
+  across the runs being compared (a different libx264 build changes bytes).
+- `chrome_headless_shell_build` identical across compared runs.
 
 **Retention (both required):** heavy artifacts (output MP4, sampled-frame PNGs,
 raw logs, `fingerprint.json`) to the evidence bucket at

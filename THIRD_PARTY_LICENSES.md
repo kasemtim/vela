@@ -39,5 +39,34 @@ under Apache-2.0 (see [LICENSE](LICENSE)).
 
 ---
 
+## Render image components (planned — Cloud Run render base)
+
+The Cloud Run render base image (see [ADR-0002](docs/adr/0002-cloud-run-execution.md))
+will bundle the following. When that image is built and **distributed** (pushed
+to a registry), each component's notice obligations apply. A
+`THIRD_PARTY_NOTICES` file generated from the lockfile + binary manifest must
+ship inside the image, and a CI gate should block a push that lacks it.
+
+| Component | License | Obligation when distributed |
+|---|---|---|
+| HyperFrames (npm) | Apache-2.0 | retain LICENSE + propagate upstream NOTICE |
+| chrome-headless-shell / Chromium | BSD-style + many bundled third-party licenses | ship the full Chromium credits/license bundle, not just "BSD" |
+| **FFmpeg + libx264** | **GPL** (libx264 is GPLv2+) | ship GPL/LGPL license text **and** a written offer for the corresponding source (≥3 years) or the source itself, plus a build-provenance manifest (versions, commits, configure flags, checksums) |
+| IBM Plex Sans Thai, IBM Plex Sans | SIL OFL-1.1 | retain copyright + license; not sold standalone |
+| Inter (renderer default, fallback) | SIL OFL-1.1 | retain copyright + license |
+| Node.js | MIT-style + bundled (V8, OpenSSL, libuv, …) | retain license bundle |
+
+**FFmpeg/GPL note:** Vela invokes `ffmpeg` as a **separate process (exec), not
+linked**, so Vela's own source is **not** subject to the GPL. The GPL obligation
+attaches only to the distributed `ffmpeg` binary and is triggered only by
+**distribution to third parties** — internal use within a private registry does
+not trigger the source-offer requirement. The owner has accepted GPL `libx264`
+for the internal PoC; licensing (and the separate H.264 / MPEG-LA *patent*
+question) must be revisited before any external distribution. Use a pinned
+static FFmpeg build with a recorded checksum and mirror its corresponding
+source.
+
+---
+
 If you add, remove, or change a third-party dependency, update this file and
 [NOTICE](NOTICE) in the same change.
