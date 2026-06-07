@@ -4,9 +4,12 @@
 # built image on Apple Silicon is arm64 and is for dev iteration only — never
 # deploy it (Cloud Run is amd64 and will reject/emulate it).
 #
-# Pin the base by digest in real use: FROM <hyperframes-base>@sha256:<digest>
-# HyperFrames version is pinned per ADR-0001 (e.g. <HYPERFRAMES_VERSION>).
-FROM <hyperframes-base>
+# Base-image strategy "Option C" (ADR-0002): the upstream renderer is built
+# ONCE for amd64, pushed to the registry, and pinned here by DIGEST (never a
+# tag). This delta only layers fonts/init/flags on top, so a spike rebuild is
+# fast and a failure points at our delta, not the renderer build.
+#   FROM <REGION>-docker.pkg.dev/<PROJECT_ID>/<AR_REPO>/upstream-renderer@sha256:<digest>
+FROM <upstream-renderer-base>@sha256:<digest>
 
 # --- fonts: Thai + an English fallback, with cache rebuilt ---
 # A missing fallback is the #1 cause of tofu (▯) on mixed Thai/English text.
@@ -24,8 +27,11 @@ ENV HOME=/home/vela \
     LC_ALL=C.UTF-8 \
     # Cloud Run has no --shm-size; --disable-dev-shm-usage is mandatory.
     CHROME_FLAGS="--disable-dev-shm-usage --no-zygote --no-browser-gpu"
-    # Sandbox: add --no-sandbox here ONLY as the documented decision in
-    # ADR-0002 (after the surrounding isolation layers are verified).
+    # Sandbox (ADR-0002): KEEP the Chrome sandbox — do NOT add --no-sandbox.
+    # The renderer runs untrusted source; the in-process sandbox is the
+    # innermost layer. Apply a seccomp profile at the runtime. First spike step:
+    # verify the runtime permits the Chrome sandbox / a custom seccomp profile;
+    # if not, escalate — never silently fall back to --no-sandbox.
 
 COPY render-entry.sh /usr/local/bin/render-entry.sh
 RUN chmod +x /usr/local/bin/render-entry.sh

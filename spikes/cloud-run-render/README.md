@@ -57,6 +57,20 @@ PASS when `ffprobe` reports `1080x1920 / h264 / 30/1` for the returned file.
 
 - Build for `amd64` in the cloud build service — never deploy a locally built
   `arm64` image.
+- **Base image: Option C** — build the upstream renderer once for `amd64`, push
+  it to the registry, and pin it by digest in the `FROM` line. This delta only
+  layers fonts/init/flags on top.
+- **Sandbox: keep the Chrome sandbox + seccomp; do NOT use `--no-sandbox`.** The
+  first spike step is to verify the runtime permits the sandbox / a custom
+  seccomp profile; if it does not, escalate (see ADR-0002) — do not silently
+  fall back.
 - The render service account has object access to its prefixes only and
   **no secret access and no signing capability**. Signing/delivery happen in the
   trusted control plane, not in this job.
+
+## Before the first run counts as evidence
+
+A passing smoke run only proves the pipeline is **runnable** on `amd64` and that
+one output is valid — it is **not** determinism, cross-arch, or round-trip
+proof. Before any run is treated as evidence, the pass/fail thresholds and the
+`fingerprint.json` schema must be locked — see [EVIDENCE.md](EVIDENCE.md).
