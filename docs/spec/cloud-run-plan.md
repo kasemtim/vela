@@ -24,6 +24,17 @@ a **verified, deterministic** video on `linux/amd64` whose preview matches what
 ships. The remaining risk is determinism/parity on `amd64`, because the current
 proof is `arm64` and does not transfer.
 
+**Already proven (baseline).** A local Docker render was demonstrated on
+2026-06-07 (see [`spikes/cloud-run-render/EVIDENCE.md`](../../spikes/cloud-run-render/EVIDENCE.md)):
+the pipeline produced a valid portrait Thai MP4 end-to-end. That proof used
+**system Chromium 148 with the screenshot-capture fallback path**, on `arm64`.
+So basic rendering is *not* the open question. What remains **open and at
+zero datapoints** is (a) **BeginFrame determinism** — the plan pins
+`chrome-headless-shell` 131 and depends on the BeginFrame capture path, which
+the 2026-06-07 proof never exercised — and (b) **portability** of any
+determinism result to `amd64` / Cloud Run. Determinism is therefore
+**DESIGNED, not PROVEN**.
+
 ## 2. Dual-track development model
 
 | Track | Surface | Purpose | Authority |
@@ -214,7 +225,8 @@ or fingerprint is missing auto-downgrades to `DESIGNED`.
 
 ```
 Slice 0    Proof harness (arm64 local)              done
-Slice 0.5  CLOUD SMOKE TEST (amd64, cloud build)    ← pulled up; runnable now
+Slice 0.25 LOCAL BEGINFRAME RE-RUN (arm64, free)    ← cheapest next step
+Slice 0.5  CLOUD SMOKE TEST (amd64, cloud build)    ← then this
    ↓ DECISION GATE: determinism contract (amd64-only vs cross-arch parity)
 Slice 1–4  Contracts / intake / IR / validation     local (+ local Postgres)
 Slice 5    Render + output QA                        local Docker == cloud image
@@ -223,9 +235,21 @@ Slice 6–7  Console + delivery                        local + short cloud check
 Slice 8    Cloud validation                          reduced to hardening
 ```
 
-**This week (the one thing):** run Slice 0.5 — build an `amd64` image in the
-cloud build service, run the existing portrait + Thai fixture as a Cloud Run
-Job, return the MP4, and produce a determinism verdict
+**This week (the cheapest next step):** run **Slice 0.25** first — a *free*
+local `arm64` re-run on the BeginFrame path to get a real determinism
+datapoint before spending any cloud budget. Re-render the same scene used in
+the 2026-06-07 proof (including the 2.5 s frame that previously split), this
+time with `chrome-headless-shell` + BeginFrame + `deviceScaleFactor = 1` +
+`--workers 1`; do **N ≥ 5** runs; gate every run on `capture_mode == beginframe`
+(a screenshot-fallback run is VOID). **Pass** = the 2.5 s frame collapses to a
+single variant across all runs (or meets the pre-agreed PSNR/SSIM bar).
+**Scope (hard limit):** a local `arm64` BeginFrame result does **not** prove
+`amd64` exactness or Cloud Run parity — it only proves the BeginFrame path is
+deterministic on `arm64`.
+
+**Then run Slice 0.5** — build an `amd64` image in the cloud build service, run
+the existing portrait + Thai fixture as a Cloud Run Job, return the MP4, and
+produce a determinism verdict
 (bit-identical / perceptually-identical / unacceptable).
 
 ## 11. Renderer integration (resolved from source inspection)

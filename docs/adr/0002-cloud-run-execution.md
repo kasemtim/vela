@@ -12,6 +12,15 @@ intensive. ADR-0001 fixed the trust boundaries and the local Docker proof. We
 now target Google Cloud Run as the production execution surface while keeping
 local Docker as the day-to-day development surface.
 
+Note on the prior local proof: the 2026-06-07 local Docker render
+(see [`spikes/cloud-run-render/EVIDENCE.md`](../../spikes/cloud-run-render/EVIDENCE.md))
+used **system Chromium 148 with the screenshot-capture fallback path**, *not*
+the BeginFrame path. BeginFrame determinism is therefore **unproven**, and the
+version pin to `chrome-headless-shell` 131 is an **intentional path change**:
+ARM development selected the system Chromium 148 that was available, whereas the
+plan pins `chrome-headless-shell` 131 specifically to obtain the deterministic
+BeginFrame capture path.
+
 Two facts drive this ADR:
 
 1. **Architecture split.** Local development happens on `arm64`; Cloud Run runs

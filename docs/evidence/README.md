@@ -14,7 +14,8 @@ Evidence states:
 | Local portrait Thai render | PROVEN | Implementation |
 | Output profile verification | PROVEN | Implementation |
 | Submission contract valid/invalid fixtures | PROVEN | Implementation |
-| Local sampled-frame determinism | ACCEPT_WITH_LIMITS | Implementation |
+| Local sampled-frame determinism (screenshot fallback, not BeginFrame) | ACCEPT_WITH_LIMITS | Implementation |
+| Local BeginFrame determinism (Slice 0.25, arm64) | DESIGNED | Implementation |
 | Determinism on linux/amd64 BeginFrame | BLOCKED | Cloud |
 | Non-root renderer | DESIGNED | Implementation |
 | Page network denial | DESIGNED | Implementation |
