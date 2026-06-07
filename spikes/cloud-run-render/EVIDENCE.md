@@ -9,12 +9,23 @@ determinism experiment (Exp3) and never adjusted after seeing the run they judge
 
 | Run | Proves | Does NOT prove |
 |---|---|---|
+| Slice 0.25 (local BeginFrame, arm64) | BeginFrame path is deterministic on `arm64` (N≥5, the 2.5 s frame collapses to one variant) | `amd64` exactness, Cloud Run parity |
 | Smoke / Exp1 | pipeline runnable end-to-end on `amd64`; one valid output | determinism, cross-arch parity, Thai correctness across runs |
 | Exp2 | the output passes the full QA oracle on `amd64` | determinism |
 | Exp3 | determinism on `amd64` (5/5 identical under pinned inputs) | cross-arch parity (separate comparison) |
 
 > A passing smoke run **feels** like winning. It only unlocks the right to start
 > collecting real evidence. Determinism stays `DESIGNED` until Exp3 passes.
+
+> **Disclaimer (read first).** **All determinism numbers recorded so far come
+> from the screenshot-fallback path**, including the 2026-06-07 local proof
+> (system Chromium 148, `arm64`) where the Google-Fonts→bundled-font finding was
+> first discovered. **BeginFrame determinism is DESIGNED, not PROVEN — zero
+> datapoints.** Slice 0.25 (local `arm64` BeginFrame, `chrome-headless-shell`
+> 131, `deviceScaleFactor = 1`, `--workers 1`, N≥5, gated on
+> `capture_mode == beginframe`) exists to produce the *first* BeginFrame
+> datapoint cheaply; a passing Slice 0.25 still does **not** prove `amd64`
+> exactness or Cloud Run parity.
 
 ## MUST pre-declare now (pass/fail gates)
 
