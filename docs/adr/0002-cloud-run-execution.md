@@ -151,6 +151,62 @@ their state transition via the transactional outbox:
   orchestrator, URL TTL (never the raw URL/token), referenced `manifest_digest`,
   timestamp.
 
+## Renderer integration decisions (from source inspection)
+
+Confirmed by reading the upstream renderer's source/docs; these are accepted
+decisions, not assumptions.
+
+- **Acquire via npm, not a repo clone.** The renderer is a public npm package;
+  the repo carries large Git-LFS test baselines that we do not want. The
+  Option C base image installs it with `npm ci` from a committed lockfile at an
+  **exact** version; a full clone is not used. Read the upstream source on an
+  ephemeral dev checkout only (never in the build context).
+- **`PUPPETEER_SKIP_DOWNLOAD=1`** during install — the renderer depends on
+  Puppeteer, which would otherwise download an unpinned Chromium. The browser is
+  provisioned explicitly instead (next point).
+- **Chrome is pinned by the renderer.** The renderer pins a specific
+  `chrome-headless-shell` build and installs it via `@puppeteer/browsers`; it is
+  not "latest". Pinning the renderer version transitively pins the browser. We
+  capture the resolved browser build id + checksum in the fingerprint, and may
+  point at a prebuilt binary via the documented browser-path env var.
+- **Deterministic capture (BeginFrame) is automatic — no `--docker`.** The
+  renderer uses CDP `HeadlessExperimental.beginFrame` when, and only when:
+  running on Linux, `chrome-headless-shell` is present, `deviceScaleFactor <= 1`,
+  and screenshot capture is not forced. Our container meets all four **without**
+  the CLI `--docker` flag (which would spawn docker-in-docker and is unusable in
+  a Cloud Run Job). We therefore run the renderer directly in-container, keep
+  `deviceScaleFactor = 1`, and **verify the active capture mode is `beginframe`
+  in logs on every run** — the fallback (timer/rAF screenshot) is
+  non-deterministic and must never be accepted silently.
+- **FFmpeg / H.264 = libx264 (GPL), accepted.** The deterministic software
+  H.264 path shells out to `ffmpeg -c:v libx264` (`yuv420p`); Cloud Run has no
+  GPU so hardware encoders do not apply, and the output profile is fixed to
+  H.264 (ADR-0001). We **accept a GPL FFmpeg build**: Vela execs `ffmpeg` as a
+  separate process (not linked), so Vela's own code is unaffected by the GPL.
+  The GPL obligation attaches only to the distributed `ffmpeg` binary and only
+  bites on **distribution to third parties** — internal use within a private
+  registry does not trigger the source-offer requirement. Before any external
+  distribution, ship the GPL/LGPL license text, a written offer for the
+  corresponding source (≥3 years) or the source itself, and a provenance
+  manifest. Use a **pinned static FFmpeg build with a recorded checksum** (not
+  `apt`, whose version drifts and breaks byte-determinism), and record the
+  `ffmpeg` + `libx264` versions in the fingerprint. A CI gate should block any
+  image push that lacks the license text + source manifest. (Owner has signed
+  off on GPL for the internal PoC; revisit before external distribution.
+  H.264 *patent* licensing — MPEG-LA — is separate from the GPL question and is
+  a pre-production legal item.)
+- **Fonts are embedded, never system, and must not reach the network.** The
+  deterministic path embeds `@font-face` woff2 (base64) and deliberately avoids
+  host system fonts. It has a **Google Fonts fallback that fetches missing
+  weights at render time** — this would violate the renderer's "no external
+  network" invariant *and* determinism. Therefore: bundle **every** weight used
+  (the chosen fonts ship as npm/woff2), block egress, and **fail-hard** if a
+  font/weight is missing — never allow the network fallback.
+- **Fonts chosen:** IBM Plex Sans Thai + IBM Plex Sans (weights 400 and 700,
+  SIL OFL-1.1), embedded as woff2; the renderer's default Latin (Inter) remains
+  only as a stack fallback. Locked before the first determinism baseline (a font
+  change is a pixel change).
+
 ## Consequences
 
 - The cross-architecture parity question becomes a daily-workflow concern, not a

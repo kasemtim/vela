@@ -228,15 +228,39 @@ cloud build service, run the existing portrait + Thai fixture as a Cloud Run
 Job, return the MP4, and produce a determinism verdict
 (bit-identical / perceptually-identical / unacceptable).
 
-## 11. Decision points the owner must make
+## 11. Renderer integration (resolved from source inspection)
 
-1. **Determinism contract** — `amd64`-only reproducibility, or cross-arch
-   parity with `arm64`? Decide after Slice 0.5; it dictates whether output QA
-   uses a perceptual/structural oracle (recommended) or byte equality.
-2. **Source-of-truth architecture** — recommend making `amd64`-cloud canonical
-   and `arm64` a dev convenience.
-3. **Sandbox posture** — seccomp-preserved Chrome sandbox vs documented
-   `--no-sandbox`; decide before the render slice, not at the end.
-4. **Managed SQL timing** — recommend enabling at Integration Checkpoint A.
-5. **Co-tenancy** — keep Vela isolated (separate SA, buckets, registry repo,
-   `vela-` prefix) when sharing a project with other workloads.
+See [ADR-0002 → Renderer integration decisions](../adr/0002-cloud-run-execution.md#renderer-integration-decisions-from-source-inspection)
+for the authoritative list. Summary:
+
+- **Acquire via npm `npm ci` at an exact version** (no repo clone);
+  `PUPPETEER_SKIP_DOWNLOAD=1`; provision `chrome-headless-shell` explicitly
+  (the renderer pins its build — reproducible).
+- **BeginFrame determinism is automatic** on Linux + `chrome-headless-shell` +
+  `deviceScaleFactor = 1` + not-forced-screenshot — run the renderer directly,
+  **without `--docker`**; verify `capture mode == beginframe` every run;
+  baseline at `--workers 1`.
+- **FFmpeg `libx264` (GPL) accepted** (exec-not-link; obligation bites only on
+  external distribution). Pin a static FFmpeg by checksum; record
+  `ffmpeg`/`libx264` versions in the fingerprint.
+- **Fonts: IBM Plex Sans Thai + IBM Plex Sans (400/700, OFL), embedded woff2;**
+  bundle every weight, block egress, fail-hard — never use the renderer's
+  Google-Fonts network fallback.
+
+## 12. Decision points
+
+Resolved:
+- ✅ **Sandbox posture** — keep the Chrome sandbox + seccomp; no `--no-sandbox`
+  (verify it works on the runtime first; escalate, don't fall back).
+- ✅ **Font** — IBM Plex Sans Thai + IBM Plex Sans (locked before baseline).
+- ✅ **FFmpeg/H.264** — accept GPL `libx264` for the internal PoC.
+
+Still open:
+- **Determinism contract** — `amd64`-only reproducibility vs cross-arch parity
+  with `arm64`. Decide **after** Slice 0.5 data; dictates perceptual/structural
+  vs byte-equality oracle. (Recommend `amd64`-cloud canonical, `arm64` dev-only.)
+- **Managed SQL timing** — enable at Integration Checkpoint A.
+- **Co-tenancy** — keep Vela isolated (separate SA, buckets, registry repo,
+  `vela-` prefix) when sharing a project.
+- **Pre-production legal** — GPL written-offer wording + H.264 (MPEG-LA) patent
+  stance; revisit before any external distribution.
