@@ -21,7 +21,7 @@ experiments in the plan (§9) with retained fingerprints.
 
 | File | Purpose |
 |---|---|
-| `Dockerfile.render` | delta over the local proof image: fonts (+English fallback), `tini`, non-root, Cloud-Run-safe Chrome flags, `LANG` |
+| `Dockerfile.render` | delta over the base: IBM Plex woff2 (embedded, not system fonts), `tini`, non-root, Cloud-Run-safe Chrome flags (`--disable-dev-shm-usage --disable-gpu`, no `--no-sandbox`), `LANG` |
 | `render-entry.sh` | one entrypoint; switches local vs cloud by `VELA_MODE` |
 | `cloudbuild.yaml` | build a native `amd64` image in the cloud build service |
 | `smoke-cloud.sh` | end-to-end: build → upload fixture → deploy/execute Job → verify MP4 |

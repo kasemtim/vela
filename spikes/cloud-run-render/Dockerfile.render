@@ -6,18 +6,26 @@
 #
 # Base-image strategy "Option C" (ADR-0002): the upstream renderer is built
 # ONCE for amd64, pushed to the registry, and pinned here by DIGEST (never a
-# tag). This delta only layers fonts/init/flags on top, so a spike rebuild is
-# fast and a failure points at our delta, not the renderer build.
+# tag). The base is responsible for installing the renderer reproducibly —
+# `npm ci` at an exact version with PUPPETEER_SKIP_DOWNLOAD=1, then
+# `npx hyperframes browser ensure` to provision the pinned chrome-headless-shell
+# (131.x), plus a PINNED STATIC ffmpeg (recorded checksum, NOT apt — apt drifts
+# and breaks byte-determinism). This delta only layers fonts/init/flags on top,
+# so a spike rebuild is fast and a failure points at our delta, not the renderer.
 #   FROM <REGION>-docker.pkg.dev/<PROJECT_ID>/<AR_REPO>/upstream-renderer@sha256:<digest>
 FROM <upstream-renderer-base>@sha256:<digest>
 
-# --- fonts: Thai + an English fallback, with cache rebuilt ---
-# A missing fallback is the #1 cause of tofu (▯) on mixed Thai/English text.
-COPY fonts/NotoSansThai-Regular.ttf /usr/share/fonts/truetype/noto/
+# --- fonts: IBM Plex Sans Thai + IBM Plex Sans, EMBEDDED woff2 (ADR-0002) ---
+# The deterministic renderer embeds @font-face woff2 and AVOIDS system fonts; it
+# also has a Google-Fonts network fallback that we MUST block. So we place the
+# woff2 files where the render bundle references them for @font-face embedding
+# (NOT in the system font dir), bundle EVERY weight used (400 + 700), and
+# fail-hard if a weight is missing — never fall back to system fonts or network.
+#   (woff2 sourced from @fontsource/ibm-plex-sans-thai + @fontsource/ibm-plex-sans;
+#    added at coding time. Placeholder path below — point it at the bundle's font dir.)
+COPY fonts/ibm-plex/*.woff2 /opt/vela/fonts/
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        tini fontconfig fonts-liberation ca-certificates \
-    && fc-cache -f \
-    && fc-list | grep -i thai \
+        tini ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
 # --- non-root ---
@@ -26,7 +34,9 @@ ENV HOME=/home/vela \
     LANG=C.UTF-8 \
     LC_ALL=C.UTF-8 \
     # Cloud Run has no --shm-size; --disable-dev-shm-usage is mandatory.
-    CHROME_FLAGS="--disable-dev-shm-usage --no-zygote --no-browser-gpu"
+    # --disable-gpu (not "--no-browser-gpu", which is not a real flag).
+    # Do NOT add any flag that forces screenshot capture — BeginFrame must stay on.
+    CHROME_FLAGS="--disable-dev-shm-usage --no-zygote --disable-gpu"
     # Sandbox (ADR-0002): KEEP the Chrome sandbox — do NOT add --no-sandbox.
     # The renderer runs untrusted source; the in-process sandbox is the
     # innermost layer. Apply a seccomp profile at the runtime. First spike step:

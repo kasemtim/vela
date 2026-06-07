@@ -35,10 +35,16 @@ gcloud builds submit \
 echo "==> 2. upload the fixture to the inbox"
 gcloud storage cp -r "${FIXTURE_DIR}"/* "${B}/inbox/${RUN_ID}/project/"
 
+echo "==> 2b. resolve the immutable digest (ADR-0002: deploy by @sha256, never a tag)"
+IMAGE_DIGEST="$(gcloud artifacts docker images describe "${IMAGE}" \
+  --project="${PROJECT_ID}" --format='value(image_summary.digest)')"
+IMAGE_PINNED="${AR_HOST}/${PROJECT_ID}/${AR_REPO}/render@${IMAGE_DIGEST}"
+echo "    pinned: ${IMAGE_PINNED}"   # record this digest in fingerprint.json
+
 echo "==> 3. (re)deploy the Cloud Run Job with the render SA (no secrets, no signing)"
 gcloud run jobs deploy "${JOB}" \
   --project="${PROJECT_ID}" --region="${REGION}" \
-  --image="${IMAGE}" \
+  --image="${IMAGE_PINNED}" \
   --service-account="${RENDER_SA}" \
   --cpu=4 --memory=8Gi \
   --task-timeout=600 --max-retries=0 \
