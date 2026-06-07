@@ -28,7 +28,11 @@ Two facts drive this ADR:
    as production evidence or as a binding preview.
 2. **Images are built for `amd64` in the cloud build service**, not via local
    emulation. Local `docker build` produces `arm64` images for dev iteration
-   only; never deploy a locally built image.
+   only; never deploy a locally built image. The render image is layered as a
+   thin delta over a **pre-built upstream renderer base pinned by digest**
+   (`FROM …@sha256:…`) that is built once and pushed to the registry (the
+   "Option C" base-image strategy) — this decouples "can the upstream renderer
+   build" from "does our cloud delta (fonts/flags/init/non-root) work".
 3. **Rendering runs as a Cloud Run *Job*, never as a *Service* request.**
    Render is asynchronous and may exceed request limits. Jobs provide the right
    timeout/resource envelope.
@@ -88,15 +92,23 @@ other workloads.
 
 ### Sandbox decision
 
-The common Cloud Run pattern disables the Chrome sandbox (`--no-sandbox`),
-which the platform's own isolation (managed gVisor-style sandbox; privileged
-mode is never permitted) plus Vela's defense-in-depth (no secrets in the page
-context, no external egress, non-root, read-only mount, static policy that
-strips `eval`/dynamic import/external scripts, walltime kill) are designed to
-contain. Preferred posture: keep the Chrome sandbox via a seccomp profile if it
-is compatible with the platform sandbox; otherwise accepting `--no-sandbox` is
-permitted **only** as an explicit, documented decision once the surrounding
-layers are verified — never as a copied default.
+**Decision: keep the Chrome sandbox and apply a seccomp profile from the
+start** (including the Slice 0.5 spike) — `--no-sandbox` is **not** used, even
+temporarily. The renderer executes untrusted source, so the in-process Chrome
+sandbox is retained as the innermost layer, on top of the platform's own
+isolation (managed gVisor-style sandbox; privileged mode is never permitted)
+and Vela's defense-in-depth (no secrets in the page context, no external
+egress, non-root, read-only mount, static policy that strips `eval`/dynamic
+import/external scripts, walltime kill).
+
+**Open constraint to verify before the first run:** the managed runtime may
+restrict custom seccomp profiles. If a custom profile cannot be supplied, the
+fallback is the platform default seccomp **with** the Chrome sandbox kept
+(user-namespace based) — still not `--no-sandbox`. Confirm what the runtime
+permits as the first step of the spike, and record the result in the evidence
+registry. If neither the Chrome sandbox nor a custom profile is possible on the
+runtime, escalate the decision rather than silently falling back to
+`--no-sandbox`.
 
 ## State machine and error taxonomy
 
