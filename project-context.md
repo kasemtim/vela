@@ -73,6 +73,20 @@ in any future image/lockfile; do not treat “latest” as a proof pin.
 - Not BMAD-installed in-tree (`_bmad` lives in the sibling `agent-workflow`
   workspace when using Party Mode / skills)
 
+## Application source (planned)
+
+Product code will live under **`vela-app/`** (pnpm workspace), orchestrated by
+**`deploy/compose/`** for all local development (`api`, `worker`, `console`,
+`postgres`). See
+[docs/spec/local-docker-implementation-plan.md](docs/spec/local-docker-implementation-plan.md)
+(branch `plan/local-docker-app-scaffold`).
+
+**MVP (feeds Gate B):** full PoC operations UX/UI per readiness §12 **and** the
+same operator job completable via **Console UI + API/CLI**. Do not place
+runnable product source under `docs/` or `spikes/`.
+
+**Locked decisions (2026-07-09):** D2 = `vela-app/`; D6 = console/UX in MVP.
+
 ## Spikes
 
 | Path | Role |

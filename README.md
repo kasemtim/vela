@@ -101,7 +101,8 @@ project-context.md   AI/human onboarding + gate narrative
 docs/
   index.md      Documentation map
   adr/          Architecture decision records
-  spec/         Implementation-readiness, cloud-run plan, historical PoC spec
+  spec/         Implementation-readiness, cloud-run plan, local Docker plan,
+                historical PoC spec
   contracts/    JSON Schemas (source bundle, creative IR, submission,
                 operation) + fixtures
   evidence/     Proof evidence registry and reports
@@ -109,7 +110,14 @@ docs/
 spikes/
   renderer-local/    Runnable local portrait + Thai render proof (Slice 0)
   cloud-run-render/  Cloud Run render spike (Slice 0.5) scaffolding
+vela-app/            (planned) Product source — API, worker, console; see
+                     docs/spec/local-docker-implementation-plan.md
+deploy/compose/      (planned) Local Docker Compose SoT
 ```
+
+> **MVP note (2026-07-09):** local PoC must deliver readiness §12 operations
+> UX/UI **and** API/CLI job parity under Docker Compose. Product code belongs
+> in `vela-app/` only.
 
 ## Local renderer proof
 

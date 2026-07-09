@@ -20,6 +20,7 @@
 | [adr/0002-cloud-run-execution.md](adr/0002-cloud-run-execution.md) | 2026-07-09 review | Still in force; cloud PoC decisions |
 | [spec/vela-implementation-readiness.md](spec/vela-implementation-readiness.md) | 2026-07-09 | Gates A–D + slices |
 | [spec/cloud-run-plan.md](spec/cloud-run-plan.md) | 2026-07-09 | Dual-track plan; Exp1–3 |
+| [spec/local-docker-implementation-plan.md](spec/local-docker-implementation-plan.md) | 2026-07-09 | Local-all-Docker plan; product root **`vela-app/`**; MVP = PoC UX/UI (§12) + API/CLI |
 | [evidence/README.md](evidence/README.md) | 2026-07-09 | Proof registry (PROVEN / DESIGNED / BLOCKED) |
 | [contracts/](contracts/) | 2026-06-07 | Draft v1 schemas + fixtures (unchanged this sync) |
 
