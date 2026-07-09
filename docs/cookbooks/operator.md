@@ -2,24 +2,28 @@
 
 > **Status:** living (S0)  
 > **As of:** 2026-07-09  
+> **Compose project:** `vela`  
 > **Cloud ops:** still [cloud-run-plan.md](../spec/cloud-run-plan.md) (Gate C blocked)
 
-## Compose day-2
+## Day-2 (prefer Make)
 
 ```bash
-# logs
-docker compose -f deploy/compose/docker-compose.yml logs -f api worker console
+make logs          # api worker console
+make down
+make up
+```
 
-# restart one service
-docker compose -f deploy/compose/docker-compose.yml restart api
+Raw Compose:
 
-# stop
-docker compose -f deploy/compose/docker-compose.yml down
+```bash
+docker compose -f deploy/local/compose.yaml logs -f api worker console
+docker compose -f deploy/local/compose.yaml restart api
+docker compose -f deploy/local/compose.yaml down
 ```
 
 ## Artifacts (S0)
 
-Named volumes `vela_artifacts` / `vela_render_scratch` are reserved; S0 does not
+Named volumes `vela-artifacts` / `vela-render-scratch` are reserved; S0 does not
 yet write render outputs. Slice 0 proof artifacts remain under
 `spikes/renderer-local/output/`.
 

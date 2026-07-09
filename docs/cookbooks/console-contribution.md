@@ -24,8 +24,9 @@ vela-app/apps/console/
 ## Run
 
 ```bash
-docker compose -f deploy/compose/docker-compose.yml up --build console
+make up
 curl -sf localhost:5173/
+# or: docker compose -f deploy/local/compose.yaml up --build -d console
 ```
 
 ## PR checklist
@@ -33,4 +34,4 @@ curl -sf localhost:5173/
 - [ ] States covered for touched screens
 - [ ] Approve gate unchanged unless intentional
 - [ ] No screens outside §12
-- [ ] Verified via Compose, not host-only
+- [ ] Verified via Compose (`make up`), not host-only

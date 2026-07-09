@@ -17,18 +17,16 @@ packages/shared  Error/health contracts
 
 ## Run
 
-From **repo root**:
+From **repo root** (Compose project name: **`vela`**):
 
 ```bash
-cp .env.example .env
-docker compose -f deploy/compose/docker-compose.yml up --build
+cp .env.example .env   # optional
+make up
+make health
+make test
+make cli-health
 ```
 
-```bash
-curl -sf localhost:3000/health
-curl -sf localhost:5173/
-docker compose -f deploy/compose/docker-compose.yml run --rm api pnpm test
-docker compose -f deploy/compose/docker-compose.yml run --rm cli health
-```
+Containers: `vela-api`, `vela-worker`, `vela-console`, `vela-postgres`.
 
 Do not treat host `pnpm dev` as the primary path.

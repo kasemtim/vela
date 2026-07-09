@@ -115,10 +115,11 @@ vela/
 │   ├── .nvmrc                    # 22
 │   └── README.md                 # run via Compose only
 ├── deploy/
-│   └── compose/
-│       ├── docker-compose.yml    # local SoT
-│       ├── docker-compose.override.yml  # optional; document or gitignore
+│   └── local/
+│       ├── compose.yaml          # local SoT (project name: vela)
+│       ├── migrate.sh
 │       └── seccomp/              # ADR-0002 profiles when renderer lands
+├── Makefile                      # make up | health | test | down
 ├── docs/                         # ADRs, specs, contracts SoT, evidence
 ├── spikes/                       # throwaway — never imported by vela-app/
 ├── scripts/                      # thin wrappers → compose / codegen
@@ -176,7 +177,8 @@ volumes:
 **Primary command:**
 
 ```bash
-docker compose -f deploy/compose/docker-compose.yml up --build
+make up      # docker compose -f deploy/local/compose.yaml up --build -d
+make health
 ```
 
 **Done rule:** if it works on the host but not in Compose, it is **not done**.
@@ -285,7 +287,7 @@ It does **not** mean rebuilding every CLI flag as a separate UI widget.
 | Worker skeleton | `vela-app/apps/worker/` | process starts, idle loop / no-op |
 | Console skeleton | `vela-app/apps/console/` | Compose serves shell (placeholder home) |
 | Dockerfiles | `vela-app/Dockerfile` (+ console image as needed) | api/worker/console build |
-| Compose | `deploy/compose/docker-compose.yml` | postgres + migrate + api + worker + console |
+| Compose | `deploy/local/compose.yaml` | postgres + migrate + api + worker + console |
 | Env contract | `.env.example` | `DATABASE_URL`, API/console ports documented |
 | Health test | `vela-app/apps/api/test/health.test.ts` | pass in `compose run` |
 | App README | `vela-app/README.md` | one-command Compose runbook |
@@ -349,7 +351,7 @@ block S1.
 On branch `plan/local-docker-app-scaffold`:
 
 1. [x] Create `vela-app/` tree + pnpm workspace + Node 22
-2. [x] Create `deploy/compose/docker-compose.yml` (postgres, migrate, api, worker, console)
+2. [x] Create `deploy/local/compose.yaml` (postgres, migrate, api, worker, console)
 3. [x] API health endpoint + test; console shell
 4. [x] `.env.example` + `vela-app/README.md`
 5. [x] Keep [docs/index.md](../index.md) / [project-context.md](../../project-context.md) in sync
@@ -359,10 +361,7 @@ On branch `plan/local-docker-app-scaffold`:
 **Merge when:**
 
 ```bash
-docker compose -f deploy/compose/docker-compose.yml up --build -d
-curl -sf localhost:3000/health
-curl -sf localhost:5173/   # console port — set in compose/.env.example
-docker compose -f deploy/compose/docker-compose.yml run --rm api pnpm test
+make up && make health && make test && make cli-health
 ```
 
 ## 10. Open Decisions Log
@@ -393,7 +392,7 @@ docker compose -f deploy/compose/docker-compose.yml run --rm api pnpm test
 - [x] D2 and D6 locked
 - [x] D5 Fastify + interim worker (ADR-0003); D7 deferred
 - [x] Console UX spec + cookbooks added
-- [x] S0-ready gaps closed (ADR-0004) + `vela-app/` / `deploy/compose/` scaffold
+- [x] S0-ready gaps closed (ADR-0004) + `vela-app/` / `deploy/local/` scaffold
 - [ ] Gate B / full §12 UI (post-S0)
 
 ## Appendix A — Mapping from SUPERSEDED master

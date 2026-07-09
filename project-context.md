@@ -76,7 +76,7 @@ in any future image/lockfile; do not treat “latest” as a proof pin.
 ## Application source
 
 Product code lives under **`vela-app/`** (pnpm workspace), orchestrated by
-**`deploy/compose/`** for all local development (`api`, `worker`, `console`,
+**`deploy/local/`** for all local development (`api`, `worker`, `console`,
 `postgres`, `cli` profile). See
 [docs/spec/local-docker-implementation-plan.md](docs/spec/local-docker-implementation-plan.md)
 and [docs/cookbooks/local-dev.md](docs/cookbooks/local-dev.md).
@@ -87,7 +87,7 @@ runnable product source under `docs/` or `spikes/`.
 
 **Locked decisions (2026-07-09):** D1–D6, D9–D12 locked (ADR-0003 / ADR-0004).
 D7 deferred (S1/S2). D8 HyperFrames pin deferred until S5.
-S0 scaffold exists under `vela-app/` + `deploy/compose/`.
+S0 scaffold exists under `vela-app/` + `deploy/local/`.
 
 **UX / cookbooks:** [docs/spec/vela-console-ux.md](docs/spec/vela-console-ux.md),
 [docs/cookbooks/](docs/cookbooks/).

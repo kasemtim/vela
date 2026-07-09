@@ -74,7 +74,11 @@ Success health:
 { "ok": true, "service": "api", "version": "0.0.0-s0" }
 ```
 
-### Compose service names — **LOCKED**
+### Compose project & service names — **LOCKED**
+
+- **Project name:** `vela` (`name: vela` in `deploy/local/compose.yaml`)
+- **Containers:** `vela-postgres`, `vela-api`, `vela-worker`, `vela-console`, …
+- **Network:** `vela-net` · **Volumes:** `vela-pg-data`, `vela-artifacts`, …
 
 | Compose service | Role |
 |---|---|
@@ -83,13 +87,14 @@ Success health:
 | `api` | Fastify API |
 | `worker` | interim multi-role worker (ADR-0003) |
 | `console` | operations UI shell |
+| `cli` | tools profile — `vela health` |
 
 Published ports (defaults in `.env.example`): API `3000`, console `5173`,
-Postgres `5432` (local only).
+Postgres host `5433` → container `5432`.
 
 ## Consequences
 
-- S0 scaffold may proceed under `vela-app/` + `deploy/compose/`.
+- S0 scaffold may proceed under `vela-app/` + `deploy/local/`.
 - Cookbook stubs for API/operator fill as endpoints exist; local-dev cookbook
   must match real paths after this ADR.
 - D7 remains deferred (ADR-0003) until S1/S2 schema tooling choice.

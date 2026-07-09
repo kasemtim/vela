@@ -11,7 +11,7 @@
 |---|---|
 | [../project-context.md](../project-context.md) | Onboarding + gate narrative + upstream pin |
 | [../README.md](../README.md) | Public overview |
-| [cookbooks/local-dev.md](cookbooks/local-dev.md) | How to run locally (Compose) |
+| [cookbooks/local-dev.md](cookbooks/local-dev.md) | How to run locally (`make up`, project **vela**) |
 
 ## Living (authoritative)
 
