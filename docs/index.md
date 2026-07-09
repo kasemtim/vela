@@ -25,7 +25,10 @@
 | [spec/vela-console-ux.md](spec/vela-console-ux.md) | 2026-07-09 | **Console UX contract** (from §12 + approval states) |
 | [spec/cloud-run-plan.md](spec/cloud-run-plan.md) | 2026-07-09 | Dual-track plan; Exp1–3; §8 approval UX |
 | [spec/local-docker-implementation-plan.md](spec/local-docker-implementation-plan.md) | 2026-07-09 | Local-all-Docker; **`vela-app/`**; MVP UI + API/CLI |
+| [spec/api-cli-console-parity.md](spec/api-cli-console-parity.md) | 2026-07-09 | Parity matrix stub (Console ↔ API ↔ CLI) |
 | [evidence/README.md](evidence/README.md) | 2026-07-09 | Proof registry (PROVEN / DESIGNED / BLOCKED) |
+| [evidence/s0-scaffold-audit-2026-07-09.md](evidence/s0-scaffold-audit-2026-07-09.md) | 2026-07-09 | S0 + MVP gap audit (Party Mode) |
+| [evidence/s0-security-review-2026-07-09.md](evidence/s0-security-review-2026-07-09.md) | 2026-07-09 | S0 scaffold security review |
 | [contracts/](contracts/) | 2026-06-07 | Draft v1 schemas + fixtures |
 
 ## Cookbooks
@@ -66,4 +69,6 @@
 
 - Locked D5 Fastify + interim worker topology ([ADR-0003](adr/0003-s0-runtime-and-interim-worker.md))
 - Added console UX spec + cookbooks (spec vs cookbook split)
+- S0 scaffold + MVP gap audit + security review ([evidence/](evidence/))
+- Parity matrix stub ([api-cli-console-parity.md](spec/api-cli-console-parity.md))
 - Earlier: `project-context.md`, gate narrative, HyperFrames pins, local Docker plan

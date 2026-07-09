@@ -47,7 +47,7 @@ real Vela application under these hard constraints:
 | Local portrait + Thai MP4 via HyperFrames (screenshot fallback, arm64) | PROVEN 2026-06-07 | evidence + `spikes/renderer-local/` |
 | BeginFrame determinism (Slice 0.25) | DESIGNED — zero datapoints | readiness §16 |
 | Cloud Run smoke (Slice 0.5) | DESIGNED — scaffolding only | `spikes/cloud-run-render/` |
-| Application source / Compose product stack | **not started** | tree has no product `package.json` under `vela-app/` |
+| Application source / Compose product stack | **S0 scaffold** (smoke-passed) | `vela-app/` + `deploy/local/`; see [s0-scaffold-audit](../evidence/s0-scaffold-audit-2026-07-09.md) |
 | Gate A | PASS | readiness |
 | Gate B | NOT YET | needs implementation evidence |
 | Gate C / D | BLOCKED | needs GCP |
@@ -393,6 +393,9 @@ make up && make health && make test && make cli-health
 - [x] D5 Fastify + interim worker (ADR-0003); D7 deferred
 - [x] Console UX spec + cookbooks added
 - [x] S0-ready gaps closed (ADR-0004) + `vela-app/` / `deploy/local/` scaffold
+- [x] S0 scaffold + MVP gap audit recorded ([evidence](../evidence/s0-scaffold-audit-2026-07-09.md))
+- [x] S0 security review recorded ([evidence](../evidence/s0-security-review-2026-07-09.md))
+- [ ] Pre-S1 blockers: lockfile, `.dockerignore`, CI, TS/JS decision (audit §3)
 - [ ] Gate B / full §12 UI (post-S0)
 
 ## Appendix A — Mapping from SUPERSEDED master

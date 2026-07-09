@@ -59,3 +59,11 @@ Vela's security guarantees depend on its boundaries being preserved:
 
 Reports that demonstrate a way to break any of these boundaries are
 especially valuable.
+
+## S0 scaffold review (2026-07-09)
+
+Local Compose + `vela-app/` S0 scaffold was reviewed on branch
+`plan/local-docker-app-scaffold`. Summary: acceptable for **localhost-only**
+development with default dev credentials; no auth (ADR-0004 D11); containers run
+as root until S5. Full findings:
+[docs/evidence/s0-security-review-2026-07-09.md](docs/evidence/s0-security-review-2026-07-09.md).

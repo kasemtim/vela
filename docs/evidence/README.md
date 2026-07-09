@@ -30,6 +30,9 @@ Evidence states:
 | IAM and VPC egress isolation | BLOCKED | Cloud (Gate C) |
 | Preview/final parity | DESIGNED | Implementation |
 | Resource and cost envelope | BLOCKED | Cloud (Gate C) |
+| S0 Compose scaffold smoke (`make up/health/test/cli-health`) | PROVEN (local, manual) | Implementation |
+| S0 scaffold + MVP gap audit | PROVEN (doc) | Implementation |
+| S0 scaffold security review | PROVEN (doc) | Implementation |
 
 ## Gate narrative (mirrored)
 
@@ -46,5 +49,7 @@ commands, environment fingerprint, logs, metrics, and artifact digests.
 Reports:
 
 - [local-renderer-proof-2026-06-07.md](local-renderer-proof-2026-06-07.md)
+- [s0-scaffold-audit-2026-07-09.md](s0-scaffold-audit-2026-07-09.md)
+- [s0-security-review-2026-07-09.md](s0-security-review-2026-07-09.md)
 - Slice 0.5 evidence *contract* (not a completed run):
   [spikes/cloud-run-render/EVIDENCE.md](../../spikes/cloud-run-render/EVIDENCE.md)

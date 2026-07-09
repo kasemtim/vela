@@ -92,6 +92,10 @@ S0 scaffold exists under `vela-app/` + `deploy/local/`.
 **UX / cookbooks:** [docs/spec/vela-console-ux.md](docs/spec/vela-console-ux.md),
 [docs/cookbooks/](docs/cookbooks/).
 
+**Latest audits (2026-07-09):** [S0 scaffold + MVP gaps](docs/evidence/s0-scaffold-audit-2026-07-09.md),
+[security review](docs/evidence/s0-security-review-2026-07-09.md),
+[parity matrix stub](docs/spec/api-cli-console-parity.md).
+
 ## Spikes
 
 | Path | Role |
