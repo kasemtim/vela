@@ -47,6 +47,11 @@ not share the API request lifecycle or LLM credentials.
 - PostgreSQL
 - S3-compatible development object storage
 
+> **Interim deployment note (see [ADR-0003](0003-s0-runtime-and-interim-worker.md)):**
+> The *roles* above remain the architecture. For early local Compose (S0), a
+> **single `worker` process** may host those roles as in-process modules until
+> failure domains justify splitting. This does not remove the role boundaries.
+
 Redis is not required for the first vertical slice. Add it only when measured
 queue or event fan-out requirements justify it.
 

@@ -2,11 +2,13 @@
 
 > **Status:** living draft  
 > **Branch:** `plan/local-docker-app-scaffold`  
-> **As of:** 2026-07-09 (sync: folder `vela-app`; MVP = full PoC UX/UI + API/CLI)  
+> **As of:** 2026-07-09 (sync: `vela-app`; MVP UX/UI + API/CLI; D5 Fastify; ADR-0003)  
 > **Related:** [ADR-0001](../adr/0001-platform-foundation.md),
 > [ADR-0002](../adr/0002-cloud-run-execution.md),
+> [ADR-0003](../adr/0003-s0-runtime-and-interim-worker.md),
 > [vela-implementation-readiness.md](vela-implementation-readiness.md)
 > (§12 UI scope, §16 slices),
+> [vela-console-ux.md](vela-console-ux.md),
 > [cloud-run-plan.md](cloud-run-plan.md),
 > [project-context.md](../../project-context.md)  
 > **Evidence baseline:** Slice 0 local Thai proof only
@@ -190,13 +192,13 @@ docker compose -f deploy/compose/docker-compose.yml up --build
 
 | ID | Topic | Decision | Status |
 |---|---|---|---|
-| D1 | API language / runtime | TypeScript / Node 22 | PROPOSED |
+| D1 | API language / runtime | TypeScript / Node 22 | **LOCKED** (with D5 / ADR-0003) |
 | D2 | Product source root | **`vela-app/` + pnpm workspaces** | **LOCKED 2026-07-09** |
 | D3 | Local object store | Filesystem volume first; MinIO when S3 API needed | PROPOSED |
 | D4 | Queue | Postgres outbox + SKIP LOCKED (ADR-0001) | PROPOSED |
-| D5 | HTTP framework | Fastify / Hono / Express | OPEN |
+| D5 | HTTP framework | **Fastify** | **LOCKED 2026-07-09** ([ADR-0003](../adr/0003-s0-runtime-and-interim-worker.md)) |
 | D6 | Console / UX in MVP | **IN MVP** — full PoC UX/UI (readiness §12) + API/CLI job parity | **LOCKED 2026-07-09** |
-| D7 | DB access / migrations | Prisma / Drizzle / node-pg + SQL | OPEN |
+| D7 | DB access / migrations | Prisma / Drizzle / node-pg + SQL | **DEFERRED** until S1/S2 (ADR-0003) |
 | D8 | HyperFrames pin | Explicit lockfile pin when adapter goes live; not floating `latest` | PROPOSED |
 
 ## 7. MVP surfaces (LOCKED — D6)
@@ -365,8 +367,9 @@ docker compose -f deploy/compose/docker-compose.yml run --rm api pnpm test
 |---|---|---|---|---|
 | D2 | Product source folder name | path churn | S0 | **LOCKED: `vela-app/`** |
 | D6 | Console/UX in MVP + API/CLI | Gate B scope | MVP | **LOCKED: full PoC UI (§12) + API/CLI** |
-| D5 | Fastify vs Hono (or other) | examples churn | S0 | OPEN |
-| D7 | Prisma vs Drizzle vs SQL | migration story | S1/S2 | OPEN |
+| D5 | HTTP framework | scaffold churn | S0 | **LOCKED: Fastify (ADR-0003)** |
+| D7 | Prisma vs Drizzle vs SQL | migration story | S1/S2 | **DEFERRED (ADR-0003)** |
+| D1 | TS / Node 22 | runtime | S0 | **LOCKED with D5** |
 
 ## 11. Risks & mitigations
 
@@ -386,8 +389,9 @@ docker compose -f deploy/compose/docker-compose.yml run --rm api pnpm test
 - [x] Compose day-1 includes console scaffold
 - [x] MVP UX/UI + API/CLI DoD written (cites readiness §12)
 - [x] D2 and D6 locked
-- [ ] D5/D7 closed by owner
-- [ ] S0 PR opened from this branch
+- [x] D5 Fastify + interim worker (ADR-0003); D7 deferred
+- [x] Console UX spec + cookbooks added
+- [ ] S0 scaffold PR (`vela-app/` code) opened from this branch
 
 ## Appendix A — Mapping from SUPERSEDED master
 

@@ -85,7 +85,12 @@ Product code will live under **`vela-app/`** (pnpm workspace), orchestrated by
 same operator job completable via **Console UI + API/CLI**. Do not place
 runnable product source under `docs/` or `spikes/`.
 
-**Locked decisions (2026-07-09):** D2 = `vela-app/`; D6 = console/UX in MVP.
+**Locked decisions (2026-07-09):** D2 = `vela-app/`; D6 = console/UX in MVP;
+D5 = Fastify; D1 = TypeScript/Node 22; single-worker interim = [ADR-0003](docs/adr/0003-s0-runtime-and-interim-worker.md).
+D7 deferred until S1/S2.
+
+**UX / cookbooks:** [docs/spec/vela-console-ux.md](docs/spec/vela-console-ux.md),
+[docs/cookbooks/](docs/cookbooks/).
 
 ## Spikes
 

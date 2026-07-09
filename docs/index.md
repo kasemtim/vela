@@ -2,8 +2,8 @@
 
 > **Status:** living  
 > **As of:** 2026-07-09  
-> **Doc sync:** single pass aligning living docs, gate narrative, and upstream
-> facts; historical evidence left as dated snapshots.
+> **Doc sync:** plans + ADR-0003 + console UX spec + cookbooks; historical
+> evidence unchanged.
 
 ## Start here
 
@@ -11,18 +11,31 @@
 |---|---|
 | [../project-context.md](../project-context.md) | Onboarding + gate narrative + upstream pin |
 | [../README.md](../README.md) | Public overview |
+| [cookbooks/local-dev.md](cookbooks/local-dev.md) | How to run locally (Compose) |
 
 ## Living (authoritative)
 
 | Path | As of | Notes |
 |---|---|---|
-| [adr/0001-platform-foundation.md](adr/0001-platform-foundation.md) | 2026-07-09 review | Still in force |
-| [adr/0002-cloud-run-execution.md](adr/0002-cloud-run-execution.md) | 2026-07-09 review | Still in force; cloud PoC decisions |
-| [spec/vela-implementation-readiness.md](spec/vela-implementation-readiness.md) | 2026-07-09 | Gates A–D + slices |
-| [spec/cloud-run-plan.md](spec/cloud-run-plan.md) | 2026-07-09 | Dual-track plan; Exp1–3 |
-| [spec/local-docker-implementation-plan.md](spec/local-docker-implementation-plan.md) | 2026-07-09 | Local-all-Docker plan; product root **`vela-app/`**; MVP = PoC UX/UI (§12) + API/CLI |
+| [adr/0001-platform-foundation.md](adr/0001-platform-foundation.md) | 2026-07-09 | Still in force; interim worker note → ADR-0003 |
+| [adr/0002-cloud-run-execution.md](adr/0002-cloud-run-execution.md) | 2026-07-09 | Still in force; cloud PoC decisions |
+| [adr/0003-s0-runtime-and-interim-worker.md](adr/0003-s0-runtime-and-interim-worker.md) | 2026-07-09 | **Fastify**; single-worker interim; D7 deferred |
+| [spec/vela-implementation-readiness.md](spec/vela-implementation-readiness.md) | 2026-07-09 | Gates A–D + slices; §12 UI inventory |
+| [spec/vela-console-ux.md](spec/vela-console-ux.md) | 2026-07-09 | **Console UX contract** (from §12 + approval states) |
+| [spec/cloud-run-plan.md](spec/cloud-run-plan.md) | 2026-07-09 | Dual-track plan; Exp1–3; §8 approval UX |
+| [spec/local-docker-implementation-plan.md](spec/local-docker-implementation-plan.md) | 2026-07-09 | Local-all-Docker; **`vela-app/`**; MVP UI + API/CLI |
 | [evidence/README.md](evidence/README.md) | 2026-07-09 | Proof registry (PROVEN / DESIGNED / BLOCKED) |
-| [contracts/](contracts/) | 2026-06-07 | Draft v1 schemas + fixtures (unchanged this sync) |
+| [contracts/](contracts/) | 2026-06-07 | Draft v1 schemas + fixtures |
+
+## Cookbooks
+
+| Path | Role |
+|---|---|
+| [cookbooks/local-dev.md](cookbooks/local-dev.md) | Compose-first local DX |
+| [cookbooks/console-screen-patterns.md](cookbooks/console-screen-patterns.md) | UI pattern catalog for §12 screens |
+| [cookbooks/api.md](cookbooks/api.md) | API examples (stub until S1+) |
+| [cookbooks/console-contribution.md](cookbooks/console-contribution.md) | Console contributor guide (stub until scaffold) |
+| [cookbooks/operator.md](cookbooks/operator.md) | Day-2 operator recipes (stub) |
 
 ## Historical / dated snapshots
 
@@ -48,10 +61,8 @@
 | C — Cloud PoC ready | ⛔ BLOCKED (needs GCP) |
 | D — Production ready | ⛔ BLOCKED |
 
-## Doc sync completed 2026-07-09
+## Doc sync completed 2026-07-09 (later pass)
 
-- Added `project-context.md` and this index
-- Filled HyperFrames version placeholders with verified npm / proof-commit facts
-- Confirmed gate narrative still matches tree (no new GCP evidence)
-- Marked historical research/spec/evidence with review banners
-- Intentionally **did not** rewrite dated evidence bodies or reopen ADR decisions
+- Locked D5 Fastify + interim worker topology ([ADR-0003](adr/0003-s0-runtime-and-interim-worker.md))
+- Added console UX spec + cookbooks (spec vs cookbook split)
+- Earlier: `project-context.md`, gate narrative, HyperFrames pins, local Docker plan
