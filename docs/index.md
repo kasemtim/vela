@@ -29,6 +29,11 @@
 | [spec/security-parity-implementation-plan.md](spec/security-parity-implementation-plan.md) | 2026-07-09 | **Executable** security uplift (S0.9, CI gates) |
 | [spec/security-baseline-v1.md](spec/security-baseline-v1.md) | 2026-07-09 | Customer/operator security baseline (Gate B) |
 | [spec/api-cli-console-parity.md](spec/api-cli-console-parity.md) | 2026-07-09 | Parity matrix stub (Console ↔ API ↔ CLI) |
+| [spec/DESIGN-REVIEW.md](spec/DESIGN-REVIEW.md) | 2026-07-09 | **Frontend/backend draft package — NOT CONFIRMED** |
+| [spec/README.md](spec/README.md) | 2026-07-09 | Spec layer model (L0–L3) |
+| [spec/frontend/](spec/frontend/README.md) | 2026-07-09 | **DRAFT** — console implementation spec + wireframes |
+| [spec/backend/](spec/backend/README.md) | 2026-07-09 | **DRAFT** — API implementation spec |
+| [spec/openapi/](spec/openapi/README.md) | 2026-07-09 | **DRAFT** — OpenAPI strategy (S1) |
 | [evidence/README.md](evidence/README.md) | 2026-07-09 | Proof registry (PROVEN / DESIGNED / BLOCKED) |
 | [evidence/s0-scaffold-audit-2026-07-09.md](evidence/s0-scaffold-audit-2026-07-09.md) | 2026-07-09 | S0 + MVP gap audit |
 | [evidence/s0-security-review-2026-07-09.md](evidence/s0-security-review-2026-07-09.md) | 2026-07-09 | S0 security review → remediated by ADR-0005 |
@@ -67,6 +72,13 @@
 | B — Integration ready | ⏳ NOT YET (+ security baseline S0.9) |
 | C — Cloud PoC ready | ⛔ BLOCKED (needs GCP) |
 | D — Production ready | ⛔ BLOCKED |
+
+## Design review (2026-07-09) — awaiting your sign-off
+
+- [DESIGN-REVIEW.md](spec/DESIGN-REVIEW.md) — index, open decisions OD-1…OD-5, confirmation checklist
+- All `spec/frontend/` and `spec/backend/` files marked **DRAFT — NOT CONFIRMED**
+- Wireframes: ASCII in `spec/frontend/wireframes/` (shell + critical path)
+- Design tokens: PoC dark theme in `spec/frontend/05-design-tokens.md`
 
 ## Doc sync completed 2026-07-09 (security parity pass)
 
