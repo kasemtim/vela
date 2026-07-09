@@ -1,5 +1,9 @@
 # Security Policy
 
+> **Status:** living — **As of:** 2026-07-09  
+> PoC stage: docs/contracts/spikes only; no production Cloud Run deployment
+> (Gate C blocked). Threat model still treats generated source as untrusted.
+
 Vela's threat model treats **all generated source and externally supplied
 content as untrusted**. Security is a first-class concern even at the
 proof-of-concept stage. See the

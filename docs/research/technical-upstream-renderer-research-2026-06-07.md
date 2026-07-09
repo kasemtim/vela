@@ -14,9 +14,30 @@ source_verification: true
 
 # Technical Research: Hyperframes for Content Affiliate Video Generation
 
-**วันที่:** 7 มิถุนายน 2026
+**วันที่ (snapshot):** 7 มิถุนายน 2026  
+**Reviewed:** 2026-07-09
 
-> **Implementation notice:** ข้อเสนอ PoC ในรายงานวิจัยนี้ถูกปรับหลัง BMAD Party review แล้ว โดย master specification ปัจจุบันอยู่ที่ `docs/spec/hyperframes-poc-master-spec.md` ข้อสรุปล่าสุดคือ Phase 1 ใช้ `app + worker + PostgreSQL` และ PostgreSQL queue; Redis/BullMQ ถูกเลื่อนไปหลัง PoC หากมีหลักฐานว่าจำเป็น
+> **Status:** historical (dated research snapshot)  
+> **As of (snapshot):** 2026-06-07  
+> **Reviewed:** 2026-07-09  
+> **See also:** [project-context.md](../../project-context.md), [docs/index.md](../index.md),
+> [ADR-0001](../adr/0001-platform-foundation.md), [ADR-0002](../adr/0002-cloud-run-execution.md)
+>
+> **Naming note:** เอกสารนี้เขียนก่อนโปรเจกต์ใช้ชื่อ **Vela** — คำว่า
+> `upstream-system` ในเนื้อหาด้านล่างเป็นชื่อเดิมของระบบที่ตั้งใจจะ integrate
+> ไม่ใช่ชื่อผลิตภัณฑ์ปัจจุบัน อย่าใช้รายงานนี้เป็น source of truth ด้านสถาปัตยกรรม
+>
+> **Upstream refresh (2026-07-09, npm registry):** package `hyperframes` latest =
+> **0.7.45** (published 2026-07-09); Node `>=22`; Apache-2.0; docs at
+> https://hyperframes.heygen.com/ — ยังเป็น `0.x` และมี release ถี่
+> ตัวเลข stars/forks/releases ในเนื้อหาด้านล่างเป็นของวันที่ snapshot เดิมเท่านั้น
+> และ **ไม่ถูก re-verify** ในรอบนี้ (GitHub API ผ่าน `gh` คืน Forbidden)
+>
+> **Implementation notice:** ข้อเสนอ PoC ในรายงานวิจัยนี้ถูกปรับหลัง BMAD Party
+> review แล้ว เอกสาร `docs/spec/hyperframes-poc-master-spec.md` เป็น
+> **HISTORICAL / SUPERSEDED** — สถาปัตยกรรมปัจจุบันอยู่ที่ ADR-0001/0002,
+> `vela-implementation-readiness.md`, และ `cloud-run-plan.md` (Cloud Run ไม่ใช่
+> Docker Compose เป็น production target)
 
 ## Technical Research Scope Confirmation
 
@@ -46,7 +67,12 @@ source_verification: true
 
 Hyperframes เป็น framework โอเพนซอร์สสำหรับแปลง HTML, CSS, media และ animation ที่ seek ตามเวลาได้ให้เป็นวิดีโอ MP4 แบบ deterministic โดยวางตำแหน่งตัวเองเป็น rendering core สำหรับ local CLI, AI coding agents และ hosted authoring workflows
 
-ณ วันที่ตรวจสอบ repository แสดงเวอร์ชันล่าสุด `v<HYPERFRAMES_VERSION>` เผยแพร่วันที่ 6 มิถุนายน 2026, มีประมาณ 25,000 stars, 2,300 forks, 1,591 commits และ 195 releases ตัวเลขเหล่านี้แสดง activity และความสนใจสูง แต่เลขเวอร์ชัน `0.x` ยังสื่อว่า API อาจเปลี่ยนได้ก่อน `1.0`
+ณ วันที่ตรวจสอบ (2026-06-07) repository แสดงเวอร์ชันในตระกูล `0.6.x`
+(npm ใกล้วันนั้นรวม `0.6.79`–`0.6.81` ระหว่าง 6–7 มิ.ย. 2026), มีประมาณ
+25,000 stars, 2,300 forks, 1,591 commits และ 195 releases ตามที่บันทึกไว้ตอนนั้น
+ตัวเลขเหล่านี้แสดง activity และความสนใจสูง แต่เลขเวอร์ชัน `0.x` ยังสื่อว่า API
+อาจเปลี่ยนได้ก่อน `1.0` — **refresh 2026-07-09:** npm latest = `0.7.45`
+(ดูแบนเนอร์ด้านบน; ตัวเลข stars/forks ไม่ได้ re-count ในรอบนี้)
 
 _ความเชื่อมั่น: สูง_
 

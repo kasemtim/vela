@@ -1,9 +1,17 @@
 # ADR-0002: Cloud Run Execution Model
 
-**Status:** Accepted for cloud PoC implementation
+**Status:** Accepted for cloud PoC implementation — **still in force as of 2026-07-09**
 **Supersedes:** none
 **Relates to:** [ADR-0001](0001-platform-foundation.md),
 [Cloud Run plan](../spec/cloud-run-plan.md)
+
+> **Status:** living (decision record)  
+> **As of:** 2026-07-09 (reviewed; no decision change)  
+> **Gate C:** still **BLOCKED** — no GCP proof environment evidence since
+> 2026-06-07. Upstream HyperFrames npm latest `0.7.45` (2026-07-09) does **not**
+> by itself reopen this ADR; revisit only if runtime/I/O/license/security
+> contracts break Option C / seccomp assumptions.  
+> **See also:** [docs/index.md](../index.md), [project-context.md](../../project-context.md)
 
 ## Context
 

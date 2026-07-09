@@ -1,10 +1,19 @@
 # Local Renderer Proof - 2026-06-07
 
+> **Status:** evidence (dated snapshot)  
+> **Evidence captured:** 2026-06-07  
+> **Reviewed unchanged:** 2026-07-09  
+> **See also:** [evidence registry](README.md), [project-context.md](../../project-context.md)
+>
+> Do not rewrite this report. New runs belong in a new dated evidence file.
+
 ## Decision
 
 `ACCEPT_WITH_LIMITS`
 
-HyperFrames <HYPERFRAMES_VERSION> can render a local bundled Thai portrait composition to the
+HyperFrames (proof pin: git commit `29d6f1eac9915f435a6dd72cf9ed96431c6afaf8`;
+package semver was **not recorded** at capture — npm near that date was in the
+`0.6.x` line) can render a local bundled Thai portrait composition to the
 required media profile. Local ARM screenshot fallback is not exact at all
 sampled frames and is not evidence for Cloud Run linux/amd64 determinism.
 
@@ -14,7 +23,9 @@ sampled frames and is not evidence for Cloud Run linux/amd64 determinism.
 - Docker engine architecture: `aarch64`
 - Node on host: 26.0.0
 - Upstream commit: `29d6f1eac9915f435a6dd72cf9ed96431c6afaf8`
-- HyperFrames package version: `<HYPERFRAMES_VERSION>`
+- HyperFrames package version: **not recorded at capture** (use commit pin above;
+  do not backfill a guessed semver). npm latest as of 2026-07-09 doc sync:
+  `0.7.45` — **not** the proof pin.
 - Container architecture: `arm64`
 - Node in container: `22.22.3`
 - Chromium: `148.0.7778.215`

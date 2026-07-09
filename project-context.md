@@ -1,0 +1,81 @@
+# Vela — Project Context
+
+> **Status:** living  
+> **As of:** 2026-07-09  
+> **Last product evidence:** 2026-06-07 (local Thai render proof)  
+> **Last repo commit referenced:** `0741943` (2026-06-07)
+
+## What this is
+
+Vela is a **docs-first / PoC** operations platform that turns structured content
+and digital assets into reviewed, verified **9:16 portrait video**. This
+repository currently contains **contracts, ADRs, specs, evidence, and spikes** —
+not application source.
+
+## Hard boundaries
+
+- Public contracts and the domain model are **upstream-agnostic** (no specific
+  content system, LLM, or renderer in the public API).
+- [HyperFrames](https://github.com/heygen-com/hyperframes) is evaluated only
+  behind a private `RendererAdapter`.
+- Artifacts are **append-only** with full provenance.
+- Generated source is **untrusted** (no secrets, no egress in the page context).
+
+## Authoritative docs (read in this order)
+
+1. [docs/index.md](docs/index.md) — map of the documentation set
+2. [ADR-0001](docs/adr/0001-platform-foundation.md) — platform foundation
+3. [ADR-0002](docs/adr/0002-cloud-run-execution.md) — Cloud Run execution
+4. [vela-implementation-readiness.md](docs/spec/vela-implementation-readiness.md)
+5. [cloud-run-plan.md](docs/spec/cloud-run-plan.md)
+6. [docs/evidence/README.md](docs/evidence/README.md) — proof registry
+
+Historical / superseded: `docs/spec/hyperframes-poc-master-spec.md`,
+`docs/research/technical-upstream-renderer-research-2026-06-07.md`.
+
+## PoC status (gate narrative)
+
+| Gate | Meaning | State (as of 2026-07-09) |
+|---|---|---|
+| **A** — Local implementation ready | Architecture, schemas, runnable local proof | ✅ PASS |
+| **B** — Integration ready | Contract/idempotency/webhook/visual tests, audit chain | ⏳ NOT YET (needs implementation evidence) |
+| **C** — Cloud PoC ready | linux/amd64 render, IAM/VPC, cancel/retry on GCP | ⛔ BLOCKED (needs GCP proof environment) |
+| **D** — Production ready | Gate C + load, security, DR, runbooks, cost ceiling | ⛔ BLOCKED |
+
+Slice status:
+
+- **Slice 0** — local portrait + Thai proof: **PROVEN** 2026-06-07 (`arm64`,
+  screenshot-fallback path) → `spikes/renderer-local/`,
+  `docs/evidence/local-renderer-proof-2026-06-07.md`
+- **Slice 0.25** — local BeginFrame re-run: **DESIGNED** (zero datapoints)
+- **Slice 0.5** — Cloud Run smoke: **DESIGNED** / scaffolding only →
+  `spikes/cloud-run-render/`
+
+## Upstream renderer (verified 2026-07-09)
+
+| Fact | Value | Source |
+|---|---|---|
+| npm package | `hyperframes` | https://www.npmjs.com/package/hyperframes |
+| Latest npm (as of sync) | **0.7.45** (published 2026-07-09) | npm registry |
+| Runtime | Node.js `>=22` | upstream README |
+| License | Apache-2.0 | upstream LICENSE |
+| Docs | https://hyperframes.heygen.com/ | upstream README |
+| Local proof pin | git commit `29d6f1eac9915f435a6dd72cf9ed96431c6afaf8` | evidence report (package semver was not recorded at capture) |
+
+HyperFrames remains on a `0.x` line and publishes frequently — pin explicitly
+in any future image/lockfile; do not treat “latest” as a proof pin.
+
+## What this repo is not
+
+- Not a general-purpose video editor
+- Not a production Cloud Run deployment (Gate C blocked)
+- Not a vendored copy of HyperFrames
+- Not BMAD-installed in-tree (`_bmad` lives in the sibling `agent-workflow`
+  workspace when using Party Mode / skills)
+
+## Spikes
+
+| Path | Role |
+|---|---|
+| `spikes/renderer-local/` | Runnable local proof + retained MP4/PNG outputs |
+| `spikes/cloud-run-render/` | Slice 0.5 scaffolding (Dockerfile, Cloud Build, smoke script, evidence *contract*) — not a completed cloud run |

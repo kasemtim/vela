@@ -2,9 +2,13 @@
 
 **Status:** Ready for local PoC implementation; cloud validation pending  
 **Date:** 2026-06-07  
+**As of (review):** 2026-07-09  
 **Working project name:** Vela  
 **Repository name:** `vela`
 
+> **Status:** living  
+> **As of:** 2026-07-09  
+> **Last product evidence:** 2026-06-07  
 > **Authority note.** This document is the product / domain / API / security
 > readiness baseline. For **cloud execution, the renderer integration (fonts,
 > FFmpeg, BeginFrame determinism, sandbox/seccomp posture, Option C base
@@ -13,6 +17,11 @@
 > [cloud-run-plan.md](cloud-run-plan.md) are authoritative and supersede the
 > cloud-specific details below. Evidence states are owned by
 > [docs/evidence/README.md](../evidence/README.md).
+>
+> **2026-07-09 sync:** Gate narrative unchanged — **A PASS**, **B NOT YET**,
+> **C BLOCKED** (no GCP), **D BLOCKED**. Repo remains docs/contracts/spikes
+> only (no application source). HyperFrames npm latest `0.7.45` recorded in
+> [project-context.md](../../project-context.md); does not change gate states.
 
 ## 1. Product definition
 
@@ -545,10 +554,15 @@ runbooks, rollback, disaster recovery, and an approved cost ceiling.
   before any cloud spend. Scope: proves arm64 BeginFrame determinism only — not
   amd64 exactness or Cloud Run parity.
 
+(Status: **DESIGNED** as of 2026-07-09 — zero datapoints; not started.)
+
 ### Slice 0.5: Cloud smoke test (amd64)
 
 - Build the amd64 image in the cloud build service, run the fixture as a Cloud
   Run Job, return the MP4, and produce the determinism verdict.
+
+(Status: **DESIGNED** as of 2026-07-09 — scaffolding in
+`spikes/cloud-run-render/` only; Gate C still BLOCKED.)
 
 ### Slice 1: Contracts and domain
 

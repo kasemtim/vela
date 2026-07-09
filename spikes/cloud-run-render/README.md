@@ -1,5 +1,10 @@
 # Cloud Run Render Spike (Slice 0.5)
 
+> **Status:** living spike README  
+> **As of:** 2026-07-09  
+> **Gate C:** BLOCKED — this directory is **scaffolding + evidence contract**
+> only. No completed Cloud Run / Cloud Build run is claimed.
+
 A **throwaway** spike that answers one question: *can we build an `amd64` image
 in the cloud, render the portrait + Thai fixture as a Cloud Run Job, and return
 the MP4?* It also produces the determinism verdict that gates the rest of the

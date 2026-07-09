@@ -1,5 +1,11 @@
 # Slice 0.5 — Evidence Contract
 
+> **Status:** evidence contract (scaffold)  
+> **As of:** 2026-07-09  
+> **Run status:** **no completed cloud run** — Gate C remains BLOCKED. This
+> file pre-declares pass/fail gates; it is not a proof report.
+> **See also:** [docs/evidence/README.md](../../docs/evidence/README.md)
+
 Pre-declared so a passing run is *proof*, not a screenshot. Lock these **before**
 any run that is meant to count. Calibration values derived from observed natural
 variance may be set after run-1/run-2 but must be locked **before** the

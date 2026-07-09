@@ -13,10 +13,13 @@ The reference integration evaluates a pluggable rendering engine
 ([HyperFrames](https://github.com/heygen-com/hyperframes)) behind the renderer
 adapter boundary; it can be swapped without changing the public contracts.
 
-> **Status:** Vela is at the **local proof-of-concept** stage. The product,
-> architecture, security model, and contracts are defined; cloud validation is
-> pending a Google Cloud proof environment. See
-> [implementation readiness](docs/spec/vela-implementation-readiness.md).
+> **Status:** living overview — **As of:** 2026-07-09  
+> Vela is at the **local proof-of-concept** stage. The product, architecture,
+> security model, and contracts are defined; this repository is still
+> **docs / contracts / spikes** (no application source yet). Cloud validation
+> remains **blocked** on a Google Cloud proof environment (Gate C).  
+> See [implementation readiness](docs/spec/vela-implementation-readiness.md),
+> [project context](project-context.md), and [docs index](docs/index.md).
 
 ## What Vela does
 
@@ -94,15 +97,17 @@ for the Cloud Run execution model.
 ## Repository layout
 
 ```text
+project-context.md   AI/human onboarding + gate narrative
 docs/
+  index.md      Documentation map
   adr/          Architecture decision records
-  spec/         Implementation-readiness, master spec, cloud-run plan
+  spec/         Implementation-readiness, cloud-run plan, historical PoC spec
   contracts/    JSON Schemas (source bundle, creative IR, submission,
                 operation) + fixtures
   evidence/     Proof evidence registry and reports
-  research/     Upstream renderer evaluation
+  research/     Upstream renderer evaluation (dated snapshot)
 spikes/
-  renderer-local/    Runnable local portrait + Thai render proof
+  renderer-local/    Runnable local portrait + Thai render proof (Slice 0)
   cloud-run-render/  Cloud Run render spike (Slice 0.5) scaffolding
 ```
 
@@ -111,11 +116,14 @@ spikes/
 A runnable fixture proving local functional compatibility (portrait
 composition, Thai font shaping, CSS animation capture, MP4 production, output
 metadata inspection) lives in
-[`spikes/renderer-local`](spikes/renderer-local/README.md).
+[`spikes/renderer-local`](spikes/renderer-local/README.md). Retained outputs
+are under `spikes/renderer-local/output/`. Evidence report:
+[`docs/evidence/local-renderer-proof-2026-06-07.md`](docs/evidence/local-renderer-proof-2026-06-07.md).
 
-> This proof demonstrates **local** functionality only. It does **not** prove
-> Cloud Run compatibility, network isolation, non-root execution, or
-> linux/amd64 determinism. Those remain blocked on a GCP proof environment.
+> This proof demonstrates **local** functionality only (`arm64`, screenshot
+> fallback). It does **not** prove Cloud Run compatibility, network isolation,
+> non-root execution, or linux/amd64 BeginFrame determinism. Those remain
+> blocked on a GCP proof environment (Gate C).
 
 ## Contracts
 
@@ -129,17 +137,26 @@ Draft v1 JSON Schemas are published under
 
 ## Readiness gates
 
-| Gate | Meaning | State |
+| Gate | Meaning | State (as of 2026-07-09) |
 |---|---|---|
 | **A** — Local implementation ready | Architecture, schemas, state machines, runnable proof | ✅ PASS |
 | **B** — Integration ready | Contract/idempotency/webhook/visual tests, audit chain | ⏳ Not yet |
 | **C** — Cloud PoC ready | linux/amd64 render, IAM/VPC, cancel/retry on GCP | ⛔ Blocked (needs GCP) |
 | **D** — Production ready | Gate C + load, security review, DR, runbooks, cost ceiling | ⛔ Blocked |
 
+Slice snapshot: **0** PROVEN (2026-06-07) · **0.25** DESIGNED · **0.5** DESIGNED
+(scaffolding only).
+
 Evidence states (`PROVEN` / `DESIGNED` / `BLOCKED`) are tracked in the
 [proof evidence registry](docs/evidence/README.md). Do not promote a
 `DESIGNED` or `BLOCKED` claim to `PROVEN` without attached commands,
 environment fingerprint, logs, metrics, and artifact digests.
+
+## Upstream renderer note
+
+HyperFrames npm latest as of this sync: **0.7.45** (2026-07-09). The local
+proof is pinned to git commit `29d6f1e…` (package semver was not recorded at
+capture). See [project-context.md](project-context.md).
 
 ## Contributing
 

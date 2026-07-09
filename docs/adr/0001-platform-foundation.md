@@ -1,6 +1,10 @@
 # ADR-0001: Vela Platform Foundation
 
-**Status:** Accepted for PoC implementation
+**Status:** Accepted for PoC implementation — **still in force as of 2026-07-09**
+
+> **Status:** living (decision record)  
+> **As of:** 2026-07-09 (reviewed; no decision change)  
+> **See also:** [ADR-0002](0002-cloud-run-execution.md), [docs/index.md](../index.md)
 
 ## Context
 

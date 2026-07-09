@@ -1,16 +1,23 @@
 # Vela Cloud Run Implementation Plan
 
 **Status:** Planning — local Docker development first, Cloud Run as the
-production target
+production target  
+**As of (review):** 2026-07-09  
 **Relates to:** [ADR-0002](../adr/0002-cloud-run-execution.md),
 [implementation readiness](vela-implementation-readiness.md),
 [cloud render spike](../../spikes/cloud-run-render/README.md)
 
+> **Status:** living  
+> **As of:** 2026-07-09  
+> **Gate C:** still **BLOCKED** (no GCP proof environment). Slice 0.5 files under
+> `spikes/cloud-run-render/` are **scaffolding + evidence contract**, not a
+> completed cloud run.  
 > **Public-repo note:** This document uses placeholders for all
 > environment-specific values (`<PROJECT_ID>`, `<REGION>`, `<AR_REPO>`,
 > `<RENDER_BUCKET>`, `<EVIDENCE_BUCKET>`, `<RENDER_SA>`, `<ORCH_SA>`). Never
 > commit real project IDs, account emails, service-account emails, or bucket
-> names.
+> names.  
+> **See also:** [docs/index.md](../index.md), [project-context.md](../../project-context.md)
 
 ## 1. Goal
 

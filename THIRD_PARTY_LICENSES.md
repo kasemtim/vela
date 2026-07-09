@@ -15,9 +15,12 @@ under Apache-2.0 (see [LICENSE](LICENSE)).
 - **Usage in Vela:** Evaluated as the initial rendering engine behind the
   `RendererAdapter` boundary. HyperFrames is **not** vendored into this
   repository. The local renderer proof (`spikes/renderer-local`) builds and
-  runs an upstream HyperFrames image (pinned at version `<HYPERFRAMES_VERSION>`) from a
-  separate checkout. No HyperFrames types are exposed in Vela's public
-  contracts or domain model.
+  runs an upstream HyperFrames image from a separate checkout, pinned at git
+  commit `29d6f1eac9915f435a6dd72cf9ed96431c6afaf8` (package semver was not
+  recorded at capture on 2026-06-07). npm package `hyperframes` latest as of
+  2026-07-09 doc sync: **0.7.45** — use an explicit pin in any future
+  lockfile/image; do not treat latest as the proof pin. No HyperFrames types
+  are exposed in Vela's public contracts or domain model.
 - **Obligations honored:** Apache-2.0 permits commercial use, modification,
   distribution, and embedding, provided license and NOTICE attributions are
   retained. This attribution satisfies the notice requirement; the Apache-2.0

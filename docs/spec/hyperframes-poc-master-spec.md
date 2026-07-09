@@ -1,12 +1,20 @@
 # Hyperframes Affiliate Video PoC - Master Specification
 
-**Status:** HISTORICAL / SUPERSEDED  
-**Date:** 2026-06-07  
+**Status:** historical / SUPERSEDED  
+**Snapshot date:** 2026-06-07  
+**Reviewed unchanged:** 2026-07-09  
 **Decision owner:** TBD
 
+> **Status:** historical  
+> **As of (snapshot):** 2026-06-07  
+> **Reviewed unchanged:** 2026-07-09  
+> **See also:** [docs/index.md](../index.md), [project-context.md](../../project-context.md)
+>
 > **Historical document.** This is the original Docker-Compose-era PoC spec from
 > before the project became **Vela** and adopted Cloud Run. It is retained for
-> context only. For the current architecture and decisions see
+> context only. Pre-Vela naming such as `upstream-system` in this file is
+> intentional historical wording — the current product name is **Vela**.
+> For the current architecture and decisions see
 > [ADR-0001](../adr/0001-platform-foundation.md),
 > [ADR-0002](../adr/0002-cloud-run-execution.md),
 > [vela-implementation-readiness.md](vela-implementation-readiness.md), and
