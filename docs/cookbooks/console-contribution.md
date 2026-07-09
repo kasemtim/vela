@@ -1,23 +1,36 @@
 # Cookbook: Console contribution
 
-> **Status:** living stub  
+> **Status:** living (S0)  
 > **As of:** 2026-07-09  
-> **Fill when:** `vela-app/apps/console` scaffold exists.
+> **UX contract:** [vela-console-ux.md](../spec/vela-console-ux.md)  
+> **Patterns:** [console-screen-patterns.md](console-screen-patterns.md)  
+> **Framework:** React + Vite (ADR-0004); S0 ships static `index.html` shell.
 
-## Intent
+## Layout
 
-How a second contributor changes UI without drifting from
-[vela-console-ux.md](../spec/vela-console-ux.md) and
-[console-screen-patterns.md](console-screen-patterns.md).
+```text
+vela-app/apps/console/
+  index.html      # S0 shell (served by nginx in Dockerfile.console)
+  package.json
+```
 
-## Placeholder checklist
+## Rules
 
-- [ ] Folder layout under `vela-app/apps/console`
-- [ ] How to add a §12 route
-- [ ] How to call API (no direct DB)
-- [ ] Test command via Compose
-- [ ] PR checklist: states + Approve gate + no extra screens
+1. Console talks to the API over HTTP only — no direct DB/storage.
+2. Do not add routes outside readiness §12 without a decision record.
+3. Every screen needs loading / empty / error / success (UX spec).
+4. Approve is a hard gate (UX §6.4 / cloud-run-plan §8).
 
-## Related
+## Run
 
-- [local-dev.md](local-dev.md)
+```bash
+docker compose -f deploy/compose/docker-compose.yml up --build console
+curl -sf localhost:5173/
+```
+
+## PR checklist
+
+- [ ] States covered for touched screens
+- [ ] Approve gate unchanged unless intentional
+- [ ] No screens outside §12
+- [ ] Verified via Compose, not host-only

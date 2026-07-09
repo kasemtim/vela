@@ -3,77 +3,61 @@
 > **Status:** living  
 > **As of:** 2026-07-09  
 > **Plan:** [local-docker-implementation-plan.md](../spec/local-docker-implementation-plan.md)  
-> **Stack decisions:** [ADR-0003](../adr/0003-s0-runtime-and-interim-worker.md)
+> **Stack:** [ADR-0003](../adr/0003-s0-runtime-and-interim-worker.md),
+> [ADR-0004](../adr/0004-s0-gap-closures.md)
 
 ## Goal
 
-One path to run Vela locally: **Compose is the system of record**. Host Node is
-not the primary DX.
+Compose is the system of record for local DX.
 
 ## Prerequisites
 
 - Docker Engine + Compose plugin
 - Git clone of this repo
-- No GCP required for local S0
 
-## After S0 lands (expected layout)
-
-```text
-vela-app/                 # product source
-deploy/compose/           # docker-compose.yml
-.env.example              # copy to .env (gitignored)
-```
-
-Until S0 exists, this cookbook documents the **intended** commands from the
-plan — do not invent alternate host workflows.
-
-## Intended commands
+## Commands (repo root)
 
 ```bash
-# from repo root
-cp .env.example .env   # when file exists
+cp .env.example .env   # optional; compose has defaults
 docker compose -f deploy/compose/docker-compose.yml up --build
 ```
 
-Health checks (ports finalized in compose / `.env.example`):
+Health:
 
 ```bash
-curl -sf localhost:3000/health          # api
-curl -sf localhost:<console-port>/      # console shell
-```
-
-Tests inside Compose:
-
-```bash
-docker compose -f deploy/compose/docker-compose.yml run --rm api pnpm test
+curl -sf localhost:3000/health
+curl -sf localhost:5173/
+docker compose -f deploy/compose/docker-compose.yml run --rm api pnpm --filter @vela/api test
+docker compose -f deploy/compose/docker-compose.yml --profile tools run --rm cli health
 ```
 
 ## Services (S0)
 
 | Service | Role |
 |---|---|
-| `postgres` | system of record |
-| `migrate` | one-shot migrations |
-| `api` | Fastify HTTP API (ADR-0003) |
-| `worker` | interim single process, multi-role modules (ADR-0003) |
-| `console` | operations UI shell → full §12 by MVP |
+| `postgres` | PostgreSQL 16 (host port **5433** by default) |
+| `migrate` | no-op until S2 schema |
+| `api` | Fastify `/health` |
+| `worker` | heartbeat loop |
+| `console` | static S0 shell (React+Vite target) |
+| `cli` | profile `tools` — `vela health` |
 
 ## Rules
 
-1. Bind-mount **`./vela-app` only** — not the whole repo.
+1. Bind-mount product code only when iterating — default images copy `vela-app/`.
 2. If it works on the host but not in Compose, it is **not done**.
 3. Do not import `spikes/` from `vela-app/`.
-4. Secrets stay in gitignored `.env`.
+4. S0 auth: **none** (ADR-0004). Do not expose beyond local trust.
 
-## Troubleshooting (starter)
+## Troubleshooting
 
 | Symptom | Check |
 |---|---|
-| API never healthy | `postgres` healthy? migrate finished? `DATABASE_URL`? |
-| Console blank | console service up? correct port in `.env`? |
-| Permission / volume | avoid mounting repo root |
+| API unhealthy | `docker compose … logs api`; migrate finished? |
+| Console blank | port `5173`? `console` service up? |
+| CLI cannot connect | use `--profile tools` and `VELA_API_BASE=http://api:3000` |
 
 ## Related
 
+- [vela-app/README.md](../../vela-app/README.md)
 - [vela-console-ux.md](../spec/vela-console-ux.md)
-- [project-context.md](../../project-context.md)

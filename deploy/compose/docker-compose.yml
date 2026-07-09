@@ -1,0 +1,97 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-vela}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vela}
+      POSTGRES_DB: ${POSTGRES_DB:-vela}
+    ports:
+      # Host port defaults to 5433 to avoid clashing with local Postgres on 5432.
+      - "${POSTGRES_PORT:-5433}:5432"
+    volumes:
+      - vela_pg_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-vela} -d ${POSTGRES_DB:-vela}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks: [vela-local]
+
+  migrate:
+    image: busybox:1.36
+    volumes:
+      - ./migrate.sh:/migrate.sh:ro
+    entrypoint: ["/bin/sh", "/migrate.sh"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [vela-local]
+    restart: "no"
+
+  api:
+    build:
+      context: ../../vela-app
+      dockerfile: Dockerfile
+    command: ["pnpm", "--filter", "@vela/api", "start"]
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      DATABASE_URL: postgres://${POSTGRES_USER:-vela}:${POSTGRES_PASSWORD:-vela}@postgres:5432/${POSTGRES_DB:-vela}
+    ports:
+      - "${API_PORT:-3000}:3000"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+      start_period: 15s
+    networks: [vela-local]
+
+  worker:
+    build:
+      context: ../../vela-app
+      dockerfile: Dockerfile
+    command: ["pnpm", "--filter", "@vela/worker", "start"]
+    environment:
+      VELA_WORKER_HEARTBEAT_MS: ${VELA_WORKER_HEARTBEAT_MS:-10000}
+      DATABASE_URL: postgres://${POSTGRES_USER:-vela}:${POSTGRES_PASSWORD:-vela}@postgres:5432/${POSTGRES_DB:-vela}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks: [vela-local]
+
+  console:
+    build:
+      context: ../../vela-app
+      dockerfile: Dockerfile.console
+    ports:
+      - "${CONSOLE_PORT:-5173}:80"
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [vela-local]
+
+  cli:
+    build:
+      context: ../../vela-app
+      dockerfile: Dockerfile
+    profiles: ["tools"]
+    working_dir: /app
+    entrypoint: ["node", "apps/cli/src/vela.js"]
+    environment:
+      VELA_API_BASE: http://api:3000
+    depends_on:
+      api:
+        condition: service_healthy
+    networks: [vela-local]
+
+networks:
+  vela-local:
+
+volumes:
+  vela_pg_data:
+  vela_artifacts:
+  vela_render_scratch:

@@ -1,0 +1,95 @@
+# ADR-0004: S0-Ready Gap Closures
+
+**Status:** Accepted — **2026-07-09**  
+**Supersedes:** none  
+**Relates to:** [ADR-0003](0003-s0-runtime-and-interim-worker.md),
+[local-docker-implementation-plan.md](../spec/local-docker-implementation-plan.md),
+[vela-console-ux.md](../spec/vela-console-ux.md)
+
+> **Status:** living (decision record)  
+> **As of:** 2026-07-09
+
+## Context
+
+Pre-S0 audit required remaining PROPOSED items and missing contracts
+(auth, errors, CLI path, console framework, Compose names) to be locked or
+explicitly deferred so scaffold can start without silent assumptions.
+
+## Decisions
+
+### D3 — Local object store — **LOCKED**
+
+- **S0–S1:** filesystem volume (`vela_artifacts` / scratch dirs) only.
+- **MinIO (S3 API):** add when a slice needs presigned/S3-shaped APIs (expected
+  S2+). Not in S0 Compose.
+
+### D4 — Queue / async — **LOCKED**
+
+- **Postgres transactional outbox + `SKIP LOCKED`** (ADR-0001).
+- S0 worker may run an **idle / heartbeat loop** with no real outbox rows yet;
+  schema lands with S2. Do not introduce Redis for S0.
+
+### D8 — HyperFrames version pin — **DEFERRED (explicit)**
+
+- **Out of S0.** Pin an exact npm version in the lockfile **before** the real
+  `RendererAdapter` integration (S5). Until then, adapter remains an interface
+  stub. Do not use floating `latest`.
+
+### D9 — Console framework — **LOCKED**
+
+- **React + Vite** for `vela-app/apps/console`.
+- S0 may ship a **static shell** (placeholder home) served from the console
+  image; Vite/React app structure is the target and may land in the same tree
+  immediately after health shell.
+
+### D10 — CLI location — **LOCKED**
+
+- **`vela-app/apps/cli`** — thin HTTP client against the API (same jobs as
+  console). Binary name: `vela` (via package `bin` when published locally).
+
+### D11 — PoC auth (single operator) — **LOCKED for S0**
+
+- **No authentication** on local Compose API for S0.
+- Bind API to Compose network; publish ports only for local DX.
+- Revisit before any non-loopback / shared environment (static bearer or better).
+
+### D12 — API error JSON shape — **LOCKED**
+
+Stable error body (Fastify replies and CLI parsing):
+
+```json
+{
+  "error": {
+    "code": "string_snake_case",
+    "message": "human-readable",
+    "details": null,
+    "request_id": "string-or-null"
+  }
+}
+```
+
+Success health:
+
+```json
+{ "ok": true, "service": "api", "version": "0.0.0-s0" }
+```
+
+### Compose service names — **LOCKED**
+
+| Compose service | Role |
+|---|---|
+| `postgres` | PostgreSQL 16 |
+| `migrate` | one-shot migrate (no-op OK in S0) |
+| `api` | Fastify API |
+| `worker` | interim multi-role worker (ADR-0003) |
+| `console` | operations UI shell |
+
+Published ports (defaults in `.env.example`): API `3000`, console `5173`,
+Postgres `5432` (local only).
+
+## Consequences
+
+- S0 scaffold may proceed under `vela-app/` + `deploy/compose/`.
+- Cookbook stubs for API/operator fill as endpoints exist; local-dev cookbook
+  must match real paths after this ADR.
+- D7 remains deferred (ADR-0003) until S1/S2 schema tooling choice.

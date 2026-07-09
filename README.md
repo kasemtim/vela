@@ -110,14 +110,14 @@ docs/
 spikes/
   renderer-local/    Runnable local portrait + Thai render proof (Slice 0)
   cloud-run-render/  Cloud Run render spike (Slice 0.5) scaffolding
-vela-app/            (planned) Product source — API, worker, console; see
-                     docs/spec/local-docker-implementation-plan.md
-deploy/compose/      (planned) Local Docker Compose SoT
+vela-app/            Product source (S0 scaffold) — API, worker, console, CLI
+deploy/compose/      Local Docker Compose SoT
 ```
 
 > **MVP note (2026-07-09):** local PoC must deliver readiness §12 operations
 > UX/UI **and** API/CLI job parity under Docker Compose. Product code belongs
-> in `vela-app/` only.
+> in `vela-app/` only. S0: `docker compose -f deploy/compose/docker-compose.yml up --build`
+> then `curl -sf localhost:3000/health`.
 
 ## Local renderer proof
 

@@ -20,6 +20,7 @@
 | [adr/0001-platform-foundation.md](adr/0001-platform-foundation.md) | 2026-07-09 | Still in force; interim worker note → ADR-0003 |
 | [adr/0002-cloud-run-execution.md](adr/0002-cloud-run-execution.md) | 2026-07-09 | Still in force; cloud PoC decisions |
 | [adr/0003-s0-runtime-and-interim-worker.md](adr/0003-s0-runtime-and-interim-worker.md) | 2026-07-09 | **Fastify**; single-worker interim; D7 deferred |
+| [adr/0004-s0-gap-closures.md](adr/0004-s0-gap-closures.md) | 2026-07-09 | D3/D4/D8–D12; Compose names; auth/errors/CLI/console FW |
 | [spec/vela-implementation-readiness.md](spec/vela-implementation-readiness.md) | 2026-07-09 | Gates A–D + slices; §12 UI inventory |
 | [spec/vela-console-ux.md](spec/vela-console-ux.md) | 2026-07-09 | **Console UX contract** (from §12 + approval states) |
 | [spec/cloud-run-plan.md](spec/cloud-run-plan.md) | 2026-07-09 | Dual-track plan; Exp1–3; §8 approval UX |

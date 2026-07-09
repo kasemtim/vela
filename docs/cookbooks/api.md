@@ -1,23 +1,48 @@
 # Cookbook: API usage (PoC)
 
-> **Status:** living stub  
+> **Status:** living (S0 minimal)  
 > **As of:** 2026-07-09  
-> **Fill when:** S1+ endpoints exist under `vela-app/apps/api` (Fastify, ADR-0003).
+> **Auth:** none on local Compose (ADR-0004 D11)  
+> **Errors:** ADR-0004 D12
 
-## Intent
+## Base URL
 
-Repeatable examples for the same operator jobs the console uses: submit, status,
-approve, fetch output. Until the API exists, follow contracts in
-`docs/contracts/` and the local plan DoD.
+```text
+http://localhost:3000
+```
 
-## Placeholder checklist
+Inside Compose network: `http://api:3000`
 
-- [ ] Base URL from Compose
-- [ ] Auth for PoC (single operator) documented
-- [ ] Example: create submission
-- [ ] Example: approve preview
-- [ ] Example: fetch operation + artifact locator
-- [ ] Error shape convention (stable JSON)
+## S0 endpoints
+
+### `GET /health`
+
+```bash
+curl -sf localhost:3000/health
+```
+
+```json
+{ "ok": true, "service": "api", "version": "0.0.0-s0" }
+```
+
+### Error shape (example 404)
+
+```json
+{
+  "error": {
+    "code": "not_found",
+    "message": "Route GET /nope not found",
+    "details": null,
+    "request_id": "req-1"
+  }
+}
+```
+
+## Not yet (post-S0)
+
+- [ ] Create submission
+- [ ] Approve preview
+- [ ] Fetch operation + artifact locator
 
 ## Related
 

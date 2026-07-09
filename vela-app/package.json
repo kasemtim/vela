@@ -1,0 +1,13 @@
+{
+  "name": "vela-app",
+  "private": true,
+  "version": "0.0.0-s0",
+  "packageManager": "pnpm@9.15.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "pnpm --filter @vela/api test",
+    "lint": "echo 'S0: no lint yet'"
+  }
+}

@@ -8,9 +8,9 @@
 ## What this is
 
 Vela is a **docs-first / PoC** operations platform that turns structured content
-and digital assets into reviewed, verified **9:16 portrait video**. This
-repository currently contains **contracts, ADRs, specs, evidence, and spikes** —
-not application source.
+and digital assets into reviewed, verified **9:16 portrait video**. Product
+source lives under **`vela-app/`** (S0 scaffold); contracts, ADRs, specs,
+evidence, and spikes remain under `docs/` and `spikes/`.
 
 ## Hard boundaries
 
@@ -73,21 +73,21 @@ in any future image/lockfile; do not treat “latest” as a proof pin.
 - Not BMAD-installed in-tree (`_bmad` lives in the sibling `agent-workflow`
   workspace when using Party Mode / skills)
 
-## Application source (planned)
+## Application source
 
-Product code will live under **`vela-app/`** (pnpm workspace), orchestrated by
+Product code lives under **`vela-app/`** (pnpm workspace), orchestrated by
 **`deploy/compose/`** for all local development (`api`, `worker`, `console`,
-`postgres`). See
+`postgres`, `cli` profile). See
 [docs/spec/local-docker-implementation-plan.md](docs/spec/local-docker-implementation-plan.md)
-(branch `plan/local-docker-app-scaffold`).
+and [docs/cookbooks/local-dev.md](docs/cookbooks/local-dev.md).
 
 **MVP (feeds Gate B):** full PoC operations UX/UI per readiness §12 **and** the
 same operator job completable via **Console UI + API/CLI**. Do not place
 runnable product source under `docs/` or `spikes/`.
 
-**Locked decisions (2026-07-09):** D2 = `vela-app/`; D6 = console/UX in MVP;
-D5 = Fastify; D1 = TypeScript/Node 22; single-worker interim = [ADR-0003](docs/adr/0003-s0-runtime-and-interim-worker.md).
-D7 deferred until S1/S2.
+**Locked decisions (2026-07-09):** D1–D6, D9–D12 locked (ADR-0003 / ADR-0004).
+D7 deferred (S1/S2). D8 HyperFrames pin deferred until S5.
+S0 scaffold exists under `vela-app/` + `deploy/compose/`.
 
 **UX / cookbooks:** [docs/spec/vela-console-ux.md](docs/spec/vela-console-ux.md),
 [docs/cookbooks/](docs/cookbooks/).

@@ -192,14 +192,18 @@ docker compose -f deploy/compose/docker-compose.yml up --build
 
 | ID | Topic | Decision | Status |
 |---|---|---|---|
-| D1 | API language / runtime | TypeScript / Node 22 | **LOCKED** (with D5 / ADR-0003) |
+| D1 | API language / runtime | TypeScript / Node 22 (S0 JS ESM OK) | **LOCKED** (ADR-0003) |
 | D2 | Product source root | **`vela-app/` + pnpm workspaces** | **LOCKED 2026-07-09** |
-| D3 | Local object store | Filesystem volume first; MinIO when S3 API needed | PROPOSED |
-| D4 | Queue | Postgres outbox + SKIP LOCKED (ADR-0001) | PROPOSED |
-| D5 | HTTP framework | **Fastify** | **LOCKED 2026-07-09** ([ADR-0003](../adr/0003-s0-runtime-and-interim-worker.md)) |
-| D6 | Console / UX in MVP | **IN MVP** — full PoC UX/UI (readiness §12) + API/CLI job parity | **LOCKED 2026-07-09** |
-| D7 | DB access / migrations | Prisma / Drizzle / node-pg + SQL | **DEFERRED** until S1/S2 (ADR-0003) |
-| D8 | HyperFrames pin | Explicit lockfile pin when adapter goes live; not floating `latest` | PROPOSED |
+| D3 | Local object store | **Filesystem volumes in S0–S1**; MinIO when S3 API needed | **LOCKED** ([ADR-0004](../adr/0004-s0-gap-closures.md)) |
+| D4 | Queue | **Postgres outbox + SKIP LOCKED**; S0 worker heartbeat only | **LOCKED** (ADR-0004) |
+| D5 | HTTP framework | **Fastify** | **LOCKED** (ADR-0003) |
+| D6 | Console / UX in MVP | **IN MVP** — full PoC UX/UI (§12) + API/CLI | **LOCKED 2026-07-09** |
+| D7 | DB access / migrations | Prisma / Drizzle / SQL | **DEFERRED** until S1/S2 (ADR-0003) |
+| D8 | HyperFrames pin | Pin before S5 adapter; stub in S0 | **DEFERRED** (ADR-0004) |
+| D9 | Console framework | **React + Vite** (S0 static shell OK) | **LOCKED** (ADR-0004) |
+| D10 | CLI location | **`vela-app/apps/cli`** (`vela` binary) | **LOCKED** (ADR-0004) |
+| D11 | PoC auth | **None on local Compose S0** | **LOCKED** (ADR-0004) |
+| D12 | Error JSON shape | `{ error: { code, message, details, request_id } }` | **LOCKED** (ADR-0004) |
 
 ## 7. MVP surfaces (LOCKED — D6)
 
@@ -344,13 +348,13 @@ block S1.
 
 On branch `plan/local-docker-app-scaffold`:
 
-1. [ ] Create `vela-app/` tree + pnpm workspace + Node 22
-2. [ ] Create `deploy/compose/docker-compose.yml` (postgres, migrate, api, worker, console)
-3. [ ] API health endpoint + test; console shell
-4. [ ] `.env.example` + `vela-app/README.md`
-5. [ ] Keep [docs/index.md](../index.md) / [project-context.md](../../project-context.md) in sync
-6. [ ] Do **not** move `docs/` or `spikes/`
-7. [ ] Do **not** add HyperFrames dependency yet
+1. [x] Create `vela-app/` tree + pnpm workspace + Node 22
+2. [x] Create `deploy/compose/docker-compose.yml` (postgres, migrate, api, worker, console)
+3. [x] API health endpoint + test; console shell
+4. [x] `.env.example` + `vela-app/README.md`
+5. [x] Keep [docs/index.md](../index.md) / [project-context.md](../../project-context.md) in sync
+6. [x] Do **not** move `docs/` or `spikes/`
+7. [x] Do **not** add HyperFrames dependency yet
 
 **Merge when:**
 
@@ -365,11 +369,9 @@ docker compose -f deploy/compose/docker-compose.yml run --rm api pnpm test
 
 | ID | Question | Impact if wrong | Needed by | Status |
 |---|---|---|---|---|
-| D2 | Product source folder name | path churn | S0 | **LOCKED: `vela-app/`** |
-| D6 | Console/UX in MVP + API/CLI | Gate B scope | MVP | **LOCKED: full PoC UI (§12) + API/CLI** |
-| D5 | HTTP framework | scaffold churn | S0 | **LOCKED: Fastify (ADR-0003)** |
-| D7 | Prisma vs Drizzle vs SQL | migration story | S1/S2 | **DEFERRED (ADR-0003)** |
-| D1 | TS / Node 22 | runtime | S0 | **LOCKED with D5** |
+| D1–D6, D9–D12 | See matrix §6 | S0 | **LOCKED** (ADR-0003 / ADR-0004) |
+| D7 | Prisma vs Drizzle vs SQL | S1/S2 | **DEFERRED** |
+| D8 | HyperFrames pin | before S5 | **DEFERRED** |
 
 ## 11. Risks & mitigations
 
@@ -391,7 +393,8 @@ docker compose -f deploy/compose/docker-compose.yml run --rm api pnpm test
 - [x] D2 and D6 locked
 - [x] D5 Fastify + interim worker (ADR-0003); D7 deferred
 - [x] Console UX spec + cookbooks added
-- [ ] S0 scaffold PR (`vela-app/` code) opened from this branch
+- [x] S0-ready gaps closed (ADR-0004) + `vela-app/` / `deploy/compose/` scaffold
+- [ ] Gate B / full §12 UI (post-S0)
 
 ## Appendix A — Mapping from SUPERSEDED master
 

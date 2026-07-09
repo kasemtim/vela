@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Vela Console (S0)</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f4f5f7;
+        --fg: #1a1a1a;
+        --muted: #5c5c5c;
+        --accent: #0b5fff;
+      }
+      body {
+        margin: 0;
+        font-family: ui-sans-serif, system-ui, sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      header {
+        padding: 1rem 1.25rem;
+        border-bottom: 1px solid #d8dbe2;
+        background: #fff;
+      }
+      header strong {
+        font-size: 1.125rem;
+      }
+      main {
+        max-width: 40rem;
+        margin: 2rem auto;
+        padding: 0 1.25rem;
+      }
+      h1 {
+        font-size: 1.25rem;
+        margin: 0 0 0.5rem;
+      }
+      p {
+        color: var(--muted);
+        line-height: 1.5;
+      }
+      code {
+        font-size: 0.9em;
+      }
+      a {
+        color: var(--accent);
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <strong>Vela</strong> · operations console (S0 shell)
+    </header>
+    <main>
+      <h1>Console shell is up</h1>
+      <p>
+        This is the S0 placeholder. Full PoC screens follow readiness §12 —
+        see <code>docs/spec/vela-console-ux.md</code>. Target stack: React + Vite
+        (ADR-0004).
+      </p>
+      <p>
+        API health:
+        <a href="http://localhost:3000/health">localhost:3000/health</a>
+      </p>
+    </main>
+  </body>
+</html>

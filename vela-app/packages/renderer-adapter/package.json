@@ -1,0 +1,10 @@
+{
+  "name": "@vela/renderer-adapter",
+  "version": "0.0.0-s0",
+  "private": true,
+  "type": "module",
+  "description": "Interface stub only — HyperFrames pin deferred to S5 (ADR-0004 D8)",
+  "exports": {
+    ".": "./src/index.js"
+  }
+}

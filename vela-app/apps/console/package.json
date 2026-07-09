@@ -1,0 +1,6 @@
+{
+  "name": "@vela/console",
+  "version": "0.0.0-s0",
+  "private": true,
+  "description": "S0 static shell; React+Vite is the locked target (ADR-0004)"
+}
