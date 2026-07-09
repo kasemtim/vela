@@ -47,11 +47,14 @@ explicitly deferred so scaffold can start without silent assumptions.
 - **`vela-app/apps/cli`** — thin HTTP client against the API (same jobs as
   console). Binary name: `vela` (via package `bin` when published locally).
 
-### D11 — PoC auth (single operator) — **LOCKED for S0**
+### D11 — PoC auth (single operator) — **LOCKED for S0; SUPERSEDED by ADR-0005**
 
-- **No authentication** on local Compose API for S0.
-- Bind API to Compose network; publish ports only for local DX.
-- Revisit before any non-loopback / shared environment (static bearer or better).
+- **Historical (S0 smoke only):** no authentication on local Compose API.
+- **Current (2026-07-09):** superseded by [ADR-0005](0005-security-parity-across-environments.md).
+  Default profile after Slice **S0.9** is `saas-parity` (auth on). Legacy
+  `s0-insecure` is opt-in only until removed before Gate C.
+- Gate B and deployable MVP **require** auth — see
+  [security-baseline-v1.md](../spec/security-baseline-v1.md).
 
 ### D12 — API error JSON shape — **LOCKED**
 

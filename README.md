@@ -14,11 +14,13 @@ The reference integration evaluates a pluggable rendering engine
 adapter boundary; it can be swapped without changing the public contracts.
 
 > **Status:** living overview — **As of:** 2026-07-09  
-> Vela is at the **local proof-of-concept** stage. The product, architecture,
-> security model, and contracts are defined; this repository is still
-> **docs / contracts / spikes** (no application source yet). Cloud validation
-> remains **blocked** on a Google Cloud proof environment (Gate C).  
+> Vela is at the **local proof-of-concept** stage. Product code lives under
+> **`vela-app/`** (S0 scaffold); security parity across local and Cloud Run is
+> defined in [ADR-0005](docs/adr/0005-security-parity-across-environments.md).
+> Cloud validation remains **blocked** on a Google Cloud proof environment
+> (Gate C).  
 > See [implementation readiness](docs/spec/vela-implementation-readiness.md),
+> [security baseline v1](docs/spec/security-baseline-v1.md),
 > [project context](project-context.md), and [docs index](docs/index.md).
 
 ## What Vela does
@@ -102,7 +104,7 @@ docs/
   index.md      Documentation map
   adr/          Architecture decision records
   spec/         Implementation-readiness, cloud-run plan, local Docker plan,
-                historical PoC spec
+                security parity plan, security baseline v1
   contracts/    JSON Schemas (source bundle, creative IR, submission,
                 operation) + fixtures
   evidence/     Proof evidence registry and reports
@@ -116,8 +118,10 @@ Makefile           `make up` / `make health` / `make test`
 ```
 
 > **MVP note (2026-07-09):** local PoC must deliver readiness §12 operations
-> UX/UI **and** API/CLI job parity under Docker Compose. Product code belongs
-> in `vela-app/` only.
+> UX/UI **and** API/CLI job parity under Docker Compose, with **the same
+> security policy as Cloud Run** ([ADR-0005](docs/adr/0005-security-parity-across-environments.md)).
+> Product code belongs in `vela-app/` only. Slice **S0.9** (security uplift)
+> precedes feature work (S1+).
 >
 > ```bash
 > make up && make health
@@ -152,7 +156,7 @@ Draft v1 JSON Schemas are published under
 | Gate | Meaning | State (as of 2026-07-09) |
 |---|---|---|
 | **A** — Local implementation ready | Architecture, schemas, state machines, runnable proof | ✅ PASS |
-| **B** — Integration ready | Contract/idempotency/webhook/visual tests, audit chain | ⏳ Not yet |
+| **B** — Integration ready | Contract tests, audit chain, security baseline v1 | ⏳ Not yet (S0.9 + S1–S7) |
 | **C** — Cloud PoC ready | linux/amd64 render, IAM/VPC, cancel/retry on GCP | ⛔ Blocked (needs GCP) |
 | **D** — Production ready | Gate C + load, security review, DR, runbooks, cost ceiling | ⛔ Blocked |
 

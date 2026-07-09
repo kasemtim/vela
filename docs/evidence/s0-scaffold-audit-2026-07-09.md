@@ -6,6 +6,8 @@
 > **Method:** BMAD Party Mode roundtable (Winston, Amelia, Mary, Murat) + repo
 > verification — not assumptions  
 > **Related:** [local-docker-implementation-plan.md](../spec/local-docker-implementation-plan.md),
+> [security-parity-implementation-plan.md](../spec/security-parity-implementation-plan.md),
+> [ADR-0005](../adr/0005-security-parity-across-environments.md),
 > [s0-security-review-2026-07-09.md](s0-security-review-2026-07-09.md),
 > [ADR-0003](../adr/0003-s0-runtime-and-interim-worker.md),
 > [ADR-0004](../adr/0004-s0-gap-closures.md)
@@ -17,7 +19,7 @@
 | Gate A (local implementation ready) | ✅ PASS — unchanged |
 | S0 scaffold (Compose + `vela-app/`) | ✅ Smoke-passed (`make up`, `health`, `test`, `cli-health`) |
 | Gate B / MVP (readiness §12 + API/CLI parity) | ⏳ NOT YET — large implementation + evidence gap remains |
-| Ready to start S1 (contracts/domain) | ⚠️ **4 blockers** must close first (see §3) |
+| Ready to start S1 (contracts/domain) | ⚠️ **S0.9 + 4 blockers** — see §3 and [security-parity plan](../spec/security-parity-implementation-plan.md) |
 
 **Bottom line:** The plan, ADRs, UX spec, cookbooks, and S0 scaffold are
 internally consistent and sufficient to *start* S1 after closing four
@@ -200,23 +202,38 @@ See [vela-console-ux.md](../spec/vela-console-ux.md) for route contracts.
 ## 6. Recommended closure order
 
 ```text
-Now (pre-S1):
-  G-01 → G-02 → G-03 → G-04 → record S0 smoke in CI
+S0.9 (security parity — ADR-0005, blocks S1):
+  Auth middleware + SecretProvider + saas compose profile + TLS edge
+  G-01 → G-02 → G-03 → G-04 + auth contract test + secret scan CI
 
 S1:
-  E-05 contracts package + D-02 acceptance doc
+  E-05 contracts package + D-02 acceptance doc + RBAC on routes
 
 S2–S4:
-  Outbox, IR, validation tests (T-02)
+  Outbox, IR, validation tests (T-02); audit table
 
 Before S5:
-  G-05, G-06, G-07 (pin D8), G-08
+  G-05, G-06, G-07 (pin D8), G-08 egress
 
 Before Gate B / MVP:
   S6 all §12 screens + D-03 design tokens
   E-08 parity matrix + T-03
-  Full audit chain per readiness §9
+  security-baseline-v1 evidence + full audit chain per readiness §9
 ```
+
+## 8. Security parity uplift (2026-07-09 Party Mode)
+
+User requirement: **same security posture local and Cloud Run / SaaS** — no
+weaker dev mode.
+
+| Document | Role |
+|---|---|
+| [ADR-0005](../adr/0005-security-parity-across-environments.md) | D13–D20 locked |
+| [security-parity-implementation-plan.md](../spec/security-parity-implementation-plan.md) | Slice S0.9 executable plan |
+| [security-baseline-v1.md](../spec/security-baseline-v1.md) | Gate B customer summary |
+
+**S0 is non-compliant** with the new bar until S0.9 completes. D11 (no auth)
+superseded — `saas-parity` becomes default `make up`.
 
 ## 7. Audit sign-off
 
@@ -229,4 +246,4 @@ Before Gate B / MVP:
 
 **Gate A:** unchanged PASS.  
 **S0 scaffold:** acceptable to merge after blockers are tracked (this doc).  
-**Gate B:** do not claim until §5 slices + parity evidence exist.
+**Gate B:** do not claim until S0.9 + §5 slices + security baseline evidence exist.

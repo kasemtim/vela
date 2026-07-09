@@ -1,9 +1,9 @@
 # Vela application source
 
-> **S0 scaffold** — Compose is the system of record.
-> See [docs/cookbooks/local-dev.md](../docs/cookbooks/local-dev.md) and
-> [ADR-0003](../docs/adr/0003-s0-runtime-and-interim-worker.md) /
-> [ADR-0004](../docs/adr/0004-s0-gap-closures.md).
+> **S0 scaffold** — Compose is the system of record.  
+> **Security:** [ADR-0005](../docs/adr/0005-security-parity-across-environments.md) —
+> Slice **S0.9** adds auth/TLS/hardening before S1.
+> See [security-parity-implementation-plan.md](../docs/spec/security-parity-implementation-plan.md).
 
 ## Layout
 
@@ -13,6 +13,9 @@ apps/worker    Interim single worker (heartbeat in S0)
 apps/console   Operations UI shell (React+Vite target; S0 static shell)
 apps/cli       `vela` CLI → API
 packages/shared  Error/health contracts
+packages/auth    (S0.9) Auth middleware
+packages/secrets (S0.9) SecretProvider
+policies/        Policy-as-code bundle (ADR-0005)
 ```
 
 ## Run

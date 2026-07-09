@@ -4,7 +4,9 @@
 > **As of:** 2026-07-09  
 > **Branch:** `plan/local-docker-app-scaffold`  
 > **Scope:** `vela-app/`, `deploy/local/`, `Makefile`, `.env.example`, related ADRs  
-> **Stage:** Local PoC / S0 — **not production** (ADR-0004 D11: no auth)  
+> **Stage:** Local PoC / S0 — transitional until **Slice S0.9**  
+> **Remediation:** [ADR-0005](../adr/0005-security-parity-across-environments.md),
+> [security-parity-implementation-plan.md](../spec/security-parity-implementation-plan.md)  
 > **Related:** [SECURITY.md](../../SECURITY.md),
 > [vela-implementation-readiness.md §10](../spec/vela-implementation-readiness.md),
 > [s0-scaffold-audit-2026-07-09.md](s0-scaffold-audit-2026-07-09.md)
@@ -19,10 +21,12 @@
 | Low | 4 |
 | Informational | 3 |
 
-**Verdict:** Acceptable for **local-only S0 development** with documented
-constraints. Do **not** expose this stack to untrusted networks or use default
-credentials outside localhost. Several findings become **blocking before S5**
-(renderer) or **before any shared/staging deployment**.
+**Verdict (original S0):** Acceptable only under **`s0-insecure`** profile for
+isolated local debugging.
+
+**Verdict (post ADR-0005):** Findings below are **tracked for remediation in
+Slice S0.9**. Default stack must move to **`saas-parity`** before S1. Do not
+expose current S0 defaults to untrusted networks.
 
 ## Findings
 
@@ -81,14 +85,18 @@ uses default bind (all interfaces on some Docker setups).
 
 ## Remediation roadmap
 
-| When | Action |
+| Finding | Remediation (ADR-0005 / S0.9) |
 |---|---|
-| **Pre-S1** | Lockfile + `.dockerignore`; CI with frozen deps |
-| **S1** | Error message sanitization policy; stable public error codes only |
-| **Pre-S2** | Threat model update for file upload / intake |
-| **Pre-S5** | Non-root containers; `deploy/local/seccomp/`; mount scratch with correct uid |
-| **Pre-Gate B** | Auth for operator endpoints; CSP + security headers on console |
-| **Pre-Gate C** | IAM, VPC egress, Cloud Run identity — per ADR-0002 |
+| High: default DB creds | D15 SecretProvider; remove plaintext defaults |
+| High: no API auth | D14 auth middleware; `saas-parity` default |
+| High: root containers | D17 non-root Dockerfile + compose hardening |
+| Medium: error message leak | S1 error sanitization policy |
+| Medium: no lockfile / dockerignore | S0.9.1–0.9.2 |
+| Medium: postgres host port | `saas` profile: internal only |
+| Low: no CSP | S6 console SPA |
+| Renderer / egress | S5 + D16 network policy |
+
+Full plan: [security-parity-implementation-plan.md](../spec/security-parity-implementation-plan.md).
 
 ## Review method
 
@@ -97,4 +105,4 @@ Findings were produced by manual review of branch diff against `main`, reading
 `compose.yaml`, Dockerfiles, API error handler, CLI, console shell, and
 `.env.example`, cross-checked with ADR-0004 and readiness §10.
 
-**Next review:** after S1 contracts land or before any non-local deployment.
+**Next review:** after Slice S0.9 completes, then before Gate C deploy.

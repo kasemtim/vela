@@ -33,6 +33,9 @@ Evidence states:
 | S0 Compose scaffold smoke (`make up/health/test/cli-health`) | PROVEN (local, manual) | Implementation |
 | S0 scaffold + MVP gap audit | PROVEN (doc) | Implementation |
 | S0 scaffold security review | PROVEN (doc) | Implementation |
+| Security parity plan (ADR-0005) | PROVEN (doc) | Implementation |
+| S0.9 security uplift (saas-parity default) | DESIGNED | Implementation |
+| Security parity CI (dual profile) | DESIGNED | Implementation |
 
 ## Gate narrative (mirrored)
 
@@ -50,6 +53,6 @@ Reports:
 
 - [local-renderer-proof-2026-06-07.md](local-renderer-proof-2026-06-07.md)
 - [s0-scaffold-audit-2026-07-09.md](s0-scaffold-audit-2026-07-09.md)
-- [s0-security-review-2026-07-09.md](s0-security-review-2026-07-09.md)
+- [s0-security-review-2026-07-09.md](s0-security-review-2026-07-09.md) — remediated by [ADR-0005](../adr/0005-security-parity-across-environments.md)
 - Slice 0.5 evidence *contract* (not a completed run):
   [spikes/cloud-run-render/EVIDENCE.md](../../spikes/cloud-run-render/EVIDENCE.md)

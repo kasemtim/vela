@@ -31,8 +31,9 @@ For each row marked complete:
 
 1. Same domain state transition from all three surfaces.  
 2. Same error codes (ADR-0004 envelope) on failure.  
-3. Automated test or recorded evidence in `docs/evidence/`.  
-4. Console does not bypass API (no direct DB/renderer calls).
+3. **Authenticated** access required (ADR-0005 D14) — parity tests use valid tokens.  
+4. Automated test or recorded evidence in `docs/evidence/`.  
+5. Console does not bypass API (no direct DB/renderer calls).
 
 ## Test harness (planned)
 

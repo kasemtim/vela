@@ -5,9 +5,10 @@ changes and the rules that keep the project's contracts, provenance, and
 security guarantees intact.
 
 > **Status:** living — **As of:** 2026-07-09  
-> **Project stage:** Vela is at the **local proof-of-concept** stage. Today the
-> repository is documentation, contracts, and a runnable render proof — not yet
-> a full application. Gate **A** PASS · **B** NOT YET · **C/D** BLOCKED (GCP).
+> **Project stage:** Vela has an **S0 scaffold** under `vela-app/` plus docs and
+> proofs. **Slice S0.9** (security parity per
+> [ADR-0005](docs/adr/0005-security-parity-across-environments.md)) precedes
+> feature work. Gate **A** PASS · **B** NOT YET · **C/D** BLOCKED (GCP).
 > See [project-context.md](project-context.md),
 > [implementation readiness](docs/spec/vela-implementation-readiness.md), and
 > [ADR-0001](docs/adr/0001-platform-foundation.md) before proposing structural

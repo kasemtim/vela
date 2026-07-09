@@ -4,6 +4,8 @@
 > **As of:** 2026-07-09  
 > **Compose project:** `vela` (`deploy/local/compose.yaml`)  
 > **Plan:** [local-docker-implementation-plan.md](../spec/local-docker-implementation-plan.md)  
+> **Security:** [ADR-0005](../adr/0005-security-parity-across-environments.md),
+> [security-parity-implementation-plan.md](../spec/security-parity-implementation-plan.md)  
 > **Stack:** [ADR-0003](../adr/0003-s0-runtime-and-interim-worker.md),
 > [ADR-0004](../adr/0004-s0-gap-closures.md)
 
@@ -12,16 +14,23 @@
 Compose is the system of record for local DX. Prefer **Make** targets from the
 repo root.
 
+**Security target (ADR-0005):** default local stack uses the **`saas-parity`**
+profile — same auth, TLS, and hardening policy as Cloud Run. A legacy
+**`dev-insecure`** profile is opt-in only until Slice S0.9 lands.
+
 ## Prerequisites
 
 - Docker Engine + Compose plugin
 - Git clone of this repo
+- (S0.9+) `mkcert` or documented TLS bootstrap for `https://api.vela.local`
 
 ## Commands (repo root)
 
+### Current (S0 — transitional)
+
 ```bash
 cp .env.example .env   # optional; compose has defaults
-make up                # docker compose -f deploy/local/compose.yaml up --build -d
+make up                # S0: plain HTTP, no auth (until S0.9)
 make health
 make test
 make cli-health
@@ -29,50 +38,59 @@ make logs
 make down
 ```
 
-Equivalent raw Compose:
+### Target (after Slice S0.9)
+
+```bash
+make secrets-bootstrap # decrypt/generate local secrets (planned)
+make up                # saas-parity profile (default)
+make health            # TLS + auth-aware checks
+make auth-test         # contract: 401 without credential
+make up-insecure       # explicit s0-insecure opt-in only
+```
+
+Equivalent raw Compose (S0):
 
 ```bash
 docker compose -f deploy/local/compose.yaml up --build -d
 curl -sf localhost:3000/health
-curl -sf localhost:5173/
-docker compose -f deploy/local/compose.yaml run --rm api pnpm --filter @vela/api test
-docker compose -f deploy/local/compose.yaml --profile tools run --rm cli health
 ```
 
-Containers appear as `vela-api`, `vela-worker`, `vela-console`, `vela-postgres`
-(project name `vela`).
+Containers: `vela-api`, `vela-worker`, `vela-console`, `vela-postgres`.
 
 ## Services (S0)
 
 | Service | Container | Role |
 |---|---|---|
-| `postgres` | `vela-postgres` | PostgreSQL 16 (host port **5433** by default) |
+| `postgres` | `vela-postgres` | PostgreSQL 16 (host **5433** in S0) |
 | `migrate` | `vela-migrate` | no-op until S2 schema |
 | `api` | `vela-api` | Fastify `/health` |
 | `worker` | `vela-worker` | heartbeat loop |
 | `console` | `vela-console` | static S0 shell (React+Vite target) |
 | `cli` | (tools profile) | `vela health` |
 
-Images: `vela/runtime:local` (api/worker/cli), `vela/console:local`.
+Images: `vela/runtime:local`, `vela/console:local`.
 
 ## Rules
 
 1. Prefer `make up` / `make down` so the project name stays `vela`.
 2. If it works on the host but not in Compose, it is **not done**.
 3. Do not import `spikes/` from `vela-app/`.
-4. S0 auth: **none** (ADR-0004). Do not expose beyond local trust.
+4. **Do not** rely on no-auth outside `dev-insecure` profile (ADR-0005).
+5. Do not expose the stack beyond localhost without TLS and auth (S0.9+).
 
 ## Troubleshooting
 
 | Symptom | Check |
 |---|---|
-| API unhealthy | `make logs` or `docker compose -f deploy/local/compose.yaml logs api` |
+| API unhealthy | `make logs` |
 | Console blank | port `5173`? `vela-console` up? |
-| CLI cannot connect | `make cli-health` (profile `tools`, `VELA_API_BASE=http://api:3000`) |
-| Old `compose-*` containers | `docker compose -f deploy/compose/...` is gone — use `deploy/local` + `make down` on any leftover project |
+| CLI cannot connect | `make cli-health` (profile `tools`) |
+| 401 after S0.9 | set `VELA_API_KEY` or run `vela login` |
+| TLS errors | trust local CA / `mkcert` install |
 
 ## Related
 
 - [vela-app/README.md](../../vela-app/README.md)
+- [security-baseline-v1.md](../spec/security-baseline-v1.md)
 - [vela-console-ux.md](../spec/vela-console-ux.md)
 - [Makefile](../../Makefile)

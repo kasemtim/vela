@@ -1,8 +1,9 @@
 # Security Policy
 
 > **Status:** living — **As of:** 2026-07-09  
-> PoC stage: docs/contracts/spikes only; no production Cloud Run deployment
-> (Gate C blocked). Threat model still treats generated source as untrusted.
+> PoC stage: `vela-app/` S0 scaffold + docs; security parity per
+> [ADR-0005](docs/adr/0005-security-parity-across-environments.md).
+> No production Cloud Run deployment yet (Gate C blocked).
 
 Vela's threat model treats **all generated source and externally supplied
 content as untrusted**. Security is a first-class concern even at the
@@ -63,7 +64,10 @@ especially valuable.
 ## S0 scaffold review (2026-07-09)
 
 Local Compose + `vela-app/` S0 scaffold was reviewed on branch
-`plan/local-docker-app-scaffold`. Summary: acceptable for **localhost-only**
-development with default dev credentials; no auth (ADR-0004 D11); containers run
-as root until S5. Full findings:
-[docs/evidence/s0-security-review-2026-07-09.md](docs/evidence/s0-security-review-2026-07-09.md).
+`plan/local-docker-app-scaffold`. **Remediation:** [ADR-0005](docs/adr/0005-security-parity-across-environments.md)
+and [security-parity-implementation-plan.md](docs/spec/security-parity-implementation-plan.md)
+(Slice S0.9). Customer summary: [security-baseline-v1.md](docs/spec/security-baseline-v1.md).
+
+Prior findings (no auth, root containers, default creds) are **accepted only
+under `s0-insecure` profile** until S0.9 completes; default path becomes
+`saas-parity`.

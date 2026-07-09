@@ -26,9 +26,11 @@ evidence, and spikes remain under `docs/` and `spikes/`.
 1. [docs/index.md](docs/index.md) — map of the documentation set
 2. [ADR-0001](docs/adr/0001-platform-foundation.md) — platform foundation
 3. [ADR-0002](docs/adr/0002-cloud-run-execution.md) — Cloud Run execution
-4. [vela-implementation-readiness.md](docs/spec/vela-implementation-readiness.md)
-5. [cloud-run-plan.md](docs/spec/cloud-run-plan.md)
-6. [docs/evidence/README.md](docs/evidence/README.md) — proof registry
+4. [ADR-0005](docs/adr/0005-security-parity-across-environments.md) — security parity (local = SaaS policy)
+5. [vela-implementation-readiness.md](docs/spec/vela-implementation-readiness.md)
+6. [cloud-run-plan.md](docs/spec/cloud-run-plan.md)
+7. [security-parity-implementation-plan.md](docs/spec/security-parity-implementation-plan.md)
+8. [docs/evidence/README.md](docs/evidence/README.md) — proof registry
 
 Historical / superseded: `docs/spec/hyperframes-poc-master-spec.md`,
 `docs/research/technical-upstream-renderer-research-2026-06-07.md`.
@@ -38,7 +40,7 @@ Historical / superseded: `docs/spec/hyperframes-poc-master-spec.md`,
 | Gate | Meaning | State (as of 2026-07-09) |
 |---|---|---|
 | **A** — Local implementation ready | Architecture, schemas, runnable local proof | ✅ PASS |
-| **B** — Integration ready | Contract/idempotency/webhook/visual tests, audit chain | ⏳ NOT YET (needs implementation evidence) |
+| **B** — Integration ready | Contract/idempotency/webhook/visual tests, audit chain, **security baseline v1** | ⏳ NOT YET (needs S0.9 + implementation evidence) |
 | **C** — Cloud PoC ready | linux/amd64 render, IAM/VPC, cancel/retry on GCP | ⛔ BLOCKED (needs GCP proof environment) |
 | **D** — Production ready | Gate C + load, security, DR, runbooks, cost ceiling | ⛔ BLOCKED |
 
@@ -85,16 +87,19 @@ and [docs/cookbooks/local-dev.md](docs/cookbooks/local-dev.md).
 same operator job completable via **Console UI + API/CLI**. Do not place
 runnable product source under `docs/` or `spikes/`.
 
-**Locked decisions (2026-07-09):** D1–D6, D9–D12 locked (ADR-0003 / ADR-0004).
+**Locked decisions (2026-07-09):** D1–D6, D9–D12 (ADR-0003 / ADR-0004).
+**D11 superseded** by [ADR-0005](docs/adr/0005-security-parity-across-environments.md)
+(D13–D20: security parity local = Cloud Run / SaaS policy).
 D7 deferred (S1/S2). D8 HyperFrames pin deferred until S5.
-S0 scaffold exists under `vela-app/` + `deploy/local/`.
+S0 scaffold exists; **Slice S0.9 (security uplift) blocks S1**.
 
 **UX / cookbooks:** [docs/spec/vela-console-ux.md](docs/spec/vela-console-ux.md),
 [docs/cookbooks/](docs/cookbooks/).
 
 **Latest audits (2026-07-09):** [S0 scaffold + MVP gaps](docs/evidence/s0-scaffold-audit-2026-07-09.md),
 [security review](docs/evidence/s0-security-review-2026-07-09.md),
-[parity matrix stub](docs/spec/api-cli-console-parity.md).
+[security parity plan](docs/spec/security-parity-implementation-plan.md),
+[security baseline v1](docs/spec/security-baseline-v1.md).
 
 ## Spikes
 

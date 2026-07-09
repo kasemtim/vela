@@ -2,10 +2,12 @@
 
 > **Status:** living draft  
 > **Branch:** `plan/local-docker-app-scaffold`  
-> **As of:** 2026-07-09 (sync: `vela-app`; MVP UX/UI + API/CLI; D5 Fastify; ADR-0003)  
+> **As of:** 2026-07-09 (sync: security parity ADR-0005; S0.9 before S1)  
 > **Related:** [ADR-0001](../adr/0001-platform-foundation.md),
 > [ADR-0002](../adr/0002-cloud-run-execution.md),
 > [ADR-0003](../adr/0003-s0-runtime-and-interim-worker.md),
+> [ADR-0005](../adr/0005-security-parity-across-environments.md),
+> [security-parity-implementation-plan.md](security-parity-implementation-plan.md),
 > [vela-implementation-readiness.md](vela-implementation-readiness.md)
 > (§12 UI scope, §16 slices),
 > [vela-console-ux.md](vela-console-ux.md),
@@ -204,8 +206,16 @@ make health
 | D8 | HyperFrames pin | Pin before S5 adapter; stub in S0 | **DEFERRED** (ADR-0004) |
 | D9 | Console framework | **React + Vite** (S0 static shell OK) | **LOCKED** (ADR-0004) |
 | D10 | CLI location | **`vela-app/apps/cli`** (`vela` binary) | **LOCKED** (ADR-0004) |
-| D11 | PoC auth | **None on local Compose S0** | **LOCKED** (ADR-0004) |
+| D11 | PoC auth | **S0 exception only** → superseded by D14 | **SUPERSEDED** (ADR-0005) |
 | D12 | Error JSON shape | `{ error: { code, message, details, request_id } }` | **LOCKED** (ADR-0004) |
+| D13 | Security profiles | `saas-parity` default; `s0-insecure` opt-in | **LOCKED** (ADR-0005) |
+| D14 | Auth & RBAC | OIDC + API key; same middleware all envs | **LOCKED** (ADR-0005) |
+| D15 | Secrets | `SecretProvider` (GSM / SOPS local) | **LOCKED** (ADR-0005) |
+| D16 | TLS & network | TLS at edge; pg internal in `saas` profile | **LOCKED** (ADR-0005) |
+| D17 | Container hardening | non-root, seccomp, read_only | **LOCKED** (ADR-0005) |
+| D18 | Audit schema | structured JSON; sink per provider | **LOCKED** (ADR-0005) |
+| D19 | Policy-as-code + CI | `security-parity` dual profile | **LOCKED** (ADR-0005) |
+| D20 | Tenancy | single-tenant Gate B; multi-tenant Gate D | **LOCKED** (ADR-0005) |
 
 ## 7. MVP surfaces (LOCKED — D6)
 
@@ -268,11 +278,18 @@ It does **not** mean rebuilding every CLI flag as a separate UI widget.
 8. Entire happy path runs via **Compose** (`api` + `worker` + `console` + `postgres`)
 9. Product code lives under **`vela-app/`** only
 
+### Security (LOCKED — ADR-0005)
+
+- **Same policy in local and Cloud Run** — not a weaker “dev mode.”
+- Gate B requires auth, TLS, secrets provider, non-root containers.
+- See [security-parity-implementation-plan.md](security-parity-implementation-plan.md)
+  and [security-baseline-v1.md](security-baseline-v1.md).
+
 ### Cut / defer until GCP
 
-- Slice 0.5 cloud smoke, Slice 8 cloud validation, real IAM/VPC/GCS
-- Multi-role auth, multi-tenant, billing
-- Full observability / staging parity
+- Slice 0.5 cloud smoke, Slice 8 cloud validation, real IAP/VPC/GCS deploy
+- Multi-tenant SaaS, billing, enterprise SSO/SAML (Gate D)
+- Full observability / staging cost envelope
 
 ## 8. Implementation slices (executable)
 
@@ -295,6 +312,24 @@ It does **not** mean rebuilding every CLI flag as a separate UI widget.
 
 **Out of scope for S0:** domain logic, outbox, HyperFrames runtime, full §12
 screens, MinIO.
+
+### Slice S0.9 — Security parity uplift (**before S1**)
+
+**Goal:** default `make up` uses `saas-parity` profile; auth on; non-root;
+TLS at edge. Unauthenticated API (except `/health`) **fails**.
+
+| Deliverable | Path | Acceptance |
+|---|---|---|
+| Auth middleware | `vela-app/packages/auth/` | 401 without credential on protected route |
+| Secrets | `vela-app/packages/secrets/` | no plaintext DB password in default compose |
+| Compose saas profile | `deploy/local/compose.saas.yaml`, `Caddyfile` | TLS + hardening |
+| `dev-insecure` opt-in | compose profile | not default; not in CI |
+| CI + secret scan | `.github/workflows/` | frozen lockfile; gitleaks |
+| Policies scaffold | `vela-app/policies/` | README + rbac stub |
+
+Full checklist: [security-parity-implementation-plan.md §4](security-parity-implementation-plan.md).
+
+**Blocks S1** until complete (with audit G-01–G-04).
 
 ### Slice S0.25 — Local BeginFrame (optional early, free)
 
@@ -369,6 +404,7 @@ make up && make health && make test && make cli-health
 | ID | Question | Impact if wrong | Needed by | Status |
 |---|---|---|---|---|
 | D1–D6, D9–D12 | See matrix §6 | S0 | **LOCKED** (ADR-0003 / ADR-0004) |
+| D13–D20 | Security parity | S0.9+ | **LOCKED** (ADR-0005) |
 | D7 | Prisma vs Drizzle vs SQL | S1/S2 | **DEFERRED** |
 | D8 | HyperFrames pin | before S5 | **DEFERRED** |
 
@@ -383,6 +419,8 @@ make up && make health && make test && make cli-health
 | SUPERSEDED spec leakage | Cite this plan + ADRs; master spec remains historical |
 | Floating HyperFrames `latest` | Explicit pin when adapter lands |
 | Local evidence treated as cloud proof | Gate narrative unchanged; ADR-0002 dual-track |
+| Weaker security on local dev | ADR-0005 `saas-parity` default; `security-parity` CI |
+| Auth bolted on after API freeze | S0.9 before S1; D14 locked |
 
 ## 12. Definition of Done (this plan document)
 
@@ -395,8 +433,10 @@ make up && make health && make test && make cli-health
 - [x] S0-ready gaps closed (ADR-0004) + `vela-app/` / `deploy/local/` scaffold
 - [x] S0 scaffold + MVP gap audit recorded ([evidence](../evidence/s0-scaffold-audit-2026-07-09.md))
 - [x] S0 security review recorded ([evidence](../evidence/s0-security-review-2026-07-09.md))
-- [ ] Pre-S1 blockers: lockfile, `.dockerignore`, CI, TS/JS decision (audit §3)
-- [ ] Gate B / full §12 UI (post-S0)
+- [x] ADR-0005 + security parity plan + baseline v1 documented
+- [ ] Slice S0.9 security parity uplift (blocks S1)
+- [ ] Pre-S1 engineering: lockfile, `.dockerignore`, CI, TS/JS (audit §3)
+- [ ] Gate B / full §12 UI + security baseline evidence (post-S0.9)
 
 ## Appendix A — Mapping from SUPERSEDED master
 
