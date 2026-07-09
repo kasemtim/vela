@@ -139,7 +139,7 @@ vela/
 ### Contracts rule
 
 - **SoT:** `docs/contracts/*.schema.json`
-- **Generated:** `vela-app/packages/contracts/` via `scripts/generate-contracts.sh`
+- **Generated:** `vela-app/packages/contracts/` via `vela-app/scripts/generate-contracts.sh`
 - CI fails on drift; never hand-edit generated output
 - `spikes/` may reference SoT; **`vela-app/` must not import `spikes/`**
 
@@ -196,7 +196,7 @@ make health
 
 | ID | Topic | Decision | Status |
 |---|---|---|---|
-| D1 | API language / runtime | TypeScript / Node 22 (S0 JS ESM OK) | **LOCKED** (ADR-0003) |
+| D1 | API language / runtime | TypeScript / Node 22 (S0 **JS ESM**; TS from S1 — see G-04) | **LOCKED** (ADR-0003) |
 | D2 | Product source root | **`vela-app/` + pnpm workspaces** | **LOCKED 2026-07-09** |
 | D3 | Local object store | **Filesystem volumes in S0–S1**; MinIO when S3 API needed | **LOCKED** ([ADR-0004](../adr/0004-s0-gap-closures.md)) |
 | D4 | Queue | **Postgres outbox + SKIP LOCKED**; S0 worker heartbeat only | **LOCKED** (ADR-0004) |
@@ -306,7 +306,7 @@ It does **not** mean rebuilding every CLI flag as a separate UI widget.
 | Dockerfiles | `vela-app/Dockerfile` (+ console image as needed) | api/worker/console build |
 | Compose | `deploy/local/compose.yaml` | postgres + migrate + api + worker + console |
 | Env contract | `.env.example` | `DATABASE_URL`, API/console ports documented |
-| Health test | `vela-app/apps/api/test/health.test.ts` | pass in `compose run` |
+| Health test | `vela-app/apps/api/test/health.test.js` | pass in `compose run` |
 | App README | `vela-app/README.md` | one-command Compose runbook |
 | Renderer port stub | `vela-app/packages/renderer-adapter/` | interface only; no HyperFrames yet |
 

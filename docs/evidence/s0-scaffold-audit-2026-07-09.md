@@ -2,7 +2,7 @@
 
 > **Status:** living audit record  
 > **As of:** 2026-07-09  
-> **Branch:** `plan/local-docker-app-scaffold` (4 commits ahead of `main`)  
+> **Branch:** `plan/local-docker-app-scaffold`  
 > **Method:** BMAD Party Mode roundtable (Winston, Amelia, Mary, Murat) + repo
 > verification — not assumptions  
 > **Related:** [local-docker-implementation-plan.md](../spec/local-docker-implementation-plan.md),
@@ -21,10 +21,10 @@
 | Gate B / MVP (readiness §12 + API/CLI parity) | ⏳ NOT YET — large implementation + evidence gap remains |
 | Ready to start S1 (contracts/domain) | ⚠️ **S0.9 + 4 blockers** — see §3 and [security-parity plan](../spec/security-parity-implementation-plan.md) |
 
-**Bottom line:** The plan, ADRs, UX spec, cookbooks, and S0 scaffold are
-internally consistent and sufficient to *start* S1 after closing four
-engineering blockers. MVP (Gate B) still requires S1–S7 implementation,
-parity evidence, and full §12 console screens.
+**Bottom line:** Plans and ADRs are aligned after doc-consistency pass
+(2026-07-09). **Slice S0.9** (security parity) plus engineering blockers G-01–G-04
+must complete before S1. MVP (Gate B) still requires S0.9 + S1–S7 + §12 UI +
+parity evidence.
 
 ## Verified baseline (2026-07-09)
 
@@ -41,7 +41,7 @@ parity evidence, and full §12 console screens.
 | Shared | `vela-app/packages/shared/` | `errorBody`, `healthBody` |
 | Renderer adapter | `vela-app/packages/renderer-adapter/` | Interface stub |
 | Tests | `vela-app/apps/api/test/health.test.js` | 2 tests only |
-| ADRs | `docs/adr/0003`, `0004` | D1–D6, D9–D12 locked; D7, D8 deferred |
+| ADRs | `docs/adr/0003`–`0005` | D1–D6, D9–D20; D7/D8 deferred |
 
 ### Locked vs deferred decisions
 
@@ -57,8 +57,9 @@ parity evidence, and full §12 console screens.
 | D8 | HyperFrames pin | DEFERRED → before S5 |
 | D9 | React + Vite console | LOCKED (S0 static shell OK) |
 | D10 | CLI in `apps/cli` | LOCKED |
-| D11 | No auth (S0) | LOCKED |
+| D11 | PoC auth (S0 only) | **SUPERSEDED** by ADR-0005 D14 — see S0.9 |
 | D12 | Error JSON shape | LOCKED |
+| D13–D20 | Security parity | LOCKED (ADR-0005) — implementation S0.9+ |
 
 ## 1. Architecture audit (Winston)
 
@@ -77,7 +78,7 @@ parity evidence, and full §12 console screens.
 |---|---|---|
 | G-05 | Containers run as root | Add `USER node` in `vela-app/Dockerfile`; chown `vela-render-scratch` volume |
 | G-06 | No seccomp / hardening dir | `deploy/local/seccomp/` + `security_opt` on worker before untrusted render input |
-| G-07 | No contracts codegen | Plan references `scripts/generate-contracts.sh` and `packages/contracts/` — neither exists; decide codegen vs shared zod before S1 writes first contract |
+| G-07 | No contracts codegen | `vela-app/scripts/generate-contracts.sh` and `packages/contracts/` missing | Add script + package before S1 writes first contract |
 | G-08 | No dev hot-reload loop | `develop.watch` in Compose (≥ 2.22) or bind-mount `src/` only — S1–S4 iterate heavily |
 
 ### Nice-to-have (do not block slices)

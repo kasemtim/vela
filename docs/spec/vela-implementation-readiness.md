@@ -19,9 +19,11 @@
 > [docs/evidence/README.md](../evidence/README.md).
 >
 > **2026-07-09 sync:** Gate narrative unchanged — **A PASS**, **B NOT YET**,
-> **C BLOCKED** (no GCP), **D BLOCKED**. Repo remains docs/contracts/spikes
-> only (no application source). HyperFrames npm latest `0.7.45` recorded in
-> [project-context.md](../../project-context.md); does not change gate states.
+> **C BLOCKED** (no GCP), **D BLOCKED**. Product source: **`vela-app/`** S0
+> scaffold (Compose smoke-passed); **Slice S0.9** (security parity) blocks S1.
+> HyperFrames npm latest `0.7.45` in [project-context.md](../../project-context.md).
+> **Platform security** (auth, TLS, secrets parity): [ADR-0005](../adr/0005-security-parity-across-environments.md)
+> supersedes S0 no-auth; see [security-baseline-v1.md](security-baseline-v1.md).
 
 ## 1. Product definition
 
@@ -346,6 +348,14 @@ boundary. Cloud deployment additionally requires VPC egress and IAM evidence.
 > missing weight); and the renderer service account must **not** be able to sign
 > URLs (`iam.serviceAccountTokenCreator`/`signBlob`) or read secrets — signing
 > and promotion live only in the trusted control plane.
+
+> **Platform / operator security (2026-07-09):** API authentication,
+> authorization (RBAC), TLS, secrets handling, and **environment parity**
+> (local Compose = Cloud Run policy) are defined in
+> [ADR-0005](../adr/0005-security-parity-across-environments.md) and
+> [security-baseline-v1.md](security-baseline-v1.md). This section §10 remains
+> authoritative for **renderer sandbox** and **untrusted generated source**
+> controls; ADR-0005 is authoritative for **operator-facing platform** controls.
 
 ## 11. Output verification
 

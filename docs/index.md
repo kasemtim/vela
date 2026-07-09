@@ -74,4 +74,5 @@
 - [security-parity-implementation-plan.md](spec/security-parity-implementation-plan.md) — Slice S0.9 + CI gates
 - [security-baseline-v1.md](spec/security-baseline-v1.md) — Gate B customer summary
 - ADR-0004 D11 superseded; local-docker plan slices + matrix D13–D20
+- Doc consistency pass (Paige audit fixes): parity routes, readiness sync, baseline current/target
 - Policy scaffold: `vela-app/policies/`

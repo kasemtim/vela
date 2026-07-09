@@ -9,12 +9,25 @@
 ## Summary
 
 Vela treats **local, staging, and production** with the **same security
-policy**. Differences are only in **infrastructure providers** (e.g. Google
-Secret Manager vs encrypted local secrets), not in whether authentication or
-TLS apply.
+policy** once **Slice S0.9** is complete. Differences are only in
+**infrastructure providers** (e.g. Google Secret Manager vs encrypted local
+secrets), not in whether authentication or TLS apply.
 
 **Tenancy (Gate B):** single organization per deployment (single-tenant
 SaaS-ready).
+
+## Current vs target
+
+| | **Current (S0 transitional)** | **Target (Gate B — post-S0.9)** |
+|---|---|---|
+| `make up` | Plain HTTP, no auth (`deploy/local/compose.yaml`) | `saas-parity` profile: TLS, auth, hardening |
+| Public API | `GET /health` only | `GET /health` or `/v1/health/live` only |
+| Secrets | `.env.example` dev defaults | `SecretProvider`; no plaintext in repo |
+| Containers | root user | non-root + seccomp + read-only rootfs |
+| Evidence | S0 smoke manual | CI `security-parity` + baseline attestation |
+
+This document describes the **target** baseline. Do not claim Gate B until
+the target column is implemented and evidenced.
 
 ## Authentication
 
@@ -76,9 +89,12 @@ Policy source: `vela-app/policies/rbac.yaml` (same file in all environments).
 
 ## Local development
 
-Default path (`make up`, `saas-parity` profile) matches this baseline.
-A legacy **`dev-insecure`** profile exists only for transitional S0 debugging
-and is **not** used in CI, staging, or production.
+**Target:** default `make up` uses the **`saas-parity`** Compose profile and
+matches this baseline.
+
+**Current:** S0 `make up` is transitional (HTTP, no auth) until Slice S0.9
+lands. A legacy **`dev-insecure`** profile remains **opt-in only** for
+debugging and is **not** used in CI, staging, or production.
 
 ## Compliance posture (honest)
 

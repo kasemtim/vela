@@ -18,7 +18,13 @@ job-based (same outcomes, different surface).
 
 ## 2. Actor
 
-- **One operator role** (readiness PoC constraints).
+- **PoC UX:** one human operator completing the pipeline (readiness constraints).
+- **Authorization model:** [ADR-0005](../adr/0005-security-parity-across-environments.md)
+  defines RBAC roles `admin`, `operator`, and `viewer` for API/CLI enforcement.
+  In Gate B single-tenant deploy, the human operator typically holds **`operator`**
+  (full pipeline including Approve); `viewer` supports read-only monitoring;
+  `admin` covers config/integrations. Console UX does not need separate screens
+  per role in PoC — hide actions the principal cannot perform.
 - No multi-tenant admin, billing, or public marketing UI.
 
 ## 3. Inventory (from readiness §12 — do not expand without a decision)
