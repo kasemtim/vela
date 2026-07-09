@@ -38,7 +38,7 @@
 
 | Path | Role |
 |---|---|
-| [cookbooks/local-dev.md](cookbooks/local-dev.md) | Compose-first local DX (`saas-parity` target) |
+| [cookbooks/local-dev.md](cookbooks/local-dev.md) | Compose-first local DX (S0 current / S0.9 saas target) |
 | [cookbooks/console-screen-patterns.md](cookbooks/console-screen-patterns.md) | UI pattern catalog for §12 screens |
 | [cookbooks/api.md](cookbooks/api.md) | API examples (stub until S1+) |
 | [cookbooks/console-contribution.md](cookbooks/console-contribution.md) | Console contributor guide |
@@ -75,4 +75,5 @@
 - [security-baseline-v1.md](spec/security-baseline-v1.md) — Gate B customer summary
 - ADR-0004 D11 superseded; local-docker plan slices + matrix D13–D20
 - Doc consistency pass (Paige audit fixes): parity routes, readiness sync, baseline current/target
+- Paige round-2 nits: `.env.example`, local-dev goal tone, readiness RBAC footnote
 - Policy scaffold: `vela-app/policies/`

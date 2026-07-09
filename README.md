@@ -56,7 +56,7 @@ is ever overwritten.
 | Languages | Thai and English |
 | Assets | Images, short clips, audio, captions, bundled fonts |
 | Providers | One LLM provider, one renderer adapter |
-| Workflow | One operator role, human approval before final render |
+| Workflow | One human operator (RBAC `operator`; [ADR-0005](docs/adr/0005-security-parity-across-environments.md)), human approval before final render |
 | Execution | Local Docker Compose; Google Cloud Run (validation pending) |
 
 **Non-goals (PoC):** general-purpose video editor, raw JavaScript authoring by

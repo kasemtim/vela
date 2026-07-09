@@ -3,7 +3,7 @@
 > **Status:** living  
 > **As of:** 2026-07-09  
 > **Last product evidence:** 2026-06-07 (local Thai render proof)  
-> **Last repo commit referenced:** `70e1b2f` (2026-07-09, `plan/local-docker-app-scaffold`)
+> **Last doc sync:** 2026-07-09 (`plan/local-docker-app-scaffold`)
 
 ## What this is
 

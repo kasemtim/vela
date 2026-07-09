@@ -21,7 +21,7 @@ parity of *jobs*, not duplicate UX.
 | Operator job | Console route | API endpoint(s) | CLI command | Slice | Status |
 |---|---|---|---|---|---|
 | Health check | — (shell only S0) | `GET /health` (S0); `GET /v1/health/live` (target) | `vela health` | S0 | ✅ PROVEN (local smoke) |
-| Dashboard / queues | `/operations`, `/projects` | `GET /v1/projects` (or list via operations API) | `vela list` | S2+ | ⏳ NOT STARTED |
+| Dashboard / queues | `/operations`, `/projects` | TBD in S2 (`GET /v1/projects` or operations list API) | `vela list` | S2+ | ⏳ NOT STARTED |
 | New submission | `/projects/new` | `POST /v1/submissions` | `vela submit …` | S2+ | ⏳ NOT STARTED |
 | Intake / input | `/projects/{id}/input` | `GET /v1/projects/{projectId}` | `vela show :id` | S2+ | ⏳ NOT STARTED |
 | Scene plan review | `/projects/{id}/plan` | `POST /v1/projects/{projectId}/generate` (+ reads) | `vela plan :id` | S3+ | ⏳ NOT STARTED |

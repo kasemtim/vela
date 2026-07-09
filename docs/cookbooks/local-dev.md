@@ -14,9 +14,10 @@
 Compose is the system of record for local DX. Prefer **Make** targets from the
 repo root.
 
-**Security target (ADR-0005):** default local stack uses the **`saas-parity`**
-profile — same auth, TLS, and hardening policy as Cloud Run. A legacy
-**`dev-insecure`** profile is opt-in only until Slice S0.9 lands.
+**Security target (ADR-0005, post-S0.9):** default `make up` will use the
+**`saas-parity`** profile — same auth, TLS, and hardening policy as Cloud Run.
+Until S0.9 lands, **Current** commands below use transitional S0 (HTTP, no auth).
+Legacy **`dev-insecure`** remains opt-in only after S0.9.
 
 ## Prerequisites
 

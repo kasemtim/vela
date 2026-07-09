@@ -59,7 +59,9 @@ the public API or domain model.
 - Images, short video clips, audio, captions, and bundled fonts
 - One LLM provider
 - One renderer adapter
-- One operator role
+- One operator role (human PoC); API enforcement uses RBAC per
+  [ADR-0005](../adr/0005-security-parity-across-environments.md) D14
+  (`admin` / `operator` / `viewer`) — typically one human holds `operator`
 - Human approval before final render
 - Local Docker Compose and Google Cloud Run validation
 
