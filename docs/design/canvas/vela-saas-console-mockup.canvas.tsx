@@ -1,27 +1,76 @@
 import {
   Button,
-  Callout,
-  Card,
-  CardBody,
-  CardHeader,
-  Divider,
   Grid,
-  H1,
   H2,
   Pill,
   Row,
   Spacer,
   Stack,
-  Stat,
-  Table,
   Text,
-  TextArea,
-  TextInput,
   UsageBar,
-  canvasTokens,
-  canvasTokensLight,
   useCanvasState,
 } from "cursor/canvas";
+
+type VelaColors = {
+  bg: string;
+  chrome: string;
+  surface: string;
+  border: string;
+  text: string;
+  textMuted: string;
+  textDim: string;
+  accent: string;
+  accentHover: string;
+  warning: string;
+  warningBg: string;
+  success: string;
+  infoBg: string;
+  inputBg: string;
+  inputBorder: string;
+  ghostHover: string;
+  onAccent: string;
+};
+
+const VELA_THEMES: Record<"dark" | "light", VelaColors> = {
+  dark: {
+    bg: "#0f1419",
+    chrome: "#1a2332",
+    surface: "#1a2332",
+    border: "#2d3a4f",
+    text: "#e7ecf3",
+    textMuted: "#8b9cb3",
+    textDim: "#5c6b80",
+    accent: "#3d8bfd",
+    accentHover: "#5c9fff",
+    warning: "#f5a623",
+    warningBg: "#2a2210",
+    success: "#3dd68c",
+    infoBg: "#152238",
+    inputBg: "#0f1419",
+    inputBorder: "#2d3a4f",
+    ghostHover: "#243044",
+    onAccent: "#0f1419",
+  },
+  light: {
+    bg: "#f4f6f9",
+    chrome: "#ffffff",
+    surface: "#ffffff",
+    border: "#d8dee9",
+    text: "#1a2332",
+    textMuted: "#5c6b80",
+    textDim: "#8b9cb3",
+    accent: "#2563eb",
+    accentHover: "#1d4ed8",
+    warning: "#d97706",
+    warningBg: "#fff7ed",
+    success: "#059669",
+    infoBg: "#eff6ff",
+    inputBg: "#ffffff",
+    inputBorder: "#d8dee9",
+    ghostHover: "#eef1f6",
+    onAccent: "#ffffff",
+  },
+};
 
 type ScreenId =
   | "login"
@@ -41,7 +90,6 @@ type ScreenId =
 
 type Lang = "en" | "th";
 type PreviewTheme = "dark" | "light";
-type Colors = typeof canvasTokens;
 
 type Copy = {
   toolbar: {
@@ -465,8 +513,411 @@ const COPY: Record<Lang, Copy> = {
 
 const WORKFLOW_IDS: ScreenId[] = ["input", "plan", "preview", "renders", "output"];
 
-function pickColors(theme: PreviewTheme): Colors {
-  return theme === "dark" ? canvasTokens : canvasTokensLight;
+function pickColors(theme: PreviewTheme): VelaColors {
+  return VELA_THEMES[theme];
+}
+
+function VH1({ c, children }: { c: VelaColors; children: string }) {
+  return (
+    <div style={{ fontSize: 22, fontWeight: 600, color: c.text, margin: 0 }}>
+      {children}
+    </div>
+  );
+}
+
+function VH2({ c, children }: { c: VelaColors; children: string }) {
+  return (
+    <div style={{ fontSize: 18, fontWeight: 600, color: c.text, margin: 0 }}>
+      {children}
+    </div>
+  );
+}
+
+function VText({
+  c,
+  children,
+  muted,
+  small,
+  bold,
+  style,
+}: {
+  c: VelaColors;
+  children: string;
+  muted?: boolean;
+  small?: boolean;
+  bold?: boolean;
+  style?: Record<string, string | number>;
+}) {
+  return (
+    <div
+      style={{
+        fontSize: small ? 12 : 14,
+        fontWeight: bold ? 600 : 400,
+        color: muted ? c.textMuted : c.text,
+        ...style,
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+function VDivider({ c }: { c: VelaColors }) {
+  return <div style={{ height: 1, background: c.border, margin: "4px 0" }} />;
+}
+
+function VBadge({
+  c,
+  children,
+  active,
+}: {
+  c: VelaColors;
+  children: string;
+  active?: boolean;
+}) {
+  return (
+    <span
+      style={{
+        display: "inline-block",
+        fontSize: 11,
+        padding: "2px 8px",
+        borderRadius: 999,
+        border: active ? "none" : `1px solid ${c.border}`,
+        background: active ? c.accent : c.surface,
+        color: active ? c.onAccent : c.textMuted,
+      }}
+    >
+      {children}
+    </span>
+  );
+}
+
+function VBtn({
+  c,
+  children,
+  variant = "ghost",
+  onClick,
+  style,
+}: {
+  c: VelaColors;
+  children: string;
+  variant?: "primary" | "secondary" | "ghost";
+  onClick?: () => void;
+  style?: Record<string, string | number>;
+}) {
+  const base: Record<string, string | number> = {
+    fontSize: 13,
+    padding: "6px 12px",
+    borderRadius: 6,
+    border: "1px solid transparent",
+    cursor: "pointer",
+    fontWeight: 500,
+    ...style,
+  };
+  if (variant === "primary") {
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        style={{
+          ...base,
+          background: c.accent,
+          color: c.onAccent,
+          borderColor: c.accent,
+        }}
+      >
+        {children}
+      </button>
+    );
+  }
+  if (variant === "secondary") {
+    return (
+      <button
+        type="button"
+        onClick={onClick}
+        style={{
+          ...base,
+          background: c.surface,
+          color: c.text,
+          borderColor: c.border,
+        }}
+      >
+        {children}
+      </button>
+    );
+  }
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      style={{ ...base, background: "transparent", color: c.text }}
+    >
+      {children}
+    </button>
+  );
+}
+
+function VInput({
+  c,
+  value,
+  placeholder,
+  type = "text",
+}: {
+  c: VelaColors;
+  value?: string;
+  placeholder?: string;
+  type?: string;
+}) {
+  return (
+    <input
+      type={type}
+      value={value}
+      placeholder={placeholder}
+      readOnly
+      style={{
+        width: "100%",
+        boxSizing: "border-box",
+        padding: "8px 10px",
+        fontSize: 13,
+        borderRadius: 6,
+        border: `1px solid ${c.inputBorder}`,
+        background: c.inputBg,
+        color: c.text,
+      }}
+    />
+  );
+}
+
+function VTextarea({
+  c,
+  value,
+  rows = 3,
+}: {
+  c: VelaColors;
+  value: string;
+  rows?: number;
+}) {
+  return (
+    <textarea
+      value={value}
+      readOnly
+      rows={rows}
+      style={{
+        width: "100%",
+        boxSizing: "border-box",
+        padding: "8px 10px",
+        fontSize: 13,
+        borderRadius: 6,
+        border: `1px solid ${c.inputBorder}`,
+        background: c.inputBg,
+        color: c.text,
+        resize: "vertical",
+      }}
+    />
+  );
+}
+
+function VCard({
+  c,
+  children,
+  style,
+}: {
+  c: VelaColors;
+  children: unknown;
+  style?: Record<string, string | number>;
+}) {
+  return (
+    <div
+      style={{
+        borderRadius: 8,
+        border: `1px solid ${c.border}`,
+        background: c.surface,
+        overflow: "hidden",
+        ...style,
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+function VCardH({
+  c,
+  children,
+  trailing,
+}: {
+  c: VelaColors;
+  children: string;
+  trailing?: unknown;
+}) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "space-between",
+        padding: "10px 14px",
+        borderBottom: `1px solid ${c.border}`,
+        fontSize: 12,
+        fontWeight: 600,
+        color: c.textMuted,
+      }}
+    >
+      <span>{children}</span>
+      {trailing}
+    </div>
+  );
+}
+
+function VCardB({
+  c,
+  children,
+  noPad,
+}: {
+  c: VelaColors;
+  children: unknown;
+  noPad?: boolean;
+}) {
+  return <div style={{ padding: noPad ? 0 : 14 }}>{children}</div>;
+}
+
+function VTable({
+  c,
+  headers,
+  rows,
+}: {
+  c: VelaColors;
+  headers: string[];
+  rows: unknown[][];
+}) {
+  return (
+    <table
+      style={{
+        width: "100%",
+        borderCollapse: "collapse",
+        fontSize: 13,
+        color: c.text,
+      }}
+    >
+      <thead>
+        <tr style={{ borderBottom: `1px solid ${c.border}` }}>
+          {headers.map((h) => (
+            <th
+              key={h}
+              style={{
+                textAlign: "left",
+                padding: "8px 12px",
+                color: c.textMuted,
+                fontWeight: 500,
+                fontSize: 12,
+              }}
+            >
+              {h}
+            </th>
+          ))}
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row, i) => (
+          <tr key={i} style={{ borderBottom: `1px solid ${c.border}` }}>
+            {row.map((cell, j) => (
+              <td key={j} style={{ padding: "8px 12px" }}>
+                {cell}
+              </td>
+            ))}
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+}
+
+function VStat({
+  c,
+  label,
+  value,
+  tone,
+}: {
+  c: VelaColors;
+  label: string;
+  value: string;
+  tone?: "info" | "warning" | "success";
+}) {
+  const color =
+    tone === "warning" ? c.warning : tone === "success" ? c.success : c.accent;
+  return (
+    <div
+      style={{
+        padding: 14,
+        borderRadius: 8,
+        border: `1px solid ${c.border}`,
+        background: c.surface,
+      }}
+    >
+      <div style={{ fontSize: 22, fontWeight: 600, color }}>{value}</div>
+      <div style={{ fontSize: 12, color: c.textMuted, marginTop: 4 }}>{label}</div>
+    </div>
+  );
+}
+
+function VCallout({
+  c,
+  children,
+  tone = "info",
+}: {
+  c: VelaColors;
+  children: string;
+  tone?: "info" | "warning";
+}) {
+  return (
+    <div
+      style={{
+        padding: "10px 14px",
+        borderRadius: 8,
+        fontSize: 13,
+        color: c.text,
+        background: tone === "warning" ? c.warningBg : c.infoBg,
+        border: `1px solid ${tone === "warning" ? c.warning : c.accent}`,
+      }}
+    >
+      {children}
+    </div>
+  );
+}
+
+function VStack({
+  gap = 12,
+  children,
+}: {
+  gap?: number;
+  children: unknown;
+}) {
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap }}>{children}</div>
+  );
+}
+
+function VRow({
+  gap = 8,
+  children,
+  style,
+}: {
+  gap?: number;
+  children: unknown;
+  style?: Record<string, string | number>;
+}) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        alignItems: "center",
+        gap,
+        ...style,
+      }}
+    >
+      {children}
+    </div>
+  );
 }
 
 function buildNav(copy: Copy) {
@@ -558,27 +1009,24 @@ function Shell({
   screen: ScreenId;
   setScreen: (s: ScreenId) => void;
   copy: Copy;
-  colors: Colors;
+  colors: VelaColors;
   children: ReturnType<typeof ScreenRouter>;
 }) {
   const nav = buildNav(copy);
+  const c = colors;
   const inPipeline = WORKFLOW_IDS.includes(screen);
   const workflowIdx = WORKFLOW_IDS.indexOf(screen);
-
-  if (screen === "login") {
-    return children;
-  }
 
   return (
     <div
       style={{
         display: "flex",
         minHeight: 560,
-        background: colors.bg.editor,
-        color: colors.text.primary,
+        background: c.bg,
+        color: c.text,
         fontFamily: "system-ui, sans-serif",
         borderRadius: 8,
-        border: `1px solid ${colors.stroke.secondary}`,
+        border: `1px solid ${c.border}`,
         overflow: "hidden",
       }}
     >
@@ -586,26 +1034,24 @@ function Shell({
         style={{
           width: 220,
           flexShrink: 0,
-          background: colors.bg.chrome,
-          borderRight: `1px solid ${colors.stroke.secondary}`,
+          background: c.chrome,
+          borderRight: `1px solid ${c.border}`,
           padding: "12px 0",
         }}
       >
         <div style={{ padding: "0 16px 12px" }}>
-          <div style={{ fontWeight: 600, fontSize: 18 }}>Vela</div>
-          <div style={{ fontSize: 12, color: colors.text.tertiary }}>
-            {copy.common.workspace}
-          </div>
+          <div style={{ fontWeight: 600, fontSize: 18, color: c.text }}>Vela</div>
+          <div style={{ fontSize: 12, color: c.textMuted }}>{copy.common.workspace}</div>
         </div>
-        <Divider />
-        <Stack gap={12} style={{ padding: "12px 8px" }}>
+        <VDivider c={c} />
+        <VStack gap={8}>
           {nav.map((g) => (
-            <Stack gap={4} key={g.group}>
+            <VStack key={g.group} gap={4}>
               <div
                 style={{
                   fontSize: 10,
                   fontWeight: 600,
-                  color: colors.text.quaternary,
+                  color: c.textDim,
                   padding: "0 8px",
                   textTransform: "uppercase",
                   letterSpacing: 0.5,
@@ -614,24 +1060,20 @@ function Shell({
                 {g.group}
               </div>
               {g.items.map((item) => (
-                <Button
+                <VBtn
                   key={item.id}
+                  c={c}
                   variant={screen === item.id ? "secondary" : "ghost"}
                   onClick={() => setScreen(item.id)}
-                  style={{
-                    justifyContent: "flex-start",
-                    width: "100%",
-                    fontWeight: screen === item.id ? 600 : 400,
-                  }}
+                  style={{ width: "100%", textAlign: "left" }}
                 >
                   {item.label}
-                </Button>
+                </VBtn>
               ))}
-            </Stack>
+            </VStack>
           ))}
-        </Stack>
+        </VStack>
       </aside>
-
       <div style={{ flex: 1, display: "flex", flexDirection: "column" }}>
         <header
           style={{
@@ -639,49 +1081,47 @@ function Shell({
             alignItems: "center",
             gap: 12,
             padding: "10px 20px",
-            borderBottom: `1px solid ${colors.stroke.secondary}`,
-            background: colors.bg.chrome,
+            borderBottom: `1px solid ${c.border}`,
+            background: c.chrome,
           }}
         >
-          <Pill size="sm">{copy.toolbar.mockupBadge}</Pill>
-          <Spacer />
-          <Pill size="sm" active>
+          <VBadge c={c}>{copy.toolbar.mockupBadge}</VBadge>
+          <div style={{ flex: 1 }} />
+          <VBadge c={c} active>
             {copy.common.operator}
-          </Pill>
-          <span style={{ fontSize: 12 }}>Kasem T.</span>
-          <Button variant="ghost" onClick={() => setScreen("login")}>
+          </VBadge>
+          <span style={{ fontSize: 12, color: c.text }}>Kasem T.</span>
+          <VBtn c={c} onClick={() => setScreen("login")}>
             {copy.common.signOut}
-          </Button>
+          </VBtn>
         </header>
-
         {inPipeline && workflowIdx >= 0 && (
           <div
             style={{
               padding: "10px 20px",
-              borderBottom: `1px solid ${colors.stroke.tertiary}`,
-              background: colors.fill.quaternary,
+              borderBottom: `1px solid ${c.border}`,
+              background: c.bg,
             }}
           >
-            <Row gap={8} align="center">
-              <span style={{ fontSize: 12, fontWeight: 600 }}>
-                Project acme-q3-launch
-              </span>
-              <Spacer />
+            <VRow gap={8}>
+              <span style={{ fontSize: 12, fontWeight: 600 }}>Project acme-q3-launch</span>
+              <div style={{ flex: 1 }} />
               {copy.workflow.map((label, i) => (
-                <Row gap={4} align="center" key={WORKFLOW_IDS[i]}>
-                  <Pill size="sm" active={i === workflowIdx}>
+                <VRow key={WORKFLOW_IDS[i]} gap={4}>
+                  <VBadge c={c} active={i === workflowIdx}>
                     {label}
-                  </Pill>
+                  </VBadge>
                   {i < copy.workflow.length - 1 && (
-                    <span style={{ color: colors.text.quaternary }}>→</span>
+                    <span style={{ color: c.textDim }}>→</span>
                   )}
-                </Row>
+                </VRow>
               ))}
-            </Row>
+            </VRow>
           </div>
         )}
-
-        <main style={{ flex: 1, padding: 20, overflow: "auto" }}>{children}</main>
+        <main style={{ flex: 1, padding: 20, overflow: "auto", background: c.bg }}>
+          {children}
+        </main>
       </div>
     </div>
   );
@@ -694,70 +1134,52 @@ function LoginScreen({
 }: {
   setScreen: (s: ScreenId) => void;
   copy: Copy;
-  colors: Colors;
+  colors: VelaColors;
 }) {
   const s = copy.screens.login;
+  const c = colors;
   return (
     <div
       style={{
         minHeight: 560,
         display: "flex",
-        background: colors.bg.editor,
-        color: colors.text.primary,
+        background: c.bg,
+        color: c.text,
         borderRadius: 8,
-        border: `1px solid ${colors.stroke.secondary}`,
+        border: `1px solid ${c.border}`,
         overflow: "hidden",
       }}
     >
-      <div
-        style={{
-          flex: 1,
-          padding: 48,
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-          maxWidth: 420,
-          margin: "0 auto",
-        }}
-      >
-        <H1>{s.title}</H1>
-        <Text tone="secondary" style={{ marginBottom: 24 }}>
+      <div style={{ flex: 1, padding: 48, maxWidth: 420, margin: "0 auto" }}>
+        <VH1 c={c}>{s.title}</VH1>
+        <VText c={c} muted style={{ marginBottom: 24, marginTop: 8 }}>
           {s.tagline}
-        </Text>
-        <Stack gap={12}>
-          <Text size="small" weight="semibold">
+        </VText>
+        <VStack gap={12}>
+          <VText c={c} small bold>
             {s.emailLabel}
-          </Text>
-          <TextInput placeholder={s.emailPlaceholder} />
-          <Button variant="primary" onClick={() => setScreen("operations")}>
+          </VText>
+          <VInput c={c} placeholder={s.emailPlaceholder} />
+          <VBtn c={c} variant="primary" onClick={() => setScreen("operations")}>
             {s.sso}
-          </Button>
-          <Divider />
-          <Text size="small" weight="semibold">
+          </VBtn>
+          <VDivider c={c} />
+          <VText c={c} small bold>
             {s.devLabel}
-          </Text>
-          <TextInput placeholder="vela_dev_…" type="password" />
-          <Button variant="secondary" onClick={() => setScreen("operations")}>
+          </VText>
+          <VInput c={c} placeholder="vela_dev_…" type="password" />
+          <VBtn c={c} variant="secondary" onClick={() => setScreen("operations")}>
             {s.apiKey}
-          </Button>
-        </Stack>
+          </VBtn>
+        </VStack>
       </div>
-      <div
-        style={{
-          flex: 1,
-          background: colors.fill.tertiary,
-          padding: 48,
-          display: "flex",
-          flexDirection: "column",
-          justifyContent: "center",
-        }}
-      >
-        <H2>{s.whyTitle}</H2>
-        <Stack gap={8} style={{ marginTop: 16 }}>
-          <Callout tone="info">{s.why1}</Callout>
-          <Callout tone="info">{s.why2}</Callout>
-          <Callout tone="info">{s.why3}</Callout>
-        </Stack>
+      <div style={{ flex: 1, background: c.chrome, padding: 48 }}>
+        <VH2 c={c}>{s.whyTitle}</VH2>
+        <VStack gap={8}>
+          <VCallout c={c}>{s.why1}</VCallout>
+          <VCallout c={c}>{s.why2}</VCallout>
+          <VCallout c={c}>{s.why3}</VCallout>
+        </VStack>
       </div>
     </div>
   );
@@ -766,654 +1188,403 @@ function LoginScreen({
 function OperationsScreen({
   setScreen,
   copy,
+  colors,
 }: {
   setScreen: (s: ScreenId) => void;
   copy: Copy;
+  colors: VelaColors;
 }) {
   const s = copy.screens.operations;
-  const c = copy.common;
+  const cm = copy.common;
+  const c = colors;
   return (
-    <Stack gap={16}>
-      <Row align="center">
-        <H1>{s.title}</H1>
-        <Spacer />
-        <Button variant="primary" onClick={() => setScreen("new")}>
+    <VStack gap={16}>
+      <VRow>
+        <VH1 c={c}>{s.title}</VH1>
+        <div style={{ flex: 1 }} />
+        <VBtn c={c} variant="primary" onClick={() => setScreen("new")}>
           {s.newSubmission}
-        </Button>
-      </Row>
-      <Grid columns={4} gap={12}>
-        <Stat label={s.statInflight} value="3" tone="info" />
-        <Stat label={s.statAwaiting} value="1" tone="warning" />
-        <Stat label={s.statRendering} value="1" tone="info" />
-        <Stat label={s.statCompleted} value="12" tone="success" />
-      </Grid>
-      <Card>
-        <CardHeader>{s.queue}</CardHeader>
-        <CardBody style={{ padding: 0 }}>
-          <Table
+        </VBtn>
+      </VRow>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 12 }}>
+        <VStat c={c} label={s.statInflight} value="3" tone="info" />
+        <VStat c={c} label={s.statAwaiting} value="1" tone="warning" />
+        <VStat c={c} label={s.statRendering} value="1" tone="info" />
+        <VStat c={c} label={s.statCompleted} value="12" tone="success" />
+      </div>
+      <VCard c={c}>
+        <VCardH c={c}>{s.queue}</VCardH>
+        <VCardB c={c} noPad>
+          <VTable
+            c={c}
             headers={[s.colOp, s.colProject, s.colStatus, s.colUpdated, ""]}
             rows={[
-              [
-                "gen_op_8f2a",
-                "acme-q3-launch",
-                <Pill size="sm">awaiting_approval</Pill>,
-                "2m",
-                <Button variant="ghost" onClick={() => setScreen("preview")}>
-                  {c.open}
-                </Button>,
-              ],
-              [
-                "rnd_op_3c91",
-                "beta-thai-spot",
-                <Pill size="sm">rendering</Pill>,
-                "45s",
-                <Button variant="ghost" onClick={() => setScreen("renders")}>
-                  {c.open}
-                </Button>,
-              ],
-              [
-                "sub_op_1a00",
-                "retail-holiday",
-                <Pill size="sm">generating</Pill>,
-                "5m",
-                <Button variant="ghost" onClick={() => setScreen("plan")}>
-                  {c.open}
-                </Button>,
-              ],
+              ["gen_op_8f2a", "acme-q3-launch", <VBadge c={c}>awaiting_approval</VBadge>, "2m", <VBtn c={c} onClick={() => setScreen("preview")}>{cm.open}</VBtn>],
+              ["rnd_op_3c91", "beta-thai-spot", <VBadge c={c}>rendering</VBadge>, "45s", <VBtn c={c} onClick={() => setScreen("renders")}>{cm.open}</VBtn>],
+              ["sub_op_1a00", "retail-holiday", <VBadge c={c}>generating</VBadge>, "5m", <VBtn c={c} onClick={() => setScreen("plan")}>{cm.open}</VBtn>],
             ]}
           />
-        </CardBody>
-      </Card>
-    </Stack>
+        </VCardB>
+      </VCard>
+    </VStack>
   );
 }
 
-function ProjectsScreen({
-  setScreen,
-  copy,
-}: {
-  setScreen: (s: ScreenId) => void;
-  copy: Copy;
-}) {
+function ProjectsScreen({ setScreen, copy, colors }: { setScreen: (s: ScreenId) => void; copy: Copy; colors: VelaColors }) {
   const s = copy.screens.projects;
-  const c = copy.common;
+  const cm = copy.common;
+  const c = colors;
   return (
-    <Stack gap={16}>
-      <Row align="center">
-        <H1>{s.title}</H1>
-        <Spacer />
-        <Button variant="primary" onClick={() => setScreen("new")}>
-          {s.newProject}
-        </Button>
-      </Row>
-      <Card>
-        <CardBody style={{ padding: 0 }}>
-          <Table
-            headers={[s.colProject, s.colStatus, s.colRevision, s.colOwner, ""]}
-            rows={[
-              [
-                "acme-q3-launch",
-                <Pill size="sm">awaiting_approval</Pill>,
-                "rev_004",
-                "Kasem",
-                <Button variant="ghost" onClick={() => setScreen("preview")}>
-                  {c.view}
-                </Button>,
-              ],
-              [
-                "beta-thai-spot",
-                <Pill size="sm">rendering</Pill>,
-                "rev_002",
-                "Ops",
-                <Button variant="ghost" onClick={() => setScreen("renders")}>
-                  {c.view}
-                </Button>,
-              ],
-              [
-                "retail-holiday",
-                <Pill size="sm">generating</Pill>,
-                "rev_001",
-                "Kasem",
-                <Button variant="ghost" onClick={() => setScreen("plan")}>
-                  {c.view}
-                </Button>,
-              ],
-            ]}
-          />
-        </CardBody>
-      </Card>
-    </Stack>
+    <VStack gap={16}>
+      <VRow>
+        <VH1 c={c}>{s.title}</VH1>
+        <div style={{ flex: 1 }} />
+        <VBtn c={c} variant="primary" onClick={() => setScreen("new")}>{s.newProject}</VBtn>
+      </VRow>
+      <VCard c={c}>
+        <VCardB c={c} noPad>
+          <VTable c={c} headers={[s.colProject, s.colStatus, s.colRevision, s.colOwner, ""]} rows={[
+            ["acme-q3-launch", <VBadge c={c}>awaiting_approval</VBadge>, "rev_004", "Kasem", <VBtn c={c} onClick={() => setScreen("preview")}>{cm.view}</VBtn>],
+            ["beta-thai-spot", <VBadge c={c}>rendering</VBadge>, "rev_002", "Ops", <VBtn c={c} onClick={() => setScreen("renders")}>{cm.view}</VBtn>],
+            ["retail-holiday", <VBadge c={c}>generating</VBadge>, "rev_001", "Kasem", <VBtn c={c} onClick={() => setScreen("plan")}>{cm.view}</VBtn>],
+          ]} />
+        </VCardB>
+      </VCard>
+    </VStack>
   );
 }
 
-function NewSubmissionScreen({
-  setScreen,
-  copy,
-}: {
-  setScreen: (s: ScreenId) => void;
-  copy: Copy;
-}) {
+function NewSubmissionScreen({ setScreen, copy, colors }: { setScreen: (s: ScreenId) => void; copy: Copy; colors: VelaColors }) {
   const s = copy.screens.new;
-  const c = copy.common;
+  const cm = copy.common;
+  const c = colors;
   return (
-    <Stack gap={16}>
-      <H1>{s.title}</H1>
-      <Card>
-        <CardHeader>{s.cardHeader}</CardHeader>
-        <CardBody>
-          <Stack gap={12}>
-            <Text size="small" weight="semibold">
-              {s.titleLabel}
-            </Text>
-            <TextInput value="Acme Q3 Launch" />
-            <Text size="small" weight="semibold">
-              {s.briefLabel}
-            </Text>
-            <TextArea rows={4} value={s.briefValue} />
-            <Text size="small" weight="semibold">
-              {s.localeLabel}
-            </Text>
-            <TextInput value="th-TH" />
-            <Row gap={8}>
-              <Button variant="ghost">{c.saveDraft}</Button>
-              <Spacer />
-              <Button variant="primary" onClick={() => setScreen("input")}>
-                {c.submit}
-              </Button>
-            </Row>
-          </Stack>
-        </CardBody>
-      </Card>
-    </Stack>
+    <VStack gap={16}>
+      <VH1 c={c}>{s.title}</VH1>
+      <VCard c={c}>
+        <VCardH c={c}>{s.cardHeader}</VCardH>
+        <VCardB c={c}>
+          <VStack gap={12}>
+            <VText c={c} small bold>{s.titleLabel}</VText>
+            <VInput c={c} value="Acme Q3 Launch" />
+            <VText c={c} small bold>{s.briefLabel}</VText>
+            <VTextarea c={c} value={s.briefValue} rows={4} />
+            <VText c={c} small bold>{s.localeLabel}</VText>
+            <VInput c={c} value="th-TH" />
+            <VRow>
+              <VBtn c={c}>{cm.saveDraft}</VBtn>
+              <div style={{ flex: 1 }} />
+              <VBtn c={c} variant="primary" onClick={() => setScreen("input")}>{cm.submit}</VBtn>
+            </VRow>
+          </VStack>
+        </VCardB>
+      </VCard>
+    </VStack>
   );
 }
 
-function InputScreen({
-  setScreen,
-  copy,
-}: {
-  setScreen: (s: ScreenId) => void;
-  copy: Copy;
-}) {
+function InputScreen({ setScreen, copy, colors }: { setScreen: (s: ScreenId) => void; copy: Copy; colors: VelaColors }) {
   const s = copy.screens.input;
+  const c = colors;
   return (
-    <Stack gap={16}>
-      <H1>{s.title}</H1>
-      <Callout tone="info">{s.success}</Callout>
-      <Grid columns={2} gap={12}>
-        <Card>
-          <CardHeader>{s.assets}</CardHeader>
-          <CardBody style={{ padding: 0 }}>
-            <Table
-              headers={[s.colFile, s.colType, s.colStatus]}
-              rows={[
-                ["hero.png", "image", <Pill size="sm">valid</Pill>],
-                ["script.md", "text", <Pill size="sm">valid</Pill>],
-              ]}
-            />
-          </CardBody>
-        </Card>
-        <Card>
-          <CardHeader>{s.validation}</CardHeader>
-          <CardBody>
-            <Stack gap={8}>
-              <Row gap={8}>
-                <Pill size="sm">{s.schemaOk}</Pill>
-                <Text size="small">{s.schemaDetail}</Text>
-              </Row>
-              <Button variant="primary" onClick={() => setScreen("plan")}>
-                {s.continue}
-              </Button>
-            </Stack>
-          </CardBody>
-        </Card>
-      </Grid>
-    </Stack>
+    <VStack gap={16}>
+      <VH1 c={c}>{s.title}</VH1>
+      <VCallout c={c}>{s.success}</VCallout>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+        <VCard c={c}>
+          <VCardH c={c}>{s.assets}</VCardH>
+          <VCardB c={c} noPad>
+            <VTable c={c} headers={[s.colFile, s.colType, s.colStatus]} rows={[
+              ["hero.png", "image", <VBadge c={c}>valid</VBadge>],
+              ["script.md", "text", <VBadge c={c}>valid</VBadge>],
+            ]} />
+          </VCardB>
+        </VCard>
+        <VCard c={c}>
+          <VCardH c={c}>{s.validation}</VCardH>
+          <VCardB c={c}>
+            <VStack gap={8}>
+              <VRow gap={8}><VBadge c={c}>{s.schemaOk}</VBadge><VText c={c} small>{s.schemaDetail}</VText></VRow>
+              <VBtn c={c} variant="primary" onClick={() => setScreen("plan")}>{s.continue}</VBtn>
+            </VStack>
+          </VCardB>
+        </VCard>
+      </div>
+    </VStack>
   );
 }
 
-function PlanScreen({
-  setScreen,
-  copy,
-}: {
-  setScreen: (s: ScreenId) => void;
-  copy: Copy;
-}) {
+function PlanScreen({ setScreen, copy, colors }: { setScreen: (s: ScreenId) => void; copy: Copy; colors: VelaColors }) {
   const s = copy.screens.plan;
+  const c = colors;
   return (
-    <Stack gap={16}>
-      <Row align="center">
-        <H1>{s.title}</H1>
-        <Spacer />
-        <Pill size="sm" active>
-          generating
-        </Pill>
-      </Row>
-      <Card>
-        <CardHeader>{s.progress}</CardHeader>
-        <CardBody>
-          <UsageBar
-            total={100}
-            topLeftLabel={s.progressLeft}
-            topRightLabel={s.progressRight}
-            segments={[
-              { id: "ir", value: 35, color: "green" },
-              { id: "bundle", value: 35, color: "green" },
-              { id: "preview", value: 28, color: "blue" },
-            ]}
-          />
-        </CardBody>
-      </Card>
-      <Card>
-        <CardHeader>{s.outline}</CardHeader>
-        <CardBody style={{ padding: 0 }}>
-          <Table
-            headers={[s.colNum, s.colScene, s.colDuration, s.colNotes]}
-            rows={[
-              ["1", "Hook — product hero", "3s", "Thai headline"],
-              ["2", "Feature montage", "8s", "Portrait safe"],
-              ["3", "CTA end card", "4s", "Brand locked"],
-            ]}
-          />
-        </CardBody>
-      </Card>
-      <Button variant="primary" onClick={() => setScreen("preview")}>
-        {s.openPreview}
-      </Button>
-    </Stack>
+    <VStack gap={16}>
+      <VRow>
+        <VH1 c={c}>{s.title}</VH1>
+        <div style={{ flex: 1 }} />
+        <VBadge c={c} active>generating</VBadge>
+      </VRow>
+      <VCard c={c}>
+        <VCardH c={c}>{s.progress}</VCardH>
+        <VCardB c={c}>
+          <UsageBar total={100} topLeftLabel={s.progressLeft} topRightLabel={s.progressRight} segments={[
+            { id: "ir", value: 35, color: "green" }, { id: "bundle", value: 35, color: "green" }, { id: "preview", value: 28, color: "blue" },
+          ]} />
+        </VCardB>
+      </VCard>
+      <VCard c={c}>
+        <VCardH c={c}>{s.outline}</VCardH>
+        <VCardB c={c} noPad>
+          <VTable c={c} headers={[s.colNum, s.colScene, s.colDuration, s.colNotes]} rows={[
+            ["1", "Hook — product hero", "3s", "Thai headline"], ["2", "Feature montage", "8s", "Portrait safe"], ["3", "CTA end card", "4s", "Brand locked"],
+          ]} />
+        </VCardB>
+      </VCard>
+      <VBtn c={c} variant="primary" onClick={() => setScreen("preview")}>{s.openPreview}</VBtn>
+    </VStack>
   );
 }
 
-function PreviewScreen({
-  setScreen,
-  copy,
-  colors,
-}: {
-  setScreen: (s: ScreenId) => void;
-  copy: Copy;
-  colors: Colors;
-}) {
+function PreviewScreen({ setScreen, copy, colors }: { setScreen: (s: ScreenId) => void; copy: Copy; colors: VelaColors }) {
   const s = copy.screens.preview;
-  const c = copy.common;
+  const cm = copy.common;
+  const c = colors;
   return (
-    <Stack gap={16}>
-      <Row align="center">
-        <H1>{s.title}</H1>
-        <Spacer />
-        <Pill size="sm" active>
-          READY_BINDING
-        </Pill>
-      </Row>
-      <Callout tone="warning">{s.gate}</Callout>
-      <Grid columns={2} gap={12}>
-        <Card style={{ border: `2px solid ${colors.accent.primary}` }}>
-          <CardHeader>{s.player}</CardHeader>
-          <CardBody>
-            <div
-              style={{
-                aspectRatio: "9/16",
-                maxHeight: 280,
-                background: colors.fill.secondary,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                borderRadius: 8,
-                color: colors.text.tertiary,
-                fontSize: 13,
-              }}
-            >
+    <VStack gap={16}>
+      <VRow>
+        <VH1 c={c}>{s.title}</VH1>
+        <div style={{ flex: 1 }} />
+        <VBadge c={c} active>READY_BINDING</VBadge>
+      </VRow>
+      <VCallout c={c} tone="warning">{s.gate}</VCallout>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+        <VCard c={c} style={{ border: `2px solid ${c.warning}` }}>
+          <VCardH c={c}>{s.player}</VCardH>
+          <VCardB c={c}>
+            <div style={{ aspectRatio: "9/16", maxHeight: 280, background: c.inputBg, border: `1px solid ${c.border}`, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center", color: c.textMuted, fontSize: 13 }}>
               {s.playerPlaceholder}
             </div>
-          </CardBody>
-        </Card>
-        <Card>
-          <CardHeader>{s.findings}</CardHeader>
-          <CardBody>
-            <Stack gap={8}>
-              <Row gap={8}>
-                <Pill size="sm">{s.parity}</Pill>
-                <Text size="small">{s.parityDetail}</Text>
-              </Row>
-              <Row gap={8}>
-                <Pill size="sm">{s.thai}</Pill>
-                <Text size="small">{s.thaiDetail}</Text>
-              </Row>
-              <Row gap={8}>
-                <Pill size="sm">{s.font}</Pill>
-                <Text size="small">{s.fontDetail}</Text>
-              </Row>
-              <Divider />
-              <Text size="small" weight="semibold">
-                {s.confirm}
-              </Text>
-              <Button variant="primary" onClick={() => setScreen("renders")}>
-                {s.approve}
-              </Button>
-              <Button variant="ghost" onClick={() => setScreen("revisions")}>
-                {s.compare}
-              </Button>
-            </Stack>
-          </CardBody>
-        </Card>
-      </Grid>
-    </Stack>
+          </VCardB>
+        </VCard>
+        <VCard c={c}>
+          <VCardH c={c}>{s.findings}</VCardH>
+          <VCardB c={c}>
+            <VStack gap={8}>
+              <VRow gap={8}><VBadge c={c}>{s.parity}</VBadge><VText c={c} small>{s.parityDetail}</VText></VRow>
+              <VRow gap={8}><VBadge c={c}>{s.thai}</VBadge><VText c={c} small>{s.thaiDetail}</VText></VRow>
+              <VRow gap={8}><VBadge c={c}>{s.font}</VBadge><VText c={c} small>{s.fontDetail}</VText></VRow>
+              <VDivider c={c} />
+              <VText c={c} small bold>{s.confirm}</VText>
+              <VBtn c={c} variant="primary" onClick={() => setScreen("renders")}>{s.approve}</VBtn>
+              <VBtn c={c} onClick={() => setScreen("revisions")}>{s.compare}</VBtn>
+            </VStack>
+          </VCardB>
+        </VCard>
+      </div>
+    </VStack>
   );
 }
 
-function RevisionsScreen({
-  setScreen,
-  copy,
-}: {
-  setScreen: (s: ScreenId) => void;
-  copy: Copy;
-}) {
+function RevisionsScreen({ setScreen, copy, colors }: { setScreen: (s: ScreenId) => void; copy: Copy; colors: VelaColors }) {
   const s = copy.screens.revisions;
-  const c = copy.common;
+  const cm = copy.common;
+  const c = colors;
   return (
-    <Stack gap={16}>
-      <H1>{s.title}</H1>
-      <Text>{s.subtitle}</Text>
-      <Card>
-        <CardBody style={{ padding: 0 }}>
-          <Table
-            headers={[s.colRevision, s.colCreated, s.colStatus, ""]}
-            rows={[
-              [
-                "rev_004",
-                "Today 09:12",
-                <Pill size="sm" active>
-                  pending approve
-                </Pill>,
-                <Button variant="ghost" onClick={() => setScreen("preview")}>
-                  {c.preview}
-                </Button>,
-              ],
-              [
-                "rev_003",
-                "Yesterday",
-                <Pill size="sm">superseded</Pill>,
-                <Button variant="ghost">{c.diff}</Button>,
-              ],
-            ]}
-          />
-        </CardBody>
-      </Card>
-    </Stack>
+    <VStack gap={16}>
+      <VH1 c={c}>{s.title}</VH1>
+      <VText c={c} muted>{s.subtitle}</VText>
+      <VCard c={c}>
+        <VCardB c={c} noPad>
+          <VTable c={c} headers={[s.colRevision, s.colCreated, s.colStatus, ""]} rows={[
+            ["rev_004", "Today 09:12", <VBadge c={c} active>pending approve</VBadge>, <VBtn c={c} onClick={() => setScreen("preview")}>{cm.preview}</VBtn>],
+            ["rev_003", "Yesterday", <VBadge c={c}>superseded</VBadge>, <VBtn c={c}>{cm.diff}</VBtn>],
+          ]} />
+        </VCardB>
+      </VCard>
+    </VStack>
   );
 }
 
-function RendersScreen({
-  setScreen,
-  copy,
-}: {
-  setScreen: (s: ScreenId) => void;
-  copy: Copy;
-}) {
+function RendersScreen({ setScreen, copy, colors }: { setScreen: (s: ScreenId) => void; copy: Copy; colors: VelaColors }) {
   const s = copy.screens.renders;
-  const c = copy.common;
+  const cm = copy.common;
+  const c = colors;
   return (
-    <Stack gap={16}>
-      <H1>{s.title}</H1>
-      <Card>
-        <CardHeader trailing={<Pill size="sm" active>running</Pill>}>
-          render_req_7b2c
-        </CardHeader>
-        <CardBody>
-          <UsageBar
-            total={100}
-            topRightLabel="78%"
-            segments={[{ id: "encode", value: 78, color: "blue" }]}
-          />
-          <Row gap={8} style={{ marginTop: 16 }}>
-            <Button variant="ghost">{c.cancelRender}</Button>
-            <Spacer />
-            <Button variant="primary" onClick={() => setScreen("output")}>
-              {c.demoJump}
-            </Button>
-          </Row>
-        </CardBody>
-      </Card>
-    </Stack>
+    <VStack gap={16}>
+      <VH1 c={c}>{s.title}</VH1>
+      <VCard c={c}>
+        <VCardH c={c} trailing={<VBadge c={c} active>running</VBadge>}>render_req_7b2c</VCardH>
+        <VCardB c={c}>
+          <UsageBar total={100} topRightLabel="78%" segments={[{ id: "encode", value: 78, color: "blue" }]} />
+          <VRow style={{ marginTop: 16 }}>
+            <VBtn c={c}>{cm.cancelRender}</VBtn>
+            <div style={{ flex: 1 }} />
+            <VBtn c={c} variant="primary" onClick={() => setScreen("output")}>{cm.demoJump}</VBtn>
+          </VRow>
+        </VCardB>
+      </VCard>
+    </VStack>
   );
 }
 
-function OutputScreen({ copy, colors }: { copy: Copy; colors: Colors }) {
+function OutputScreen({ copy, colors }: { copy: Copy; colors: VelaColors }) {
   const s = copy.screens.output;
-  const c = copy.common;
+  const cm = copy.common;
+  const c = colors;
   return (
-    <Stack gap={16}>
-      <Row align="center">
-        <H1>{s.title}</H1>
-        <Spacer />
-        <Pill size="sm" active>
-          QA passed
-        </Pill>
-      </Row>
-      <Grid columns={2} gap={12}>
-        <Card>
-          <CardHeader>{s.deliverable}</CardHeader>
-          <CardBody>
-            <div
-              style={{
-                aspectRatio: "9/16",
-                maxHeight: 240,
-                background: colors.fill.secondary,
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                borderRadius: 8,
-              }}
-            >
-              {s.finalMp4}
-            </div>
-            <Button variant="primary" style={{ marginTop: 12 }}>
-              {c.download}
-            </Button>
-          </CardBody>
-        </Card>
-        <Card>
-          <CardHeader>{s.qaChecks}</CardHeader>
-          <CardBody style={{ padding: 0 }}>
-            <Table
-              headers={[s.colCheck, s.colResult]}
-              rows={[
-                ["9:16", <Pill size="sm">pass</Pill>],
-                ["Audio sync", <Pill size="sm">pass</Pill>],
-                ["Integrity", <Pill size="sm">pass</Pill>],
-              ]}
-            />
-          </CardBody>
-        </Card>
-      </Grid>
-    </Stack>
+    <VStack gap={16}>
+      <VRow>
+        <VH1 c={c}>{s.title}</VH1>
+        <div style={{ flex: 1 }} />
+        <VBadge c={c} active>QA passed</VBadge>
+      </VRow>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+        <VCard c={c}>
+          <VCardH c={c}>{s.deliverable}</VCardH>
+          <VCardB c={c}>
+            <div style={{ aspectRatio: "9/16", maxHeight: 240, background: c.inputBg, border: `1px solid ${c.border}`, borderRadius: 8, display: "flex", alignItems: "center", justifyContent: "center" }}>{s.finalMp4}</div>
+            <VBtn c={c} variant="primary" style={{ marginTop: 12 }}>{cm.download}</VBtn>
+          </VCardB>
+        </VCard>
+        <VCard c={c}>
+          <VCardH c={c}>{s.qaChecks}</VCardH>
+          <VCardB c={c} noPad>
+            <VTable c={c} headers={[s.colCheck, s.colResult]} rows={[
+              ["9:16", <VBadge c={c}>pass</VBadge>], ["Audio sync", <VBadge c={c}>pass</VBadge>], ["Integrity", <VBadge c={c}>pass</VBadge>],
+            ]} />
+          </VCardB>
+        </VCard>
+      </div>
+    </VStack>
   );
 }
 
-function AuditScreen({ copy }: { copy: Copy }) {
+function AuditScreen({ copy, colors }: { copy: Copy; colors: VelaColors }) {
   const s = copy.screens.audit;
+  const c = colors;
   return (
-    <Stack gap={16}>
-      <H1>{s.title}</H1>
-      <Card>
-        <CardBody style={{ padding: 0 }}>
-          <Table
-            headers={[s.colTime, s.colEvent, s.colActor, s.colOp]}
-            rows={[
-              ["09:14", "source_revision.approved", "Kasem", "op_apr_01"],
-              ["09:02", "preview.ready", "system", "gen_op_8f2a"],
-              ["08:55", "submission.created", "Kasem", "sub_op_1a00"],
-            ]}
-          />
-        </CardBody>
-      </Card>
-    </Stack>
+    <VStack gap={16}>
+      <VH1 c={c}>{s.title}</VH1>
+      <VCard c={c}>
+        <VCardB c={c} noPad>
+          <VTable c={c} headers={[s.colTime, s.colEvent, s.colActor, s.colOp]} rows={[
+            ["09:14", "source_revision.approved", "Kasem", "op_apr_01"],
+            ["09:02", "preview.ready", "system", "gen_op_8f2a"],
+            ["08:55", "submission.created", "Kasem", "sub_op_1a00"],
+          ]} />
+        </VCardB>
+      </VCard>
+    </VStack>
   );
 }
 
-function WorkersScreen({ copy }: { copy: Copy }) {
+function WorkersScreen({ copy, colors }: { copy: Copy; colors: VelaColors }) {
   const s = copy.screens.workers;
+  const c = colors;
   return (
-    <Stack gap={16}>
-      <H1>{s.title}</H1>
-      <Grid columns={2} gap={12}>
-        <Card>
-          <CardHeader trailing={<Pill size="sm" active>healthy</Pill>}>
-            worker-local-1
-          </CardHeader>
-          <CardBody>
-            <Text size="small">{s.workerDetail}</Text>
-          </CardBody>
-        </Card>
-        <Card>
-          <CardHeader trailing={<Pill size="sm" active>connected</Pill>}>
-            renderer-adapter
-          </CardHeader>
-          <CardBody>
-            <Text size="small">{s.adapterDetail}</Text>
-          </CardBody>
-        </Card>
-      </Grid>
-    </Stack>
+    <VStack gap={16}>
+      <VH1 c={c}>{s.title}</VH1>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+        <VCard c={c}>
+          <VCardH c={c} trailing={<VBadge c={c} active>healthy</VBadge>}>worker-local-1</VCardH>
+          <VCardB c={c}><VText c={c} small>{s.workerDetail}</VText></VCardB>
+        </VCard>
+        <VCard c={c}>
+          <VCardH c={c} trailing={<VBadge c={c} active>connected</VBadge>}>renderer-adapter</VCardH>
+          <VCardB c={c}><VText c={c} small>{s.adapterDetail}</VText></VCardB>
+        </VCard>
+      </div>
+    </VStack>
   );
 }
 
-function IntegrationsScreen({ copy }: { copy: Copy }) {
+function IntegrationsScreen({ copy, colors }: { copy: Copy; colors: VelaColors }) {
   const s = copy.screens.integrations;
+  const c = colors;
   return (
-    <Stack gap={16}>
-      <H1>{s.title}</H1>
-      <Card>
-        <CardBody style={{ padding: 0 }}>
-          <Table
-            headers={[s.colIntegration, s.colStatus, s.colEnv]}
-            rows={[
-              ["OIDC / SSO", <Pill size="sm" active>configured</Pill>, "SaaS"],
-              ["Webhooks", <Pill size="sm">0 active</Pill>, "S7"],
-              ["Secret Manager", <Pill size="sm" active>parity</Pill>, "ADR-0005"],
-            ]}
-          />
-        </CardBody>
-      </Card>
-    </Stack>
+    <VStack gap={16}>
+      <VH1 c={c}>{s.title}</VH1>
+      <VCard c={c}>
+        <VCardB c={c} noPad>
+          <VTable c={c} headers={[s.colIntegration, s.colStatus, s.colEnv]} rows={[
+            ["OIDC / SSO", <VBadge c={c} active>configured</VBadge>, "SaaS"],
+            ["Webhooks", <VBadge c={c}>0 active</VBadge>, "S7"],
+            ["Secret Manager", <VBadge c={c} active>parity</VBadge>, "ADR-0005"],
+          ]} />
+        </VCardB>
+      </VCard>
+    </VStack>
   );
 }
 
-function SettingsScreen({ copy }: { copy: Copy }) {
+function SettingsScreen({ copy, colors }: { copy: Copy; colors: VelaColors }) {
   const s = copy.screens.settings;
-  const c = copy.common;
+  const cm = copy.common;
+  const c = colors;
   return (
-    <Stack gap={16}>
-      <H1>{s.title}</H1>
-      <Text tone="secondary">{s.subtitle}</Text>
-      <Grid columns={2} gap={12}>
-        <Card>
-          <CardHeader>{s.workspace}</CardHeader>
-          <CardBody>
-            <Text size="small" weight="semibold">
-              {s.workspaceName}
-            </Text>
-            <TextInput value="Acme Workspace" />
-            <Text size="small" weight="semibold" style={{ marginTop: 12 }}>
-              {s.region}
-            </Text>
-            <TextInput value="asia-southeast1" />
-          </CardBody>
-        </Card>
-        <Card>
-          <CardHeader>{s.apiAccess}</CardHeader>
-          <CardBody>
-            <Table
-              headers={[s.colToken, s.colRole, s.colCreated]}
-              rows={[["vela_live_…", "operator", "2026-07-01"]]}
-            />
-            <Button variant="secondary" style={{ marginTop: 12 }}>
-              {c.rotateToken}
-            </Button>
-          </CardBody>
-        </Card>
-      </Grid>
-    </Stack>
+    <VStack gap={16}>
+      <VH1 c={c}>{s.title}</VH1>
+      <VText c={c} muted>{s.subtitle}</VText>
+      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+        <VCard c={c}>
+          <VCardH c={c}>{s.workspace}</VCardH>
+          <VCardB c={c}>
+            <VText c={c} small bold>{s.workspaceName}</VText>
+            <VInput c={c} value="Acme Workspace" />
+            <VText c={c} small bold style={{ marginTop: 12 }}>{s.region}</VText>
+            <VInput c={c} value="asia-southeast1" />
+          </VCardB>
+        </VCard>
+        <VCard c={c}>
+          <VCardH c={c}>{s.apiAccess}</VCardH>
+          <VCardB c={c}>
+            <VTable c={c} headers={[s.colToken, s.colRole, s.colCreated]} rows={[["vela_live_…", "operator", "2026-07-01"]]} />
+            <VBtn c={c} variant="secondary" style={{ marginTop: 12 }}>{cm.rotateToken}</VBtn>
+          </VCardB>
+        </VCard>
+      </div>
+    </VStack>
   );
 }
 
-function ScreenRouter({
-  screen,
-  setScreen,
-  copy,
-  colors,
-}: {
-  screen: ScreenId;
-  setScreen: (s: ScreenId) => void;
-  copy: Copy;
-  colors: Colors;
-}) {
+function ScreenRouter({ screen, setScreen, copy, colors }: { screen: ScreenId; setScreen: (s: ScreenId) => void; copy: Copy; colors: VelaColors }) {
   switch (screen) {
-    case "login":
-      return <LoginScreen setScreen={setScreen} copy={copy} colors={colors} />;
-    case "operations":
-      return <OperationsScreen setScreen={setScreen} copy={copy} />;
-    case "projects":
-      return <ProjectsScreen setScreen={setScreen} copy={copy} />;
-    case "new":
-      return <NewSubmissionScreen setScreen={setScreen} copy={copy} />;
-    case "input":
-      return <InputScreen setScreen={setScreen} copy={copy} />;
-    case "plan":
-      return <PlanScreen setScreen={setScreen} copy={copy} />;
-    case "preview":
-      return (
-        <PreviewScreen setScreen={setScreen} copy={copy} colors={colors} />
-      );
-    case "revisions":
-      return <RevisionsScreen setScreen={setScreen} copy={copy} />;
-    case "renders":
-      return <RendersScreen setScreen={setScreen} copy={copy} />;
-    case "output":
-      return <OutputScreen copy={copy} colors={colors} />;
-    case "audit":
-      return <AuditScreen copy={copy} />;
-    case "workers":
-      return <WorkersScreen copy={copy} />;
-    case "integrations":
-      return <IntegrationsScreen copy={copy} />;
-    case "settings":
-      return <SettingsScreen copy={copy} />;
-    default:
-      return <OperationsScreen setScreen={setScreen} copy={copy} />;
+    case "login": return <LoginScreen setScreen={setScreen} copy={copy} colors={colors} />;
+    case "operations": return <OperationsScreen setScreen={setScreen} copy={copy} colors={colors} />;
+    case "projects": return <ProjectsScreen setScreen={setScreen} copy={copy} colors={colors} />;
+    case "new": return <NewSubmissionScreen setScreen={setScreen} copy={copy} colors={colors} />;
+    case "input": return <InputScreen setScreen={setScreen} copy={copy} colors={colors} />;
+    case "plan": return <PlanScreen setScreen={setScreen} copy={copy} colors={colors} />;
+    case "preview": return <PreviewScreen setScreen={setScreen} copy={copy} colors={colors} />;
+    case "revisions": return <RevisionsScreen setScreen={setScreen} copy={copy} colors={colors} />;
+    case "renders": return <RendersScreen setScreen={setScreen} copy={copy} colors={colors} />;
+    case "output": return <OutputScreen copy={copy} colors={colors} />;
+    case "audit": return <AuditScreen copy={copy} colors={colors} />;
+    case "workers": return <WorkersScreen copy={copy} colors={colors} />;
+    case "integrations": return <IntegrationsScreen copy={copy} colors={colors} />;
+    case "settings": return <SettingsScreen copy={copy} colors={colors} />;
+    default: return <OperationsScreen setScreen={setScreen} copy={copy} colors={colors} />;
   }
 }
 
 export default function VelaSaasConsoleMockup() {
   const [screen, setScreen] = useCanvasState<ScreenId>("screen", "login");
   const [lang, setLang] = useCanvasState<Lang>("lang", "en");
-  const [previewTheme, setPreviewTheme] = useCanvasState<PreviewTheme>(
-    "previewTheme",
-    "dark",
-  );
-
+  const [previewTheme, setPreviewTheme] = useCanvasState<PreviewTheme>("previewTheme", "dark");
   const copy = COPY[lang];
   const colors = pickColors(previewTheme);
 
   return (
     <Stack gap={12}>
-      <Toolbar
-        copy={copy}
-        lang={lang}
-        setLang={setLang}
-        previewTheme={previewTheme}
-        setPreviewTheme={setPreviewTheme}
-        onReset={() => setScreen("login")}
-      />
+      <Toolbar copy={copy} lang={lang} setLang={setLang} previewTheme={previewTheme} setPreviewTheme={setPreviewTheme} onReset={() => setScreen("login")} />
+      <Text size="small" tone="tertiary">
+        Preview frame below uses Vela tokens ({previewTheme}). Toolbar uses IDE chrome.
+      </Text>
       {screen === "login" ? (
         <LoginScreen setScreen={setScreen} copy={copy} colors={colors} />
       ) : (
         <Shell screen={screen} setScreen={setScreen} copy={copy} colors={colors}>
-          <ScreenRouter
-            screen={screen}
-            setScreen={setScreen}
-            copy={copy}
-            colors={colors}
-          />
+          <ScreenRouter screen={screen} setScreen={setScreen} copy={copy} colors={colors} />
         </Shell>
       )}
     </Stack>

@@ -25,11 +25,30 @@ update them when the mockup changes; change the Canvas instead.
 
 | Control | Values | Purpose |
 |---|---|---|
-| **Theme** | Dark / Light | Preview both console themes (maps to `tokens.css` / `tokens-light.css`) |
+| **Theme** | Dark / Light | Preview **entire console frame** with Vela tokens from [05-design-tokens.md](../spec/frontend/05-design-tokens.md) |
 | **Language** | EN / TH | Operator-facing copy for pitch and local teams |
 | **Reset tour** | — | Jump to login and restart demo path |
 
 Persisted in Canvas sidecar (`.canvas.data.json`) — your last theme/lang/screen is restored.
+
+## Theme architecture (important)
+
+```text
+┌─ Toolbar (IDE chrome — Cursor host theme) ─────────────────┐
+│  Dark / Light / EN / TH toggles                             │
+├─ Preview frame (Vela SSOT — isolated themed UI) ───────────┤
+│  Login + Shell + all 14 screens                           │
+│  Uses VELA_THEMES.dark | VELA_THEMES.light hex tokens       │
+└────────────────────────────────────────────────────────────┘
+```
+
+**Previous bug (fixed 2026-07-10):** shell used Vela colors but inner `Card`/`Text`/`Button`
+followed IDE host theme → light toggle looked broken (mixed dark cards on light sidebar).
+
+**Fix:** preview frame renders with **themed primitives** (`VCard`, `VBtn`, `VTable`, …) bound to
+`VELA_THEMES` — same values as `05-design-tokens.md`, not `canvasTokens`.
+
+**Toolbar** stays on IDE chrome intentionally — it is meta UI, not part of the product mockup.
 
 ## Screen inventory (14 screens · readiness §12 + SaaS shell)
 

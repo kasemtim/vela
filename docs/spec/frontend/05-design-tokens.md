@@ -17,7 +17,8 @@ vela-app/apps/console/src/styles/tokens.css        # dark
 vela-app/apps/console/src/styles/tokens-light.css  # light
 ```
 
-Canvas mockup uses `canvasTokens` / `canvasTokensLight` — align console CSS to these tables.
+Canvas mockup uses **`VELA_THEMES`** in the canvas file — hex values **match these tables**
+(not Cursor `canvasTokens`). Implement console CSS from this doc; preview toggles use the same hex.
 
 ## Theme: dark (default)
 
