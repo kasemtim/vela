@@ -12,10 +12,11 @@ web_research_enabled: true
 source_verification: true
 ---
 
-# Technical Research: Hyperframes for Content Affiliate Video Generation
+# Technical Research: Hyperframes for Portrait Video Pipelines (Vela)
 
 **วันที่ (snapshot):** 7 มิถุนายน 2026  
-**Reviewed:** 2026-07-09
+**Reviewed:** 2026-07-09  
+**Terminology pass:** 2026-07-10 — generalized legacy product names (e.g. content-affiliate-engine) to **Vela operations platform**
 
 > **Status:** historical (dated research snapshot)  
 > **As of (snapshot):** 2026-06-07  
@@ -26,6 +27,10 @@ source_verification: true
 > **Naming note:** เอกสารนี้เขียนก่อนโปรเจกต์ใช้ชื่อ **Vela** — คำว่า
 > `upstream-system` ในเนื้อหาด้านล่างเป็นชื่อเดิมของระบบที่ตั้งใจจะ integrate
 > ไม่ใช่ชื่อผลิตภัณฑ์ปัจจุบัน อย่าใช้รายงานนี้เป็น source of truth ด้านสถาปัตยกรรม
+>
+> **Terminology (2026-07-10):** คำว่า "Content Affiliate Engine" และบริบท affiliate-specific
+> ใน snapshot นี้ถูกแทนที่ด้วย **Vela operations platform** / **structured portrait video pipeline**
+> เพื่อให้สอดคล้องกับ [project-context.md](../../project-context.md) — เนื้อหาเชิงวิจัยยังคงเป็นของวันที่ snapshot
 >
 > **Upstream refresh (2026-07-09, npm registry):** package `hyperframes` latest =
 > **0.7.45** (published 2026-07-09); Node `>=22`; Apache-2.0; docs at
@@ -125,7 +130,7 @@ _แหล่งข้อมูล: https://github.com/heygen-com/hyperframes#pa
 5. ส่ง frame เข้า encoder และผสม audio ด้วย FFmpeg
 6. สร้าง output video ที่ reproducible จาก input เดิม
 
-คุณสมบัติ deterministic มีประโยชน์มากกับ affiliate automation เพราะช่วยทำ regression tests, retry job และ render หลาย variant จาก template เดียวโดยลดความคลาดเคลื่อนของ animation
+คุณสมบัติ deterministic มีประโยชน์มากกับ pipeline automation เพราะช่วยทำ regression tests, retry job และ render หลาย variant จาก template เดียวโดยลดความคลาดเคลื่อนของ animation
 
 _ความเชื่อมั่น: สูงสำหรับกลไกระดับสูง_
 
@@ -149,7 +154,7 @@ runtime ที่รองรับผ่าน Frame Adapter pattern ได้�
 
 GSAP timeline ที่ pause และลงทะเบียนกับ Hyperframes เป็นเส้นทางที่ตรงที่สุดสำหรับ template รุ่นแรก หลีกเลี่ยง `setTimeout`, `setInterval` และ animation ที่ขึ้นกับ `requestAnimationFrame` โดยตรง เพราะทำให้ frame seeking และ deterministic rendering ไม่น่าเชื่อถือ
 
-สำหรับ affiliate video ควรแยก HTML template ออกจากข้อมูลสินค้า โดยให้ generator เติม product title, price, benefit bullets, CTA, images, captions และ timing ผ่าน structured composition model ก่อน render
+สำหรับ structured portrait video ควรแยก HTML template ออกจากข้อมูลเนื้อหา โดยให้ generator เติม headline, facts, benefit bullets, CTA, images, captions และ timing ผ่าน structured composition model ก่อน render
 
 _ความเชื่อมั่น: สูงสำหรับข้อกำหนด animation; ปานกลางสำหรับรูปแบบ template ที่เสนอ_
 
@@ -248,7 +253,7 @@ _แหล่งข้อมูล: https://github.com/heygen-com/hyperframes/bl
 - sandboxing ของ generated HTML/JavaScript
 - API stability ของ package เวอร์ชัน `0.x`
 
-ข้อสรุปเบื้องต้นคือควรทำ proof of concept แบบ sidecar/container worker โดยคง pipeline เดิมเป็น fallback แล้ววัดคุณภาพ เวลา และต้นทุนกับวิดีโอ affiliate จริง 3 รูปแบบก่อนตัดสินใจย้าย renderer หลัก
+ข้อสรุปเบื้องต้นคือควรทำ proof of concept แบบ sidecar/container worker โดยคง pipeline เดิมเป็น fallback แล้ววัดคุณภาพ เวลา และต้นทุนกับวิดีโอ portrait จริง 3 รูปแบบก่อนตัดสินใจย้าย renderer หลัก
 
 ## Integration Patterns Analysis
 
@@ -271,9 +276,9 @@ _แหล่งข้อมูล: https://hyperframes.heygen.com/packages/prod
 
 _แหล่งข้อมูล: https://github.com/heygen-com/hyperframes/blob/main/packages/producer/src/index.ts_
 
-### Recommended Boundary for Content Affiliate Engine
+### Recommended Boundary for Vela Operations Platform
 
-รูปแบบที่แนะนำคือ **asynchronous render worker** โดยให้ business workflow ของ affiliate content ไม่เรียก Chrome/FFmpeg ใน process เดียวกับ API หรือ campaign orchestrator
+รูปแบบที่แนะนำคือ **asynchronous render worker** โดยให้ business workflow ของ structured video content ไม่เรียก Chrome/FFmpeg ใน process เดียวกับ API หรือ orchestrator
 
 ```text
 Product/Campaign Data
@@ -398,7 +403,7 @@ business domain ไม่ควรส่ง HTML อิสระเข้า que
   "jobId": "vid_01...",
   "campaignId": "cmp_01...",
   "template": {
-    "id": "affiliate-product-v1",
+    "id": "product-video-v1",
     "version": "1.3.0",
     "orientation": "portrait"
   },
@@ -838,7 +843,7 @@ Hyperframes Docker modeให้ reproducibility สูง แต่ถ้า wo
 
 ### API Architecture
 
-#### External API Used by Content Affiliate Engine
+#### External API Used by Vela Operations Platform
 
 ```text
 POST   /api/v1/render-jobs
@@ -862,7 +867,7 @@ GET    /api/v1/health
     "campaignId": "campaign_456"
   },
   "template": {
-    "id": "affiliate-product-v1",
+    "id": "product-video-v1",
     "version": "1.0.0",
     "orientation": "portrait"
   },
@@ -932,7 +937,7 @@ cancelled
 Worker ใช้ trusted template จาก image เช่น:
 
 ```text
-/app/templates/affiliate-product-v1/1.0.0/
+/app/templates/product-video-v1/1.0.0/
   index.html
   compositions/
   styles/

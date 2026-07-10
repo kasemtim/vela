@@ -1,6 +1,7 @@
 # ADR-0003: S0 Runtime Stack and Interim Worker Topology
 
 **Status:** Accepted — **2026-07-09**  
+**Superseded in part by:** [ADR-0006](0006-polyglot-runtime-and-oss-foundation.md) (D5 Fastify-only API; interim single-worker as **target** topology)  
 **Supersedes:** none  
 **Relates to:** [ADR-0001](0001-platform-foundation.md),
 [ADR-0002](0002-cloud-run-execution.md),

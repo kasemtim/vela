@@ -1,8 +1,9 @@
-# Hyperframes Affiliate Video PoC - Master Specification
+# Hyperframes Portrait Video PoC - Master Specification
 
 **Status:** historical / SUPERSEDED  
 **Snapshot date:** 2026-06-07  
 **Reviewed unchanged:** 2026-07-09  
+**Terminology pass:** 2026-07-10 — generalized legacy product names to **Vela operations platform**  
 **Decision owner:** TBD
 
 > **Status:** historical  
@@ -14,7 +15,8 @@
 > before the project became **Vela** and adopted Cloud Run. It is retained for
 > context only. Pre-Vela naming such as `upstream-system` in this file is
 > intentional historical wording — the current product name is **Vela**.
-> For the current architecture and decisions see
+> Legacy terms such as "Content Affiliate Engine" were generalized in 2026-07-10
+> to **Vela operations platform**. For the current architecture and decisions see
 > [ADR-0001](../adr/0001-platform-foundation.md),
 > [ADR-0002](../adr/0002-cloud-run-execution.md),
 > [vela-implementation-readiness.md](vela-implementation-readiness.md), and
@@ -23,7 +25,7 @@
 
 ## 1. Objective
 
-พิสูจน์ว่า Hyperframes เหมาะเป็น rendering engine สำหรับวิดีโอ affiliate ภาษาไทย โดยสร้างบริการ Docker Compose แยกจาก `upstream-system` ที่รับ typed JSON ผ่าน API, render แบบ asynchronous และมี UI สำหรับตรวจ input, execution evidence และ MP4 จริง
+พิสูจน์ว่า Hyperframes เหมาะเป็น rendering engine สำหรับวิดีโอ portrait ภาษาไทย โดยสร้างบริการ Docker Compose แยกจาก `upstream-system` ที่รับ typed JSON ผ่าน API, render แบบ asynchronous และมี UI สำหรับตรวจ input, execution evidence และ MP4 จริง
 
 คำถามที่ PoC ต้องตอบ:
 
@@ -68,7 +70,7 @@
 
 ## 3. Actors
 
-- **Content Affiliate Engine:** สร้างและติดตาม render job
+- **Vela operations platform (upstream client):** สร้างและติดตาม render job
 - **Operator/Reviewer:** ตรวจ request, execution, error และ output
 - **PoC Administrator:** ดูแล Compose, fixtures และ environment
 - **Render Worker:** claim, prepare, render และ verify งาน
@@ -217,7 +219,7 @@ GET    /api/v1/version
     "description": "รายละเอียด",
     "priceText": "฿990",
     "ctaText": "ดูสินค้าที่ลิงก์",
-    "affiliateUrl": "https://example.test/item"
+    "sourceUrl": "https://example.test/item"
   },
   "script": {
     "hook": "ประโยคเปิด",

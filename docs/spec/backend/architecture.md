@@ -1,7 +1,8 @@
 # Backend architecture
 
 > **Status:** **DRAFT — NOT CONFIRMED**  
-> **As of:** 2026-07-09
+> **As of:** 2026-07-10  
+> **Runtime:** [ADR-0006](../adr/0006-polyglot-runtime-and-oss-foundation.md) — Go API, Go orchestrator, Node render worker
 
 ## Principles
 
@@ -24,7 +25,7 @@ Client → TLS (prod) → Auth middleware → RBAC → Idempotency → Handler
 
 | Layer | Responsibility |
 |---|---|
-| **Transport** | Fastify routes, OpenAPI tags, CORS (console) |
+| **Transport** | Go HTTP (`apps/api`), OpenAPI tags, CORS (console) |
 | **Auth** | `packages/auth` — verify token, attach `principal` |
 | **Policy** | `authz-matrix` — role × resource checks |
 | **Domain** | Projects, submissions, revisions, renders |
@@ -35,8 +36,9 @@ Client → TLS (prod) → Auth middleware → RBAC → Idempotency → Handler
 
 | Service | Role |
 |---|---|
-| `api` | HTTP, enqueue outbox |
-| `worker` | Outbox poll, render, heartbeat |
+| `api` | Go HTTP, enqueue outbox |
+| `worker-orchestrator` | Go outbox poll, dispatch adapters |
+| `worker-render` | Node RendererAdapter / HyperFrames |
 | `postgres` | System of record |
 
 ## Observability (S0.9+)

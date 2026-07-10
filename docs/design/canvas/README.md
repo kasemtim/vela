@@ -23,4 +23,4 @@ When editing the mockup:
 
 ## Cookbook
 
-See [docs/cookbooks/console-ui-mockup.md](../cookbooks/console-ui-mockup.md) — full SSOT guide (themes, i18n, demo path).
+See [docs/cookbooks/console-ui-mockup.md](../cookbooks/console-ui-mockup.md) — full SSOT guide (themes, i18n, **mobile viewport**, product goal, demo path).

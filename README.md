@@ -112,9 +112,10 @@ docs/
 spikes/
   renderer-local/    Runnable local portrait + Thai render proof (Slice 0)
   cloud-run-render/  Cloud Run render spike (Slice 0.5) scaffolding
-vela-app/            Product source (S0 scaffold) — API, worker, console, CLI
+vela-app/            Product source — polyglot (ADR-0006): api, workers, console, cli
 deploy/local/      Local stack (`compose.yaml`, project name **vela**)
 Makefile           `make up` / `make health` / `make test`
+docs/contracts/    JSON Schema SSOT + OpenAPI in docs/spec/openapi/
 ```
 
 > **MVP note (2026-07-09):** local PoC must deliver readiness §12 operations

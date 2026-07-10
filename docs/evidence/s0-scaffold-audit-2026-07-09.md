@@ -12,6 +12,10 @@
 > [ADR-0003](../adr/0003-s0-runtime-and-interim-worker.md),
 > [ADR-0004](../adr/0004-s0-gap-closures.md)
 
+> **Superseded in part (2026-07-10):** [ADR-0006](../adr/0006-polyglot-runtime-and-oss-foundation.md) —
+> primary API is **Go** at `vela-app/apps/api/`; legacy Fastify at `apps/api-legacy-node/`.
+> See **§Current baseline** below for paths that changed since this audit.
+
 ## Executive summary
 
 | Area | Verdict |
@@ -22,11 +26,23 @@
 | Ready to start S1 (contracts/domain) | ⚠️ **S0.9 + 4 blockers** — see §3 and [security-parity plan](../spec/security-parity-implementation-plan.md) |
 
 **Bottom line:** Plans and ADRs are aligned after doc-consistency pass
-(2026-07-09). **Slice S0.9** (security parity) plus engineering blockers G-01–G-04
+(2026-07-09). **ADR-0006 (2026-07-10)** moved the default stack to Go API +
+split workers. **Slice S0.9** (security parity) plus engineering blockers G-01–G-04
 must complete before S1. MVP (Gate B) still requires S0.9 + S1–S7 + §12 UI +
 parity evidence.
 
-## Verified baseline (2026-07-09)
+## Current baseline (2026-07-10 — ADR-0006)
+
+| Component | Path | State |
+|---|---|---|
+| API (primary) | `vela-app/apps/api/` | Go; `/health`, `/v1/health/live` |
+| Orchestrator | `vela-app/apps/worker-orchestrator/` | Go heartbeat stub |
+| Render worker | `vela-app/apps/worker-render/` | Node RendererAdapter stub |
+| CLI (primary) | `vela-app/apps/cli/` | Go `vela health` |
+| Legacy API | `vela-app/apps/api-legacy-node/` | Fastify (profile `legacy-node`) |
+| Compose images | `vela/api:local`, etc. | Domain-first names (no `-go` suffix) |
+
+## Verified baseline (2026-07-09 — historical snapshot)
 
 ### What exists and was smoke-tested
 

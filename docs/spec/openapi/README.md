@@ -1,26 +1,31 @@
 # OpenAPI strategy
 
 > **Status:** **DRAFT — NOT CONFIRMED**  
-> **As of:** 2026-07-09  
-> **Slice:** S1
+> **As of:** 2026-07-10  
+> **Slice:** S1  
+> **Authority:** [ADR-0006](../../adr/0006-polyglot-runtime-and-oss-foundation.md),
+> [contracts/README.md](../../contracts/README.md)
 
 ## Goal
 
-Single generated surface for API docs, console client types, and contract tests.
+Single generated surface for API docs, console client types, and contract tests
+across **Go, TypeScript, and Node** implementations.
 
 ## Source of truth (OD-1)
 
-**Phase 1 (proposed):** Hand-maintain `docs/spec/openapi/openapi.yaml` with `$ref` to `docs/contracts/*.schema.json`.
+**Phase 1:** `docs/spec/openapi/openapi.yaml` with `$ref` to `docs/contracts/*.schema.json`.
 
-**Phase 2:** `packages/contracts` — Zod schemas generate both JSON Schema and OpenAPI.
+**Phase 2:** Optional `packages/contracts` — Zod schemas generate both JSON Schema and OpenAPI.
 
 ## Artifact layout
 
 ```text
 docs/spec/openapi/
-  openapi.yaml          # paths + operationIds
+  openapi.yaml          # paths + operationIds (scaffold started 2026-07-10)
   README.md             # this file
-vela-app/packages/contracts/   # S1 generated types
+docs/contracts/         # domain JSON Schema SSOT
+vela-app/apps/api/   # Go reference API
+vela-app/apps/console/  # TS client (openapi-typescript)
 ```
 
 ## operationId naming
@@ -32,7 +37,8 @@ Match [backend/api-surface.md](../backend/api-surface.md) exactly — enables pa
 | Consumer | Tool |
 |---|---|
 | TypeScript types | `openapi-typescript` |
-| API validation | Fastify `@fastify/swagger` + Ajv |
+| Go server stubs | `oapi-codegen` (proposed) |
+| API validation | Go handlers + JSON Schema; legacy Node used Fastify+Ajv |
 | CLI | shared types package |
 
 ## CI (S1)

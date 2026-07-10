@@ -40,7 +40,7 @@ vela-app/apps/console/
 ## Data flow
 
 ```text
-Route → useQuery/useMutation (api client) → Fastify /v1/*
+Route → useQuery/useMutation (api client) → HTTP API `/v1/*` (Go)
          ↓
     Screen state machine (04-screen-states)
 ```

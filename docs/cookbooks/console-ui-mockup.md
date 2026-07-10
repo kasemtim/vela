@@ -15,6 +15,22 @@ The **single source of truth** for Vela console **visual design**, **screen inve
 ASCII wireframes under `spec/frontend/wireframes/` are **historical** — do not
 update them when the mockup changes; change the Canvas instead.
 
+## Product goal (do not lose sight)
+
+Vela is **not** a video editor. It is an **operations console** for a controlled
+pipeline that produces **reviewed 9:16 portrait video** — with a **human Approve gate**
+before final render ships.
+
+| Layer | Goal |
+|---|---|
+| **Output** | 9:16 portrait MP4 (deliverable) |
+| **Gate** | Preview + findings → operator **Approve** → render |
+| **Parity** | Same jobs via Console, API, CLI ([api-cli-console-parity.md](../spec/api-cli-console-parity.md)) |
+| **MVP** | Gate B console + S0.9 security parity ([local-docker-implementation-plan.md](../spec/local-docker-implementation-plan.md)) |
+| **Mobile PoC** | 9 mobile-critical screens; approve + 9:16 player prominent on phone |
+
+The Canvas toolbar shows this goal line (EN/TH) so pitch reviews stay anchored.
+
 ## Open the mockup
 
 1. Open the Vela workspace in Cursor  
@@ -27,17 +43,19 @@ update them when the mockup changes; change the Canvas instead.
 |---|---|---|
 | **Theme** | Dark / Light | Preview **entire console frame** with Vela tokens from [05-design-tokens.md](../spec/frontend/05-design-tokens.md) |
 | **Language** | EN / TH | Operator-facing copy for pitch and local teams |
+| **Viewport** | Desktop / Mobile | Desktop shell (sidebar) vs **390px phone frame** + bottom nav |
 | **Reset tour** | — | Jump to login and restart demo path |
 
-Persisted in Canvas sidecar (`.canvas.data.json`) — your last theme/lang/screen is restored.
+Persisted in Canvas sidecar (`.canvas.data.json`) — your last theme/lang/viewport/screen is restored.
 
 ## Theme architecture (important)
 
 ```text
 ┌─ Toolbar (IDE chrome — Cursor host theme) ─────────────────┐
-│  Dark / Light / EN / TH toggles                             │
+│  Dark / Light / EN / TH / Desktop / Mobile + goal line      │
 ├─ Preview frame (Vela SSOT — isolated themed UI) ───────────┤
 │  Login + Shell + all 14 screens                           │
+│  Mobile: 390px frame, bottom nav, table→cards, sticky CTA   │
 │  Uses VELA_THEMES.dark | VELA_THEMES.light hex tokens       │
 └────────────────────────────────────────────────────────────┘
 ```
@@ -69,12 +87,39 @@ followed IDE host theme → light toggle looked broken (mixed dark cards on ligh
 | 12 | `/system/integrations` | `integrations` | Integrations |
 | 13 | `/settings` | `settings` | Workspace settings |
 
+## Mobile viewport (390px · 9 critical screens)
+
+Toggle **Mobile** in the toolbar. The preview frame becomes a phone shell:
+
+- **Width:** 390px centered frame (see [05-design-tokens.md](../spec/frontend/05-design-tokens.md))
+- **Nav:** bottom tab bar (Operations · Projects · New · Preview · Output)
+- **Layout:** single column; tables collapse to **queue cards**
+- **9:16 player:** taller on Preview and Output screens
+- **Approve gate:** sticky primary CTA at bottom on Preview (mobile only)
+
+| # | Screen ID | Why mobile-critical |
+|---|---|---|
+| 1 | `login` | Field operator entry |
+| 2 | `operations` | Queue triage on the go |
+| 3 | `projects` | Pick a job |
+| 4 | `new` | Start submission |
+| 5 | `plan` | Scene outline review |
+| 6 | `preview` | **Approve gate** + 9:16 player |
+| 7 | `renders` | Render progress |
+| 8 | `output` | Deliverable + QA |
+| 9 | `audit` | Sanitized event trail |
+
+Desktop-only in PoC mobile scope: `input`, `revisions`, `workers`, `integrations`, `settings`
+(still reachable via stepper / sidebar on desktop; mobile uses bottom nav + stepper scroll).
+
 ## Demo path (5 min · EN or TH)
 
 ```text
 Login → Operations → New submission → Intake → Plan → Preview & Approve → Render → Output
 Optional: Workers → Integrations → Settings
 ```
+
+**Mobile demo shortcut:** toggle Mobile → Operations → Preview (sticky Approve + 9:16) → Output.
 
 **EN narrative:** controlled pipeline, human approve before ship, API/CLI parity.  
 **TH narrative:** ไม่ใช่ video editor — เป็น ops console ที่มี hard gate ก่อน render จริง

@@ -1,0 +1,23 @@
+# syntax=docker/dockerfile:1
+# Legacy Node S0 scaffold — profile: legacy-node
+FROM node:22-bookworm-slim AS base
+RUN corepack enable
+WORKDIR /app
+
+FROM base AS deps
+COPY package.json pnpm-workspace.yaml .nvmrc ./
+COPY apps/api-legacy-node/package.json apps/api-legacy-node/
+COPY apps/worker-legacy-node/package.json apps/worker-legacy-node/
+COPY apps/cli-legacy-node/package.json apps/cli-legacy-node/
+COPY apps/console/package.json apps/console/
+COPY packages/shared/package.json packages/shared/
+COPY packages/renderer-adapter/package.json packages/renderer-adapter/
+RUN pnpm install --no-frozen-lockfile
+
+FROM deps AS runtime
+COPY . .
+ENV NODE_ENV=production
+ENV HOST=0.0.0.0
+ENV PORT=3000
+WORKDIR /app
+CMD ["pnpm", "--filter", "@vela/api-legacy-node", "start"]

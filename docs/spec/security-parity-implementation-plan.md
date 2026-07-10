@@ -1,8 +1,9 @@
 # Security Parity — Implementation Plan
 
 > **Status:** living  
-> **As of:** 2026-07-09  
-> **Authority:** [ADR-0005](../adr/0005-security-parity-across-environments.md)  
+> **As of:** 2026-07-10 (API path: `apps/api` Go; legacy Fastify `apps/api-legacy-node`)  
+> **Authority:** [ADR-0005](../adr/0005-security-parity-across-environments.md),
+> [ADR-0006](../adr/0006-polyglot-runtime-and-oss-foundation.md)  
 > **Related:** [local-docker-implementation-plan.md](local-docker-implementation-plan.md),
 > [security-baseline-v1.md](security-baseline-v1.md),
 > [s0-scaffold-audit-2026-07-09.md](../evidence/s0-scaffold-audit-2026-07-09.md),
@@ -86,14 +87,14 @@ API access fails except `/health`.
 | 0.9.3 | Env validation | `packages/shared` or `packages/config` | zod fail-fast; `VELA_SECURITY_PROFILE` |
 | 0.9.4 | SecretProvider | `packages/secrets/` | `getSecret()`; local file mount |
 | 0.9.5 | Auth package | `packages/auth/` | middleware; `AUTH_MODE=api-key` minimum for S0.9 |
-| 0.9.6 | Wire API | `apps/api/src/server.js` | `registerAuth()` always; health public |
+| 0.9.6 | Wire API | `apps/api/` (Go) | `registerAuth()` always; health public |
 | 0.9.7 | Non-root image | `Dockerfile` | `USER node`; writable dirs only where needed |
 | 0.9.8 | Compose `saas` profile | `deploy/local/compose.saas.yaml` | read_only, cap_drop, seccomp, 127.0.0.1 |
 | 0.9.9 | TLS edge | `deploy/local/Caddyfile` | `https://api.vela.local` → api |
 | 0.9.10 | `dev-insecure` profile | compose profile | opt-in; banner in logs; not default |
 | 0.9.11 | CI baseline | `.github/workflows/ci.yml` | frozen install + `pnpm test` |
 | 0.9.12 | Secret scan | `.github/workflows/security-parity.yml` | gitleaks; block merge |
-| 0.9.13 | Auth contract test | `apps/api/test/auth.test.js` | non-health → 401 without credential |
+| 0.9.13 | Auth contract test | `apps/api/*_test.go` | non-health → 401 without credential |
 | 0.9.14 | Makefile | `Makefile` | `up` uses `saas`; `up-insecure` opt-in |
 | 0.9.15 | Docs sync | cookbooks, README, ADR-0005 | this plan + baseline v1 |
 
@@ -117,7 +118,7 @@ Add to existing S1 scope:
 |---|---|---|
 | RBAC on routes | `policies/rbac.yaml` | map routes → roles |
 | Principal on domain types | `packages/domain/` | `actorId` on commands |
-| Error sanitization | `apps/api/` | no raw `err.message` to clients |
+| Error sanitization | `apps/api/` (Go) | no raw internal errors to clients |
 | OIDC mode | `packages/auth/strategies/oidc.js` | Console-ready |
 | CLI token | `apps/cli/` | `vela login` / `VELA_API_KEY` |
 | Contract tests | vs `docs/contracts/` | include 401 cases |
@@ -136,7 +137,7 @@ Add to existing S1 scope:
 | Item | Notes |
 |---|---|
 | CSP headers on console | when React SPA ships |
-| Rate limits on mutation endpoints | Fastify rate-limit |
+| Rate limits on mutation endpoints | Go middleware / reverse proxy |
 | Approval endpoint | auth + RBAC `operator` minimum |
 
 ### Slice S5 — Render (highest risk)

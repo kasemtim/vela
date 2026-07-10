@@ -1,5 +1,5 @@
 {
-  "name": "@vela/api",
+  "name": "@vela/api-legacy-node",
   "version": "0.0.0-s0",
   "private": true,
   "type": "module",

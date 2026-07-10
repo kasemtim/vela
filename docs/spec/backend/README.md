@@ -1,12 +1,14 @@
 # Backend implementation spec (draft)
 
 > **Status:** **DRAFT — NOT CONFIRMED**  
-> **As of:** 2026-07-09  
-> **Review:** [../DESIGN-REVIEW.md](../DESIGN-REVIEW.md)
+> **As of:** 2026-07-10  
+> **Review:** [../DESIGN-REVIEW.md](../DESIGN-REVIEW.md)  
+> **Runtime:** [ADR-0006](../../adr/0006-polyglot-runtime-and-oss-foundation.md)
 
 ## Scope
 
-Fastify API + worker in `vela-app/` — local Docker first, Cloud Run parity per ADR-0005.
+Polyglot backend in `vela-app/` — **Go API + orchestrator**, **Node render worker**,
+local Docker first, Cloud Run parity per ADR-0005.
 
 ## Documents
 
@@ -22,13 +24,17 @@ Fastify API + worker in `vela-app/` — local Docker first, Cloud Run parity per
 
 ```text
 vela-app/
-  apps/api/           Fastify HTTP
-  apps/worker/        Outbox consumer, render
-  apps/cli/           vela CLI (parity)
-  packages/shared/    Types, constants
-  packages/auth/      JWT/API-key, RBAC (S0.9)
-  packages/secrets/   Env + Secret Manager adapter (S0.9)
-  packages/contracts/ Generated from schemas (S1)
+  apps/api/                    Go HTTP API
+  apps/worker-orchestrator/    Go outbox orchestrator
+  apps/worker-render/          Node RendererAdapter host
+  apps/cli/                    Go CLI
+  apps/api-legacy-node/        Deprecated Fastify (profile legacy-node)
+  apps/worker-legacy-node/     Deprecated Node worker
+  packages/shared/             Types, constants (console / legacy)
+  packages/auth/               JWT/API-key, RBAC (S0.9)
+  packages/secrets/            Env + Secret Manager adapter (S0.9)
+  packages/renderer-adapter/   Renderer port
+  packages/contracts/        Generated from schemas (S1)
 ```
 
 ## Phase alignment

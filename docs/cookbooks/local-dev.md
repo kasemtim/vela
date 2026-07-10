@@ -1,12 +1,12 @@
 # Cookbook: Local development (Docker Compose)
 
 > **Status:** living  
-> **As of:** 2026-07-09  
+> **As of:** 2026-07-10  
 > **Compose project:** `vela` (`deploy/local/compose.yaml`)  
 > **Plan:** [local-docker-implementation-plan.md](../spec/local-docker-implementation-plan.md)  
 > **Security:** [ADR-0005](../adr/0005-security-parity-across-environments.md),
 > [security-parity-implementation-plan.md](../spec/security-parity-implementation-plan.md)  
-> **Stack:** [ADR-0003](../adr/0003-s0-runtime-and-interim-worker.md),
+> **Stack:** [ADR-0006](../adr/0006-polyglot-runtime-and-oss-foundation.md),
 > [ADR-0004](../adr/0004-s0-gap-closures.md)
 
 ## Goal
@@ -56,20 +56,23 @@ docker compose -f deploy/local/compose.yaml up --build -d
 curl -sf localhost:3000/health
 ```
 
-Containers: `vela-api`, `vela-worker`, `vela-console`, `vela-postgres`.
+Containers: `vela-api`, `vela-worker-orchestrator`, `vela-worker-render`, `vela-console`, `vela-postgres`.
 
-## Services (S0)
+## Services (polyglot — ADR-0006)
 
 | Service | Container | Role |
 |---|---|---|
-| `postgres` | `vela-postgres` | PostgreSQL 16 (host **5433** in S0) |
+| `postgres` | `vela-postgres` | PostgreSQL 16 (host **5433**) |
 | `migrate` | `vela-migrate` | no-op until S2 schema |
-| `api` | `vela-api` | Fastify `/health` |
-| `worker` | `vela-worker` | heartbeat loop |
+| `api` | `vela-api` | Go `/health`, `/v1/health/live` |
+| `worker-orchestrator` | `vela-worker-orchestrator` | Go outbox stub / heartbeat |
+| `worker-render` | `vela-worker-render` | Node RendererAdapter stub |
 | `console` | `vela-console` | static S0 shell (React+Vite target) |
-| `cli` | (tools profile) | `vela health` |
+| `cli` | (tools profile) | Go `vela health` |
 
-Images: `vela/runtime:local`, `vela/console:local`.
+Images: `vela/api:local`, `vela/worker-orchestrator:local`, `vela/worker-render:local`, `vela/console:local`.
+
+Legacy Node API/worker: Compose profile `legacy-node`.
 
 ## Rules
 

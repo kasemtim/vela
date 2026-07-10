@@ -1,5 +1,5 @@
 {
-  "name": "@vela/cli",
+  "name": "@vela/cli-legacy-node",
   "version": "0.0.0-s0",
   "private": true,
   "type": "module",

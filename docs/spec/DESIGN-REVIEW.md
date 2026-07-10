@@ -69,12 +69,13 @@ confirm and implementation matches.
 | OD-3 | Console auth UX S0.9 | API-key in dev vs OIDC redirect immediately | **API-key** S0.9; OIDC S6 login screen |
 | OD-4 | Design tokens | Minimal PoC table vs wait for brand | **Minimal PoC table** in 05 |
 | OD-5 | Visual / wireframe SSOT | ASCII vs Canvas vs Figma | **Canvas + cookbook** (EN/TH, dark/light) |
+| OD-6 | Mobile viewport in mockup | Desktop-only vs 390px frame + bottom nav | **390px frame** + 9 critical screens in Canvas |
 
 ## Confirmation checklist (for you)
 
 When ready to promote drafts:
 
-- [ ] OD-1 … OD-5 decided (or deferred with note)
+- [ ] OD-1 … OD-6 decided (or deferred with note)
 - [ ] `authz-matrix.md` matches your operator model
 - [ ] `screen-api-map.md` routes match §12 (no extra pages)
 - [ ] `05-design-tokens.md` acceptable for PoC look

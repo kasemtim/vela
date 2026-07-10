@@ -179,6 +179,16 @@ Parity ≠ cloning every CLI flag into the UI.
 - Tokens: [05-design-tokens.md](frontend/05-design-tokens.md) (dark + light).
 - Full brand kit: **deferred** (not blocking S0 shell).
 
+## 8.1 Mobile (PoC scope)
+
+Visual SSOT: [console-ui-mockup.md](../cookbooks/console-ui-mockup.md) — toggle **Mobile** in Canvas.
+
+- **Breakpoint:** `768px` (`--bp-mobile`); phone frame `390px` in mockup
+- **9 mobile-critical screens:** login, operations, projects, new, plan, preview, renders, output, audit
+- **Patterns:** bottom nav, single column, table→queue cards, sticky Approve on preview
+- **9:16** portrait player is the product output — prominent on Preview and Output routes
+- Not a separate app — same routes and gate behaviour as desktop
+
 ## 9. Acceptance (console MVP)
 
 - [ ] All readiness §12 routes reachable (PoC-thin pages allowed for system/*)

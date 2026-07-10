@@ -3,7 +3,7 @@
 > **Status:** living  
 > **As of:** 2026-07-09  
 > **Last product evidence:** 2026-06-07 (local Thai render proof)  
-> **Last doc sync:** 2026-07-10 (`plan/local-docker-app-scaffold`)
+> **Last doc sync:** 2026-07-10 (`plan/local-docker-app-scaffold`, ADR-0006 polyglot)
 
 ## What this is
 
@@ -27,10 +27,11 @@ evidence, and spikes remain under `docs/` and `spikes/`.
 2. [ADR-0001](docs/adr/0001-platform-foundation.md) — platform foundation
 3. [ADR-0002](docs/adr/0002-cloud-run-execution.md) — Cloud Run execution
 4. [ADR-0005](docs/adr/0005-security-parity-across-environments.md) — security parity (local = SaaS policy)
-5. [vela-implementation-readiness.md](docs/spec/vela-implementation-readiness.md)
-6. [cloud-run-plan.md](docs/spec/cloud-run-plan.md)
-7. [security-parity-implementation-plan.md](docs/spec/security-parity-implementation-plan.md)
-8. [docs/evidence/README.md](docs/evidence/README.md) — proof registry
+5. [ADR-0006](docs/adr/0006-polyglot-runtime-and-oss-foundation.md) — polyglot runtime + OSS foundation
+6. [vela-implementation-readiness.md](docs/spec/vela-implementation-readiness.md)
+7. [cloud-run-plan.md](docs/spec/cloud-run-plan.md)
+8. [security-parity-implementation-plan.md](docs/spec/security-parity-implementation-plan.md)
+9. [docs/evidence/README.md](docs/evidence/README.md) — proof registry
 
 Historical / superseded: `docs/spec/hyperframes-poc-master-spec.md`,
 `docs/research/technical-upstream-renderer-research-2026-06-07.md`.
@@ -77,9 +78,9 @@ in any future image/lockfile; do not treat “latest” as a proof pin.
 
 ## Application source
 
-Product code lives under **`vela-app/`** (pnpm workspace), orchestrated by
-**`deploy/local/`** for all local development (`api`, `worker`, `console`,
-`postgres`, `cli` profile). See
+Product code lives under **`vela-app/`** (polyglot monorepo per ADR-0006), orchestrated by
+**`deploy/local/`** for all local development (`api`, `worker-orchestrator`,
+`worker-render`, `console`, `postgres`, `cli` tools profile). See
 [docs/spec/local-docker-implementation-plan.md](docs/spec/local-docker-implementation-plan.md)
 and [docs/cookbooks/local-dev.md](docs/cookbooks/local-dev.md).
 

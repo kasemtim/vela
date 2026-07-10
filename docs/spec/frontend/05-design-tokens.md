@@ -73,6 +73,18 @@ Canvas mockup uses **`VELA_THEMES`** in the canvas file — hex values **match t
 | `--radius-md` | `8px` |
 | `--radius-lg` | `12px` |
 
+## Breakpoints & mobile frame (PoC)
+
+| Token | Value | Use |
+|---|---|---|
+| `--bp-mobile` | `768px` | Below = mobile layout in real console |
+| `--mobile-frame-width` | `390px` | Canvas phone preview width (iPhone-class) |
+| `--mobile-bottom-nav-height` | `48px` | Bottom tab bar |
+
+Canvas **Mobile** toggle uses the 390px frame directly (not a CSS media query).
+Implement console with `@media (max-width: 768px)` + same patterns: bottom nav,
+single column, `QueueCard`, sticky Approve on preview route.
+
 ## i18n
 
 UI copy SSOT: `COPY.en` / `COPY.th` in Canvas file. Extract to `src/i18n/en.json` / `th.json` at S6.

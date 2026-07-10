@@ -11,6 +11,11 @@
 > [vela-implementation-readiness.md §10](../spec/vela-implementation-readiness.md),
 > [s0-scaffold-audit-2026-07-09.md](s0-scaffold-audit-2026-07-09.md)
 
+> **Path note (2026-07-10):** Findings referencing `vela-app/apps/api/` describe the
+> **legacy Fastify** app now at `vela-app/apps/api-legacy-node/`. Primary API is
+> **Go** at `vela-app/apps/api/` per [ADR-0006](../adr/0006-polyglot-runtime-and-oss-foundation.md).
+> S0.9 auth wiring targets the Go API.
+
 ## Summary
 
 | Severity | Count |

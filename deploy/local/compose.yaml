@@ -1,14 +1,6 @@
-# Vela local development stack (S0)
+# Vela local development stack (polyglot — ADR-0006)
 # Project name → containers: vela-*, network: vela-net, volumes: vela-*
 name: vela
-
-x-runtime-build: &runtime-build
-  context: ../../vela-app
-  dockerfile: Dockerfile
-
-x-runtime-image: &runtime-image
-  image: vela/runtime:local
-  build: *runtime-build
 
 services:
   postgres:
@@ -22,7 +14,6 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vela}
       POSTGRES_DB: ${POSTGRES_DB:-vela}
     ports:
-      # Host 5433 avoids clashing with a local Postgres on 5432.
       - "${POSTGRES_PORT:-5433}:5432"
     volumes:
       - vela_pg_data:/var/lib/postgresql/data
@@ -50,12 +41,15 @@ services:
     restart: "no"
 
   api:
-    <<: *runtime-image
+    image: vela/api:local
     container_name: vela-api
+    build:
+      context: ../../vela-app/apps/api
+      dockerfile: Dockerfile
     labels:
       com.vela.service: api
+      com.vela.runtime: go
       com.vela.environment: development
-    command: ["pnpm", "--filter", "@vela/api", "start"]
     environment:
       HOST: 0.0.0.0
       PORT: 3000
@@ -69,27 +63,48 @@ services:
       test:
         [
           "CMD",
-          "node",
-          "-e",
-          "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))",
+          "wget",
+          "-qO-",
+          "http://127.0.0.1:3000/health",
         ]
       interval: 5s
       timeout: 5s
       retries: 12
-      start_period: 15s
+      start_period: 10s
     networks: [vela]
     restart: unless-stopped
 
-  worker:
-    <<: *runtime-image
-    container_name: vela-worker
+  worker-orchestrator:
+    image: vela/worker-orchestrator:local
+    container_name: vela-worker-orchestrator
+    build:
+      context: ../../vela-app/apps/worker-orchestrator
+      dockerfile: Dockerfile
     labels:
-      com.vela.service: worker
+      com.vela.service: worker-orchestrator
+      com.vela.runtime: go
       com.vela.environment: development
-    command: ["pnpm", "--filter", "@vela/worker", "start"]
     environment:
       VELA_WORKER_HEARTBEAT_MS: ${VELA_WORKER_HEARTBEAT_MS:-10000}
       DATABASE_URL: postgres://${POSTGRES_USER:-vela}:${POSTGRES_PASSWORD:-vela}@postgres:5432/${POSTGRES_DB:-vela}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks: [vela]
+    restart: unless-stopped
+
+  worker-render:
+    image: vela/worker-render:local
+    container_name: vela-worker-render
+    build:
+      context: ../../vela-app
+      dockerfile: apps/worker-render/Dockerfile
+    labels:
+      com.vela.service: worker-render
+      com.vela.runtime: node
+      com.vela.environment: development
+    environment:
+      VELA_WORKER_HEARTBEAT_MS: ${VELA_WORKER_HEARTBEAT_MS:-10000}
     depends_on:
       migrate:
         condition: service_completed_successfully
@@ -101,6 +116,7 @@ services:
     container_name: vela-console
     labels:
       com.vela.service: console
+      com.vela.runtime: typescript
       com.vela.environment: development
     build:
       context: ../../vela-app
@@ -114,18 +130,52 @@ services:
     restart: unless-stopped
 
   cli:
-    <<: *runtime-image
+    image: vela/cli:local
     profiles: ["tools"]
     labels:
       com.vela.service: cli
+      com.vela.runtime: go
       com.vela.environment: development
-    working_dir: /app
-    entrypoint: ["node", "apps/cli/src/vela.js"]
+    build:
+      context: ../../vela-app/apps/cli
+      dockerfile: Dockerfile
     environment:
       VELA_API_BASE: http://api:3000
     depends_on:
       api:
         condition: service_healthy
+    networks: [vela]
+
+  api-legacy-node:
+    profiles: ["legacy-node"]
+    image: vela/runtime-legacy-node:local
+    container_name: vela-api-legacy-node
+    build:
+      context: ../../vela-app
+      dockerfile: Dockerfile.legacy-node
+    command: ["pnpm", "--filter", "@vela/api-legacy-node", "start"]
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3001
+      DATABASE_URL: postgres://${POSTGRES_USER:-vela}:${POSTGRES_PASSWORD:-vela}@postgres:5432/${POSTGRES_DB:-vela}
+    ports:
+      - "3001:3001"
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    networks: [vela]
+
+  worker-legacy-node:
+    profiles: ["legacy-node"]
+    image: vela/runtime-legacy-node:local
+    container_name: vela-worker-legacy-node
+    command: ["pnpm", "--filter", "@vela/worker-legacy-node", "start"]
+    environment:
+      VELA_WORKER_HEARTBEAT_MS: ${VELA_WORKER_HEARTBEAT_MS:-10000}
+      DATABASE_URL: postgres://${POSTGRES_USER:-vela}:${POSTGRES_PASSWORD:-vela}@postgres:5432/${POSTGRES_DB:-vela}
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
     networks: [vela]
 
 networks:

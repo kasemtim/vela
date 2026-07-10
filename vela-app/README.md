@@ -1,22 +1,34 @@
 # Vela application source
 
-> **S0 scaffold** — Compose is the system of record.  
-> **Security:** [ADR-0005](../docs/adr/0005-security-parity-across-environments.md) —
-> Slice **S0.9** adds auth/TLS/hardening before S1.
-> See [security-parity-implementation-plan.md](../docs/spec/security-parity-implementation-plan.md).
+> **Polyglot monorepo** — [ADR-0006](../docs/adr/0006-polyglot-runtime-and-oss-foundation.md)  
+> Compose is the system of record. **Domain-first naming** — runtime in labels/README, not folder suffixes.
 
 ## Layout
 
 ```text
-apps/api       Fastify HTTP API
-apps/worker    Interim single worker (heartbeat in S0)
-apps/console   Operations UI shell (React+Vite target; S0 static shell)
-apps/cli       `vela` CLI → API
-packages/shared  Error/health contracts
-packages/auth    (S0.9) Auth middleware
-packages/secrets (S0.9) SecretProvider
-policies/        Policy-as-code bundle (ADR-0005)
+apps/
+  api/                      HTTP API (Go)
+  cli/                      Operator CLI (Go)
+  worker-orchestrator/      Outbox orchestrator (Go)
+  worker-render/            Render worker + RendererAdapter (Node.js 22+)
+  console/                  Operations UI (TypeScript / React)
+  api-legacy-node/          Deprecated Fastify scaffold (profile legacy-node)
+  worker-legacy-node/       Deprecated Node worker
+  cli-legacy-node/          Deprecated Node CLI
+adapters/
+  llm-openai/               Optional LLM adapter (Python stub)
+packages/
+  shared/                   Shared JS types (legacy / console)
+  renderer-adapter/         RendererAdapter port
+policies/                   Policy-as-code (ADR-0005)
+go.work                     Go workspace
 ```
+
+## Contract SSOT
+
+- Domain: `docs/contracts/`
+- HTTP: `docs/spec/openapi/openapi.yaml`
+- Adapters: `docs/cookbooks/adapter-development.md`
 
 ## Run
 
@@ -30,6 +42,9 @@ make test
 make cli-health
 ```
 
-Containers: `vela-api`, `vela-worker`, `vela-console`, `vela-postgres`.
+Default containers: `vela-api`, `vela-worker-orchestrator`, `vela-worker-render`,
+`vela-console`, `vela-postgres`.
+
+Legacy Node: `docker compose -f deploy/local/compose.yaml --profile legacy-node up`
 
 Do not treat host `pnpm dev` as the primary path.

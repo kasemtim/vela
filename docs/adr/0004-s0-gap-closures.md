@@ -58,7 +58,7 @@ explicitly deferred so scaffold can start without silent assumptions.
 
 ### D12 — API error JSON shape — **LOCKED**
 
-Stable error body (Fastify replies and CLI parsing):
+| Stable error body (API replies and CLI parsing):
 
 ```json
 {
@@ -87,7 +87,7 @@ Success health:
 |---|---|
 | `postgres` | PostgreSQL 16 |
 | `migrate` | one-shot migrate (no-op OK in S0) |
-| `api` | Fastify API |
+| `api` | HTTP API (Go per ADR-0006; was Fastify in S0) |
 | `worker` | interim multi-role worker (ADR-0003) |
 | `console` | operations UI shell |
 | `cli` | tools profile — `vela health` |

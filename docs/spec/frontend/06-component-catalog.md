@@ -1,7 +1,7 @@
 # Component catalog
 
 > **Status:** **DRAFT — NOT CONFIRMED**  
-> **As of:** 2026-07-09
+> **As of:** 2026-07-10
 
 ## Layout
 
@@ -10,6 +10,8 @@
 | `AppShell` | Nav, header, outlet |
 | `PageHeader` | Title, breadcrumbs, primary action |
 | `SidebarNav` | §12 nav links (role-filtered) |
+| `MobileBottomNav` | 5-tab bottom bar on mobile (operations, projects, new, preview, output) |
+| `StickyCTA` | Sticky bottom bar for primary action (Approve on preview) |
 
 ## Feedback
 
@@ -29,6 +31,7 @@
 | `EventTimeline` | project events |
 | `MetadataList` | key-value rows |
 | `JsonViewer` | creative IR / bundle (read-only, collapsible) |
+| `QueueCard` | Mobile list row (title, subtitle, badge, action) — replaces tables below 768px |
 
 ## Forms & actions
 
@@ -45,6 +48,9 @@
 |---|---|
 | `VideoPreview` | preview / output MP4 |
 | `Thumbnail` | poster frame |
+
+Portrait **9:16** aspect ratio is the default deliverable preview on Preview and Output routes.
+On mobile, player height is increased; Approve uses `StickyCTA`.
 
 ## Auth
 

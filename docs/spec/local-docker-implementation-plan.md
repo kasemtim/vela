@@ -2,10 +2,11 @@
 
 > **Status:** living draft  
 > **Branch:** `plan/local-docker-app-scaffold`  
-> **As of:** 2026-07-09 (sync: security parity ADR-0005; S0.9 before S1)  
+> **As of:** 2026-07-10 (sync: ADR-0006 polyglot runtime; S0.9 before S1)  
 > **Related:** [ADR-0001](../adr/0001-platform-foundation.md),
 > [ADR-0002](../adr/0002-cloud-run-execution.md),
-> [ADR-0003](../adr/0003-s0-runtime-and-interim-worker.md),
+> [ADR-0003](../adr/0003-s0-runtime-and-interim-worker.md) (D5 superseded),
+> [ADR-0006](../adr/0006-polyglot-runtime-and-oss-foundation.md),
 > [ADR-0005](../adr/0005-security-parity-across-environments.md),
 > [security-parity-implementation-plan.md](security-parity-implementation-plan.md),
 > [vela-implementation-readiness.md](vela-implementation-readiness.md)
@@ -81,6 +82,8 @@ gates/sections, or a Decision ID below.
 | Capability (ADR / readiness) | Local Compose mapping |
 |---|---|
 | API | `api` (`vela-app/apps/api`) |
+| Orchestrator | `worker-orchestrator` (`vela-app/apps/worker-orchestrator`) |
+| Render | `worker-render` (`vela-app/apps/worker-render`) |
 | Operations UI / Console | `console` (`vela-app/apps/console`) — **required for MVP** |
 | Orchestration / generation / validation / render workers | `worker` (start as one process; split only when needed) |
 | PostgreSQL | `postgres` |
@@ -200,7 +203,7 @@ make health
 | D2 | Product source root | **`vela-app/` + pnpm workspaces** | **LOCKED 2026-07-09** |
 | D3 | Local object store | **Filesystem volumes in S0–S1**; MinIO when S3 API needed | **LOCKED** ([ADR-0004](../adr/0004-s0-gap-closures.md)) |
 | D4 | Queue | **Postgres outbox + SKIP LOCKED**; S0 worker heartbeat only | **LOCKED** (ADR-0004) |
-| D5 | HTTP framework | **Fastify** | **LOCKED** (ADR-0003) |
+| D5 | HTTP framework | **Go** (`apps/api`) | **LOCKED** (ADR-0006; ADR-0003 Fastify superseded) |
 | D6 | Console / UX in MVP | **IN MVP** — full PoC UX/UI (§12) + API/CLI | **LOCKED 2026-07-09** |
 | D7 | DB access / migrations | Prisma / Drizzle / SQL | **DEFERRED** until S1/S2 (ADR-0003) |
 | D8 | HyperFrames pin | Pin before S5 adapter; stub in S0 | **DEFERRED** (ADR-0004) |
@@ -300,13 +303,14 @@ It does **not** mean rebuilding every CLI flag as a separate UI widget.
 | Deliverable | Path | Acceptance |
 |---|---|---|
 | App workspace | `vela-app/package.json`, `pnpm-workspace.yaml`, `.nvmrc` | install in image works |
-| API skeleton | `vela-app/apps/api/` | `GET /health` → `{"ok":true}` |
-| Worker skeleton | `vela-app/apps/worker/` | process starts, idle loop / no-op |
+| API skeleton | `vela-app/apps/api/` (Go) | `GET /health` → `{"ok":true,"runtime":"go"}` |
+| Worker skeleton | `vela-app/apps/worker-orchestrator/` | Go heartbeat stub (ADR-0006) |
+| Render worker | `vela-app/apps/worker-render/` | Node RendererAdapter stub |
 | Console skeleton | `vela-app/apps/console/` | Compose serves shell (placeholder home) |
-| Dockerfiles | `vela-app/Dockerfile` (+ console image as needed) | api/worker/console build |
-| Compose | `deploy/local/compose.yaml` | postgres + migrate + api + worker + console |
+| Dockerfiles | per-app (`apps/api/Dockerfile`, …) | polyglot images build |
+| Compose | `deploy/local/compose.yaml` | postgres + migrate + api + workers + console |
 | Env contract | `.env.example` | `DATABASE_URL`, API/console ports documented |
-| Health test | `vela-app/apps/api/test/health.test.js` | pass in `compose run` |
+| Health test | `vela-app/apps/api/main_test.go` + `make health` | Go test + Compose smoke |
 | App README | `vela-app/README.md` | one-command Compose runbook |
 | Renderer port stub | `vela-app/packages/renderer-adapter/` | interface only; no HyperFrames yet |
 
@@ -428,7 +432,7 @@ make up && make health && make test && make cli-health
 - [x] Compose day-1 includes console scaffold
 - [x] MVP UX/UI + API/CLI DoD written (cites readiness §12)
 - [x] D2 and D6 locked
-- [x] D5 Fastify + interim worker (ADR-0003); D7 deferred
+- [x] D5 Go API + polyglot workers (ADR-0006; supersedes ADR-0003 Fastify); D7 deferred
 - [x] Console UX spec + cookbooks added
 - [x] S0-ready gaps closed (ADR-0004) + `vela-app/` / `deploy/local/` scaffold
 - [x] S0 scaffold + MVP gap audit recorded ([evidence](../evidence/s0-scaffold-audit-2026-07-09.md))

@@ -1,5 +1,5 @@
 {
-  "name": "@vela/worker",
+  "name": "@vela/worker-legacy-node",
   "version": "0.0.0-s0",
   "private": true,
   "type": "module",
