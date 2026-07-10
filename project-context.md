@@ -33,8 +33,7 @@ evidence, and spikes remain under `docs/` and `spikes/`.
 8. [security-parity-implementation-plan.md](docs/spec/security-parity-implementation-plan.md)
 9. [docs/evidence/README.md](docs/evidence/README.md) — proof registry
 
-Historical / superseded: `docs/spec/hyperframes-poc-master-spec.md`,
-`docs/research/technical-upstream-renderer-research-2026-06-07.md`.
+Historical / superseded: [docs/archive/](docs/archive/README.md) (pre-Vela snapshots only).
 
 ## PoC status (gate narrative)
 

@@ -6,7 +6,7 @@ workflowType: research
 lastStep: 4
 research_type: technical
 research_topic: heygen-com/hyperframes
-research_goals: ประเมิน Hyperframes อย่างละเอียดและหาแนวทางประยุกต์ใช้ในขั้นตอน gen video ของ upstream-system
+research_goals: ประเมิน Hyperframes อย่างละเอียดและหาแนวทางประยุกต์ใช้ในขั้นตอน gen video ของ external integration client
 date: 2026-06-07
 web_research_enabled: true
 source_verification: true
@@ -25,7 +25,7 @@ source_verification: true
 > [ADR-0001](../adr/0001-platform-foundation.md), [ADR-0002](../adr/0002-cloud-run-execution.md)
 >
 > **Naming note:** เอกสารนี้เขียนก่อนโปรเจกต์ใช้ชื่อ **Vela** — คำว่า
-> `upstream-system` ในเนื้อหาด้านล่างเป็นชื่อเดิมของระบบที่ตั้งใจจะ integrate
+> `external integration client` ในเนื้อหาด้านล่างเป็นชื่อเดิมของระบบที่ตั้งใจจะ integrate
 > ไม่ใช่ชื่อผลิตภัณฑ์ปัจจุบัน อย่าใช้รายงานนี้เป็น source of truth ด้านสถาปัตยกรรม
 >
 > **Terminology (2026-07-10):** คำว่า "Content Affiliate Engine" และบริบท affiliate-specific
@@ -39,7 +39,7 @@ source_verification: true
 > และ **ไม่ถูก re-verify** ในรอบนี้ (GitHub API ผ่าน `gh` คืน Forbidden)
 >
 > **Implementation notice:** ข้อเสนอ PoC ในรายงานวิจัยนี้ถูกปรับหลัง BMAD Party
-> review แล้ว เอกสาร `docs/spec/hyperframes-poc-master-spec.md` เป็น
+> review แล้ว เอกสาร `docs/archive/hyperframes-poc-master-spec.md` เป็น
 > **HISTORICAL / SUPERSEDED** — สถาปัตยกรรมปัจจุบันอยู่ที่ ADR-0001/0002,
 > `vela-implementation-readiness.md`, และ `cloud-run-plan.md` (Cloud Run ไม่ใช่
 > Docker Compose เป็น production target)
@@ -48,7 +48,7 @@ source_verification: true
 
 **หัวข้อ:** `heygen-com/hyperframes`
 
-**เป้าหมาย:** ทำความเข้าใจสถาปัตยกรรม วิธีสร้าง composition ระบบ render และสถานะความพร้อมใช้งานของ Hyperframes แล้วออกแบบแนวทางนำไปใช้กับขั้นตอนสร้างวิดีโอของ `upstream-system`
+**เป้าหมาย:** ทำความเข้าใจสถาปัตยกรรม วิธีสร้าง composition ระบบ render และสถานะความพร้อมใช้งานของ Hyperframes แล้วออกแบบแนวทางนำไปใช้กับขั้นตอนสร้างวิดีโอของ `external integration client`
 
 **ขอบเขต:**
 
@@ -64,7 +64,7 @@ source_verification: true
 - ใช้ repository, documentation, package manifests, releases และ issues ต้นทาง
 - ตรวจสอบข้อมูล ณ วันที่ 7 มิถุนายน 2026
 - แยกข้อเท็จจริงจาก upstream ออกจากข้อเสนอเชิงอนุมานสำหรับโปรเจกต์ของเรา
-- เนื่องจาก workspace ปัจจุบันยังไม่มี source code ของ `upstream-system` ข้อเสนอ integration จะเป็น blueprint จนกว่าจะได้ตรวจโครงสร้างจริง
+- เนื่องจาก workspace ปัจจุบันยังไม่มี source code ของ `external integration client` ข้อเสนอ integration จะเป็น blueprint จนกว่าจะได้ตรวจโครงสร้างจริง
 
 ## Technology Stack Analysis
 
@@ -92,7 +92,7 @@ _แหล่งข้อมูล: https://github.com/heygen-com/hyperframes_
 - composition ที่ผู้ใช้สร้างเป็น HTML/CSS/JavaScript ปกติ ไม่ต้องใช้ React และไม่มี build step สำหรับ composition พื้นฐาน
 - FFmpeg เป็น dependency ระดับระบบสำหรับ local rendering
 
-ผลต่อ `upstream-system`: ถ้า backend ปัจจุบันเป็น Node.js/TypeScript การฝัง package โดยตรงมีความเข้ากันได้ดี หากเป็น Python หรือ runtime อื่น ควรแยก Hyperframes เป็น render worker/service ที่รับ job contract แทนการฝังใน process หลัก
+ผลต่อ `external integration client`: ถ้า backend ปัจจุบันเป็น Node.js/TypeScript การฝัง package โดยตรงมีความเข้ากันได้ดี หากเป็น Python หรือ runtime อื่น ควรแยก Hyperframes เป็น render worker/service ที่รับ job contract แทนการฝังใน process หลัก
 
 _ความเชื่อมั่น: สูงสำหรับ stack ของ Hyperframes; ปานกลางสำหรับข้อเสนอ integration เพราะยังไม่เห็น codebase ของโปรเจกต์เรา_
 
@@ -206,7 +206,7 @@ _แหล่งข้อมูล: https://github.com/heygen-com/hyperframes/bl
 
 local/container rendering เป็นเส้นทางหลักที่ง่ายที่สุด ส่วน distributed rendering บน AWS Lambda มี package แยกที่รวม SDK, handler และ CDK construct โดยใช้ S3, Step Functions, Chromium สำหรับ Lambda, FFmpeg/FFprobe static binaries และ Puppeteer Core
 
-สำหรับ `upstream-system` ควรเริ่มด้วย containerized render worker และ queue:
+สำหรับ `external integration client` ควรเริ่มด้วย containerized render worker และ queue:
 
 `content job -> asset preparation -> composition manifest/HTML -> render queue -> Hyperframes worker -> object storage -> publish/approval`
 
@@ -240,7 +240,7 @@ _แหล่งข้อมูล: https://github.com/heygen-com/hyperframes/bl
 
 ### Initial Fit Assessment
 
-**เหมาะมาก** หาก `upstream-system` ต้องสร้างวิดีโอจำนวนมากจาก structured product data, ต้องการ template ที่ agent แก้ไขง่าย และต้องมี preview/render ที่สอดคล้องกัน
+**เหมาะมาก** หาก `external integration client` ต้องสร้างวิดีโอจำนวนมากจาก structured product data, ต้องการ template ที่ agent แก้ไขง่าย และต้องมี preview/render ที่สอดคล้องกัน
 
 **เหมาะปานกลาง** หาก pipeline เดิมใช้ FFmpeg filters ล้วนและวิดีโอเป็นเพียง slideshow เพราะ Hyperframes เพิ่ม Chrome runtime และ operational complexity
 
@@ -268,7 +268,7 @@ Hyperframes มี integration surface หลักสี่ระดับ:
 | `@hyperframes/producer` | Node API สำหรับสร้างและ execute render job | backend หรือ worker ที่ต้องการ progress, cancellation และ observability |
 | Producer HTTP server | `/render`, `/render/stream`, `/lint`, `/health`, `/outputs/:token` | service boundary ระหว่าง application กับ render infrastructure |
 
-`@hyperframes/engine` เป็นระดับต่ำกว่า producer เหมาะเมื่อจำเป็นต้องควบคุม frame capture, browser pool, encoder, audio mixer หรือ PNG sequence เอง ไม่ควรเป็นจุดเริ่มต้นของ integration เพราะจะทำให้ `upstream-system` ต้องรับผิดชอบ orchestration ที่ producer มีให้อยู่แล้ว
+`@hyperframes/engine` เป็นระดับต่ำกว่า producer เหมาะเมื่อจำเป็นต้องควบคุม frame capture, browser pool, encoder, audio mixer หรือ PNG sequence เอง ไม่ควรเป็นจุดเริ่มต้นของ integration เพราะจะทำให้ `external integration client` ต้องรับผิดชอบ orchestration ที่ producer มีให้อยู่แล้ว
 
 _ความเชื่อมั่น: สูง_
 
@@ -322,7 +322,7 @@ Script + Shot Planner -----> TTS / Captions
 - เก็บ renderer เดิมเป็น fallback หรือใช้ทำ A/B comparison
 - scale worker ตาม queue depth และ hardware profile
 
-_นี่เป็นข้อเสนอเชิงสถาปัตยกรรมที่อนุมานจาก capability ของ Hyperframes; ต้องเทียบกับระบบ queue/storage ของ `upstream-system` จริง_
+_นี่เป็นข้อเสนอเชิงสถาปัตยกรรมที่อนุมานจาก capability ของ Hyperframes; ต้องเทียบกับระบบ queue/storage ของ `external integration client` จริง_
 
 ### Three-Phase Adoption Path
 
@@ -633,7 +633,7 @@ _ความเชื่อมั่น: สูง_
 
 ### PoC Objective
 
-สร้างบริการใหม่แยกจาก `upstream-system` รันด้วย Docker Compose และมีความสามารถ:
+สร้างบริการใหม่แยกจาก `external integration client` รันด้วย Docker Compose และมีความสามารถ:
 
 - รับ structured video job ผ่าน HTTP API
 - validate และเก็บ request ทุกชุดเพื่อ audit/debug
@@ -653,7 +653,7 @@ PoC นี้มีเป้าหมายพิสูจน์ integration แ
 ```text
                          Docker Compose
 
-  upstream-system
+  external integration client
              |
              | POST /api/v1/render-jobs
              | X-API-Key + Idempotency-Key
@@ -862,7 +862,7 @@ GET    /api/v1/health
 {
   "schemaVersion": "1.0",
   "source": {
-    "system": "upstream-system",
+    "system": "external integration client",
     "contentId": "content_123",
     "campaignId": "campaign_456"
   },
@@ -1053,7 +1053,7 @@ tabs:
 
 #### New Test Job
 
-UI มี form/JSON editor เพื่อส่ง test job โดยไม่ต้องผ่าน `upstream-system` ช่วยทดสอบ template และ renderer แบบ isolated
+UI มี form/JSON editor เพื่อส่ง test job โดยไม่ต้องผ่าน `external integration client` ช่วยทดสอบ template และ renderer แบบ isolated
 
 ### Preview Architecture
 
@@ -1104,7 +1104,7 @@ WebSocket ไม่จำเป็นสำหรับ PoC เพราะ UI �
 - redact API keys, signed query strings และ secrets ใน logs/UI
 - ตั้ง timeouts สำหรับ download, compile และ render
 
-PoC ยังไม่ควรรับ arbitrary HTML จาก `upstream-system`; รับเฉพาะ typed content/assets และ template ID เท่านั้น
+PoC ยังไม่ควรรับ arbitrary HTML จาก `external integration client`; รับเฉพาะ typed content/assets และ template ID เท่านั้น
 
 ### Scalability and Performance Boundaries
 

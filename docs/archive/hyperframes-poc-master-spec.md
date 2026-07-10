@@ -11,9 +11,9 @@
 > **Reviewed unchanged:** 2026-07-09  
 > **See also:** [docs/index.md](../index.md), [project-context.md](../../project-context.md)
 >
-> **Historical document.** This is the original Docker-Compose-era PoC spec from
+> **Archive path (2026-07-10):** moved to [docs/archive/](../archive/README.md) — not authoritative.
 > before the project became **Vela** and adopted Cloud Run. It is retained for
-> context only. Pre-Vela naming such as `upstream-system` in this file is
+> context only. Pre-Vela naming such as `external integration client` in this file is
 > intentional historical wording — the current product name is **Vela**.
 > Legacy terms such as "Content Affiliate Engine" were generalized in 2026-07-10
 > to **Vela operations platform**. For the current architecture and decisions see
@@ -25,7 +25,7 @@
 
 ## 1. Objective
 
-พิสูจน์ว่า Hyperframes เหมาะเป็น rendering engine สำหรับวิดีโอ portrait ภาษาไทย โดยสร้างบริการ Docker Compose แยกจาก `upstream-system` ที่รับ typed JSON ผ่าน API, render แบบ asynchronous และมี UI สำหรับตรวจ input, execution evidence และ MP4 จริง
+พิสูจน์ว่า Hyperframes เหมาะเป็น rendering engine สำหรับวิดีโอ portrait ภาษาไทย โดยสร้างบริการ Docker Compose แยกจาก `external integration client` ที่รับ typed JSON ผ่าน API, render แบบ asynchronous และมี UI สำหรับตรวจ input, execution evidence และ MP4 จริง
 
 คำถามที่ PoC ต้องตอบ:
 
@@ -79,7 +79,7 @@
 
 ```mermaid
 flowchart LR
-  CAE["upstream-system"] -->|"REST + Bearer key"| APP["app: Hono API + React UI"]
+  CAE["external integration client"] -->|"REST + Bearer key"| APP["app: Hono API + React UI"]
   UI["Operator Browser"] -->|"REST + SSE"| APP
   APP --> PG["PostgreSQL: state + queue + events"]
   PG --> W["worker: PostgreSQL claim + Hyperframes"]
@@ -204,7 +204,7 @@ GET    /api/v1/version
 {
   "schemaVersion": "1.0",
   "source": {
-    "system": "upstream-system",
+    "system": "external integration client",
     "jobId": "source-job-123",
     "contentId": "content-123",
     "campaignId": "campaign-123"
@@ -541,7 +541,7 @@ Exit: enough persisted evidence for Go/Revise/No-Go.
 
 ## 15. Open Questions
 
-1. Actual `upstream-system` payload and identifiers
+1. Actual `external integration client` payload and identifiers
 2. Target channels and exact duration
 3. Voiceover/TTS ownership and caption timing format
 4. Asset hosting and signed URL behavior

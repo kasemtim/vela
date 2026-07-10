@@ -1263,7 +1263,7 @@ function Shell({
             <VBadge c={c} active>
               {copy.common.operator}
             </VBadge>
-            {!mobile && <span style={{ fontSize: 12, color: c.text }}>Kasem T.</span>}
+            {!mobile && <span style={{ fontSize: 12, color: c.text }}>Alex M.</span>}
             {mobile && (
               <VBtn c={c} onClick={() => setScreen("audit")} style={{ fontSize: 11 }}>
                 ⋯
@@ -1451,9 +1451,9 @@ function ProjectsScreen({ setScreen, copy, colors, viewport }: { setScreen: (s: 
   const c = colors;
   const mobile = viewport === "mobile";
   const rows = [
-    ["acme-q3-launch", "awaiting_approval", "rev_004", "Kasem", "preview" as const],
+    ["acme-q3-launch", "awaiting_approval", "rev_004", "Alex", "preview" as const],
     ["beta-thai-spot", "rendering", "rev_002", "Ops", "renders" as const],
-    ["retail-holiday", "generating", "rev_001", "Kasem", "plan" as const],
+    ["retail-holiday", "generating", "rev_001", "Alex", "plan" as const],
   ];
   return (
     <VStack gap={16}>
@@ -1479,9 +1479,9 @@ function ProjectsScreen({ setScreen, copy, colors, viewport }: { setScreen: (s: 
         <VCard c={c}>
           <VCardB c={c} noPad>
             <VTable c={c} headers={[s.colProject, s.colStatus, s.colRevision, s.colOwner, ""]} rows={[
-              ["acme-q3-launch", <VBadge c={c}>awaiting_approval</VBadge>, "rev_004", "Kasem", <VBtn c={c} onClick={() => setScreen("preview")}>{cm.view}</VBtn>],
+              ["acme-q3-launch", <VBadge c={c}>awaiting_approval</VBadge>, "rev_004", "Alex", <VBtn c={c} onClick={() => setScreen("preview")}>{cm.view}</VBtn>],
               ["beta-thai-spot", <VBadge c={c}>rendering</VBadge>, "rev_002", "Ops", <VBtn c={c} onClick={() => setScreen("renders")}>{cm.view}</VBtn>],
-              ["retail-holiday", <VBadge c={c}>generating</VBadge>, "rev_001", "Kasem", <VBtn c={c} onClick={() => setScreen("plan")}>{cm.view}</VBtn>],
+              ["retail-holiday", <VBadge c={c}>generating</VBadge>, "rev_001", "Alex", <VBtn c={c} onClick={() => setScreen("plan")}>{cm.view}</VBtn>],
             ]} />
           </VCardB>
         </VCard>
@@ -1733,17 +1733,17 @@ function AuditScreen({ copy, colors, viewport }: { copy: Copy; colors: VelaColor
       <VH1 c={c}>{s.title}</VH1>
       {mobile ? (
         <VStack gap={8}>
-          <VQueueCard c={c} title="source_revision.approved" subtitle="09:14 · Kasem" badge="op_apr_01" action={<VText c={c} small muted>—</VText>} />
+          <VQueueCard c={c} title="source_revision.approved" subtitle="09:14 · Alex" badge="op_apr_01" action={<VText c={c} small muted>—</VText>} />
           <VQueueCard c={c} title="preview.ready" subtitle="09:02 · system" badge="gen_op_8f2a" action={<VText c={c} small muted>—</VText>} />
-          <VQueueCard c={c} title="submission.created" subtitle="08:55 · Kasem" badge="sub_op_1a00" action={<VText c={c} small muted>—</VText>} />
+          <VQueueCard c={c} title="submission.created" subtitle="08:55 · Alex" badge="sub_op_1a00" action={<VText c={c} small muted>—</VText>} />
         </VStack>
       ) : (
         <VCard c={c}>
           <VCardB c={c} noPad>
             <VTable c={c} headers={[s.colTime, s.colEvent, s.colActor, s.colOp]} rows={[
-              ["09:14", "source_revision.approved", "Kasem", "op_apr_01"],
+              ["09:14", "source_revision.approved", "Alex", "op_apr_01"],
               ["09:02", "preview.ready", "system", "gen_op_8f2a"],
-              ["08:55", "submission.created", "Kasem", "sub_op_1a00"],
+              ["08:55", "submission.created", "Alex", "sub_op_1a00"],
             ]} />
           </VCardB>
         </VCard>

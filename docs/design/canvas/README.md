@@ -8,7 +8,7 @@
 The **interactive** source of truth is the Cursor Canvas:
 
 ```text
-~/.cursor/projects/Users-kasem-ti-kasemt-dev-vela/canvases/vela-saas-console-mockup.canvas.tsx
+~/.cursor/projects/<workspace>/canvases/vela-saas-console-mockup.canvas.tsx
 ```
 
 This directory holds a **git-tracked mirror** for review, diff, and onboarding.

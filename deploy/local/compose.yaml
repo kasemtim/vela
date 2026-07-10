@@ -146,6 +146,28 @@ services:
         condition: service_healthy
     networks: [vela]
 
+  test-api:
+    image: golang:1.22-bookworm
+    profiles: ["tools"]
+    labels:
+      com.vela.service: test-api
+      com.vela.runtime: go
+    working_dir: /src
+    volumes:
+      - ../../vela-app/apps/api:/src
+    command: ["go", "test", "-count=1", "./..."]
+
+  test-legacy-node:
+    image: vela/runtime-legacy-node:local
+    profiles: ["tools"]
+    labels:
+      com.vela.service: test-legacy-node
+      com.vela.runtime: node
+    build:
+      context: ../../vela-app
+      dockerfile: Dockerfile.legacy-node
+    command: ["pnpm", "--filter", "@vela/api-legacy-node", "test"]
+
   api-legacy-node:
     profiles: ["legacy-node"]
     image: vela/runtime-legacy-node:local

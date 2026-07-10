@@ -7,7 +7,7 @@
     "node": ">=22"
   },
   "scripts": {
-    "test": "cd apps/api && go test ./...",
+    "test": "make -C .. test",
     "lint": "echo 'S0: no lint yet'"
   }
 }

@@ -33,7 +33,8 @@ Legacy **`dev-insecure`** remains opt-in only after S0.9.
 cp .env.example .env   # optional; compose has defaults
 make up                # S0: plain HTTP, no auth (until S0.9)
 make health
-make test
+make test              # Go + legacy Node unit tests (containers; no stack required)
+make test-all          # test + health + cli-health (stack must be up)
 make cli-health
 make logs
 make down

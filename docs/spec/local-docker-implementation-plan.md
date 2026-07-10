@@ -16,7 +16,7 @@
 > [project-context.md](../../project-context.md)  
 > **Evidence baseline:** Slice 0 local Thai proof only
 > ([local-renderer-proof-2026-06-07.md](../evidence/local-renderer-proof-2026-06-07.md))  
-> **Historical:** [hyperframes-poc-master-spec.md](hyperframes-poc-master-spec.md)
+> **Historical:** [archive/hyperframes-poc-master-spec.md](../archive/hyperframes-poc-master-spec.md) (not authoritative)
 > is SUPERSEDED — prior art for `api + worker + postgres` only; not SoT.
 
 ## 1. Purpose
@@ -97,7 +97,7 @@ keeps the same process shapes Cloud Run will host later.
 ## 4. Repository layout (LOCKED — D2)
 
 **D2 LOCKED 2026-07-09:** product source root = **`vela-app/`** (pnpm
-workspaces). Owner: Kasem.ti.
+workspaces). Maintainer: see [CODEOWNERS](../../.github/CODEOWNERS).
 
 ```text
 vela/

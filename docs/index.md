@@ -53,12 +53,11 @@
 | [cookbooks/adapter-development.md](cookbooks/adapter-development.md) | Renderer + LLM adapter ports (OSS) |
 | [cookbooks/operator.md](cookbooks/operator.md) | Day-2 operator recipes (stub) |
 
-## Historical / dated snapshots
+## Historical / archive
 
 | Path | Snapshot date | Notes |
 |---|---|---|
-| [spec/hyperframes-poc-master-spec.md](spec/hyperframes-poc-master-spec.md) | 2026-06-07 | SUPERSEDED — Docker Compose–era PoC |
-| [research/technical-upstream-renderer-research-2026-06-07.md](research/technical-upstream-renderer-research-2026-06-07.md) | 2026-06-07 | Research archive |
+| [archive/](archive/README.md) | 2026-06-07 | **Pre-Vela snapshots** — not authoritative |
 | [evidence/local-renderer-proof-2026-06-07.md](evidence/local-renderer-proof-2026-06-07.md) | 2026-06-07 | Slice 0 proof — do not rewrite |
 
 ## Spikes
@@ -99,4 +98,4 @@
 - **2026-07-10:** Canvas mobile viewport — 390px frame, bottom nav, 9 critical screens, goal line in toolbar
 - **2026-07-10:** Domain-first naming — `apps/api` (Go), legacy `*-legacy-node`; ADR-0006 §6
 - **2026-07-10:** ADR-0006 polyglot — Go API/CLI/orchestrator, Node render worker, contract SSOT
-- **2026-07-10:** Terminology cleanup — historical docs generalized (no content-affiliate-engine naming)
+- **2026-07-10:** Public-readiness pass — archive pre-Vela docs; demo operator names; containerized tests
