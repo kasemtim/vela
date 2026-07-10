@@ -172,10 +172,12 @@ Parity ≠ cloning every CLI flag into the UI.
 
 ## 8. Visual direction (PoC-level only)
 
+- **SSOT:** [console-ui-mockup.md](../cookbooks/console-ui-mockup.md) — Canvas mockup (14 screens, EN/TH, dark/light).
 - Functional console density; no marketing hero.
 - Clear primary button; destructive actions confirmed.
 - Status via text + color, not color alone.
-- Full visual design system / brand kit: **deferred** (not blocking S0 shell).
+- Tokens: [05-design-tokens.md](frontend/05-design-tokens.md) (dark + light).
+- Full brand kit: **deferred** (not blocking S0 shell).
 
 ## 9. Acceptance (console MVP)
 
@@ -187,5 +189,6 @@ Parity ≠ cloning every CLI flag into the UI.
 
 ## 10. Related cookbooks
 
+- [console-ui-mockup.md](../cookbooks/console-ui-mockup.md) — **visual SSOT**
 - [console-screen-patterns.md](../cookbooks/console-screen-patterns.md)
 - [local-dev.md](../cookbooks/local-dev.md)

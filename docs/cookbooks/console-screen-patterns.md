@@ -1,14 +1,15 @@
 # Cookbook: Console screen patterns (PoC)
 
 > **Status:** living  
-> **As of:** 2026-07-09  
-> **Pairs with:** [vela-console-ux.md](../spec/vela-console-ux.md)  
+> **As of:** 2026-07-10  
+> **Visual SSOT:** [console-ui-mockup.md](console-ui-mockup.md) (Canvas — EN/TH, dark/light)  
+> **Behaviour:** [vela-console-ux.md](../spec/vela-console-ux.md)  
 > **Inventory source:** readiness §12 only — do not add screen types here.
 
 ## How to use
 
-When implementing a console route, pick a **pattern**, then apply the UX spec
-states (loading / empty / error / success). Keep copy short and operational.
+When implementing a console route, open the **Canvas mockup** for that screen's layout
+and copy, pick a **pattern** below, then apply UX spec states (loading / empty / error / success).
 
 ## Pattern catalog
 

@@ -8,7 +8,7 @@
 ```text
 L0  Intent (living)     vela-console-ux.md, vela-implementation-readiness.md
 L1  Contracts          docs/contracts/*.json (+ future openapi/)
-L2  Surface specs      frontend/, backend/  ← DRAFT until DESIGN-REVIEW sign-off
+L2  Surface specs      frontend/, backend/  ← DRAFT; visual SSOT → cookbooks/console-ui-mockup.md
 L3  Plans & ADRs       local-docker-plan, security-parity, ADR-0001–0005
 ```
 

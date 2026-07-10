@@ -248,3 +248,9 @@ superseded — `saas-parity` becomes default `make up`.
 **Gate A:** unchanged PASS.  
 **S0 scaffold:** acceptable to merge after blockers are tracked (this doc).  
 **Gate B:** do not claim until S0.9 + §5 slices + security baseline evidence exist.
+
+## Update 2026-07-10 (D-03 visual SSOT)
+
+**D-03** visual gap partially closed: [console-ui-mockup.md](../cookbooks/console-ui-mockup.md)
+(Canvas — 14 screens, EN/TH, dark/light) + [05-design-tokens.md](../spec/frontend/05-design-tokens.md).
+Implementation in `vela-app/apps/console` still pending (S6).

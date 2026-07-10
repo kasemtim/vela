@@ -1,7 +1,7 @@
 # Vela — Frontend & Backend Spec Design Review
 
 > **Status:** **DRAFT — NOT CONFIRMED**  
-> **As of:** 2026-07-09  
+> **As of:** 2026-07-10  
 > **Purpose:** Present spec package for **your review** before any doc is promoted
 > to “living / accepted” or before S0.9/S1 implementation locks contracts.
 
@@ -46,11 +46,13 @@ confirm and implementation matches.
 | [frontend/02-auth-oidc.md](frontend/02-auth-oidc.md) | Login/session UX + wireframes |
 | [frontend/03-api-client.md](frontend/03-api-client.md) | Typed client, errors, auth header |
 | [frontend/04-screen-states.md](frontend/04-screen-states.md) | Loading/empty/error/403 standard |
-| [frontend/05-design-tokens.md](frontend/05-design-tokens.md) | Colors, type, spacing (PoC) |
+| [frontend/05-design-tokens.md](frontend/05-design-tokens.md) | Dark + light tokens, i18n note |
 | [frontend/06-component-catalog.md](frontend/06-component-catalog.md) | Required components |
 | [frontend/screen-api-map.md](frontend/screen-api-map.md) | Route → operationId map |
-| [frontend/wireframes/00-shell.md](frontend/wireframes/00-shell.md) | App shell ASCII |
-| [frontend/wireframes/critical-path.md](frontend/wireframes/critical-path.md) | Happy path wireframes |
+| [frontend/saas-ux-research-2026-07-10.md](frontend/saas-ux-research-2026-07-10.md) | SaaS research + demo script |
+| [../cookbooks/console-ui-mockup.md](../cookbooks/console-ui-mockup.md) | **Visual SSOT cookbook** |
+| [../design/canvas/vela-saas-console-mockup.canvas.tsx](../design/canvas/vela-saas-console-mockup.canvas.tsx) | Canvas mirror (14 screens, EN/TH, dark/light) |
+| [frontend/wireframes/](frontend/wireframes/) | **Superseded** ASCII (archival) |
 
 ### OpenAPI (draft)
 
@@ -66,7 +68,7 @@ confirm and implementation matches.
 | OD-2 | List projects endpoint | Add `GET /v1/projects` or only via operations/events | **Propose** `GET /v1/projects` in api-baseline |
 | OD-3 | Console auth UX S0.9 | API-key in dev vs OIDC redirect immediately | **API-key** S0.9; OIDC S6 login screen |
 | OD-4 | Design tokens | Minimal PoC table vs wait for brand | **Minimal PoC table** in 05 |
-| OD-5 | Wireframe fidelity | ASCII only vs Figma later | **ASCII in repo** for now |
+| OD-5 | Visual / wireframe SSOT | ASCII vs Canvas vs Figma | **Canvas + cookbook** (EN/TH, dark/light) |
 
 ## Confirmation checklist (for you)
 
@@ -76,7 +78,7 @@ When ready to promote drafts:
 - [ ] `authz-matrix.md` matches your operator model
 - [ ] `screen-api-map.md` routes match §12 (no extra pages)
 - [ ] `05-design-tokens.md` acceptable for PoC look
-- [ ] Wireframes cover critical path + auth
+- [ ] Canvas mockup + [console-ui-mockup.md](../cookbooks/console-ui-mockup.md) cover §12 + pitch shell (EN/TH, dark/light)
 - [ ] Backend error catalog covers approval gate failures
 - [ ] Promote status: DRAFT → living (per-file or whole package)
 

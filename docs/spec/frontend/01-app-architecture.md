@@ -19,7 +19,8 @@ vela-app/apps/console/
     api/              # client (see 03-api-client)
     auth/             # session, guards
     styles/
-      tokens.css      # from 05-design-tokens
+      tokens.css          # dark — from 05-design-tokens
+      tokens-light.css    # light — pitch theme
 ```
 
 ## Routing (§12)

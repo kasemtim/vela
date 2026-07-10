@@ -1,0 +1,97 @@
+# Cookbook: Console UI mockup (SSOT)
+
+> **Status:** living  
+> **As of:** 2026-07-10  
+> **SSOT artifact:** Cursor Canvas **`vela-saas-console-mockup.canvas.tsx`**  
+> **Repo mirror:** [../design/canvas/vela-saas-console-mockup.canvas.tsx](../design/canvas/vela-saas-console-mockup.canvas.tsx)
+
+## What this is
+
+The **single source of truth** for Vela console **visual design**, **screen inventory**,
+**SaaS pitch layout**, and **bilingual copy (TH/EN)**. Behaviour rules remain in
+[vela-console-ux.md](../spec/vela-console-ux.md); implementation specs in
+[spec/frontend/](../spec/frontend/README.md).
+
+ASCII wireframes under `spec/frontend/wireframes/` are **historical** — do not
+update them when the mockup changes; change the Canvas instead.
+
+## Open the mockup
+
+1. Open the Vela workspace in Cursor  
+2. Open Canvas: **`vela-saas-console-mockup`** (file in IDE canvases folder)  
+3. Or open the repo mirror under `docs/design/canvas/` and sync to canvases if needed
+
+## Controls (in Canvas toolbar)
+
+| Control | Values | Purpose |
+|---|---|---|
+| **Theme** | Dark / Light | Preview both console themes (maps to `tokens.css` / `tokens-light.css`) |
+| **Language** | EN / TH | Operator-facing copy for pitch and local teams |
+| **Reset tour** | — | Jump to login and restart demo path |
+
+Persisted in Canvas sidecar (`.canvas.data.json`) — your last theme/lang/screen is restored.
+
+## Screen inventory (14 screens · readiness §12 + SaaS shell)
+
+| # | Route | Screen ID | §12 |
+|---|---|---|---|
+| 0 | `/login` | `login` | SaaS pitch (S6 OIDC / S0.9 API key) |
+| 1 | `/operations` | `operations` | Dashboard / queues |
+| 2 | `/projects` | `projects` | Project list |
+| 3 | `/projects/new` | `new` | Submission intake |
+| 4 | `/projects/{id}/input` | `input` | Intake validation |
+| 5 | `/projects/{id}/plan` | `plan` | Scene plan + progress |
+| 6 | `/projects/{id}/preview` | `preview` | Preview + **Approve gate** |
+| 7 | `/projects/{id}/revisions` | `revisions` | Revision compare |
+| 8 | `/projects/{id}/renders` | `renders` | Render attempt |
+| 9 | `/projects/{id}/output` | `output` | Output QA |
+| 10 | `/projects/{id}/events` | `audit` | Sanitized audit |
+| 11 | `/system/workers` | `workers` | Worker health |
+| 12 | `/system/integrations` | `integrations` | Integrations |
+| 13 | `/settings` | `settings` | Workspace settings |
+
+## Demo path (5 min · EN or TH)
+
+```text
+Login → Operations → New submission → Intake → Plan → Preview & Approve → Render → Output
+Optional: Workers → Integrations → Settings
+```
+
+**EN narrative:** controlled pipeline, human approve before ship, API/CLI parity.  
+**TH narrative:** ไม่ใช่ video editor — เป็น ops console ที่มี hard gate ก่อน render จริง
+
+## Themes
+
+| Theme | CSS target | When |
+|---|---|---|
+| **Dark** | `vela-app/apps/console/src/styles/tokens.css` | Default operator / dev |
+| **Light** | `tokens-light.css` (from [05-design-tokens.md](../spec/frontend/05-design-tokens.md)) | Pitch rooms, bright environments |
+
+Implement console with `data-theme="dark"|"light"` on `<html>` — mockup preview toggles match these tokens.
+
+## i18n
+
+| Scope | SSOT | Implementation (S6+) |
+|---|---|---|
+| Canvas copy | `COPY.en` / `COPY.th` in canvas file | Extract to `vela-app/apps/console/src/i18n/` |
+| API errors | [error-catalog.md](../spec/backend/error-catalog.md) | Separate from UI chrome |
+| Docs | This cookbook + UX spec (EN primary) | TH sections where marked |
+
+Default language in mockup: **EN**. Switch **TH** in toolbar for stakeholder reviews.
+
+## Change process
+
+1. Edit **Canvas** (both IDE copy and repo mirror)  
+2. Update [05-design-tokens.md](../spec/frontend/05-design-tokens.md) if colors change  
+3. Update [screen-api-map.md](../spec/frontend/screen-api-map.md) if routes change  
+4. Do **not** expand routes beyond §12 without a decision record  
+5. Run PR checklist in [console-contribution.md](console-contribution.md)
+
+## Related
+
+| Doc | Role |
+|---|---|
+| [console-screen-patterns.md](console-screen-patterns.md) | Pattern names (layout rules) |
+| [console-contribution.md](console-contribution.md) | How to implement in `vela-app/` |
+| [vela-console-ux.md](../spec/vela-console-ux.md) | Behaviour / states |
+| [saas-ux-research-2026-07-10.md](../spec/frontend/saas-ux-research-2026-07-10.md) | Research notes |

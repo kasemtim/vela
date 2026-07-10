@@ -3,7 +3,7 @@
 > **Status:** living  
 > **As of:** 2026-07-09  
 > **Last product evidence:** 2026-06-07 (local Thai render proof)  
-> **Last doc sync:** 2026-07-09 (`plan/local-docker-app-scaffold`)
+> **Last doc sync:** 2026-07-10 (`plan/local-docker-app-scaffold`)
 
 ## What this is
 
@@ -93,7 +93,8 @@ runnable product source under `docs/` or `spikes/`.
 D7 deferred (S1/S2). D8 HyperFrames pin deferred until S5.
 S0 scaffold exists; **Slice S0.9 (security uplift) blocks S1**.
 
-**UX / cookbooks:** [docs/spec/vela-console-ux.md](docs/spec/vela-console-ux.md),
+**UX / cookbooks:** [docs/spec/vela-console-ux.md](docs/spec/vela-console-ux.md) (behaviour),
+[docs/cookbooks/console-ui-mockup.md](docs/cookbooks/console-ui-mockup.md) (visual SSOT — Canvas EN/TH, dark/light),
 [docs/cookbooks/](docs/cookbooks/).
 
 **Latest audits (2026-07-09):** [S0 scaffold + MVP gaps](docs/evidence/s0-scaffold-audit-2026-07-09.md),

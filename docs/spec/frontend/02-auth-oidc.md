@@ -56,4 +56,4 @@ User → /login → Redirect IdP → Callback /auth/callback
 
 ## Wireframes
 
-See [wireframes/00-shell.md](wireframes/00-shell.md) for shell with user menu.
+See [console-ui-mockup.md](../../cookbooks/console-ui-mockup.md) — Canvas SSOT (supersedes ASCII in `wireframes/`).

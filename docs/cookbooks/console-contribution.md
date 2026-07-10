@@ -1,9 +1,11 @@
 # Cookbook: Console contribution
 
 > **Status:** living (S0)  
-> **As of:** 2026-07-09  
+> **As of:** 2026-07-10  
+> **Visual SSOT:** [console-ui-mockup.md](console-ui-mockup.md)  
 > **UX contract:** [vela-console-ux.md](../spec/vela-console-ux.md)  
 > **Patterns:** [console-screen-patterns.md](console-screen-patterns.md)  
+> **Themes / i18n:** [05-design-tokens.md](../spec/frontend/05-design-tokens.md)  
 > **Framework:** React + Vite (ADR-0004); S0 ships static `index.html` shell.
 
 ## Layout
@@ -31,7 +33,10 @@ curl -sf localhost:5173/
 
 ## PR checklist
 
+- [ ] Matches Canvas mockup for touched screens ([console-ui-mockup.md](console-ui-mockup.md))
 - [ ] States covered for touched screens
+- [ ] Theme tokens from `tokens.css` / `tokens-light.css` (no hardcoded colors)
+- [ ] i18n keys for EN (TH when screen has Thai copy in Canvas)
 - [ ] Approve gate unchanged unless intentional
 - [ ] No screens outside §12
 - [ ] Verified via Compose (`make up`), not host-only

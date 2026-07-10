@@ -1,14 +1,25 @@
 # Design tokens (PoC)
 
 > **Status:** **DRAFT — NOT CONFIRMED**  
-> **As of:** 2026-07-09  
-> **OD-4:** Minimal table for review — not final brand
+> **As of:** 2026-07-10  
+> **Visual SSOT:** [console-ui-mockup.md](../../cookbooks/console-ui-mockup.md) (Canvas — dark/light preview)  
+> **OD-4:** Dual theme for pitch + ops; brand kit still deferred
 
 ## Intent
 
-Dark, operator-focused console — high contrast, calm accents. Implement as CSS variables in `tokens.css`.
+Operator-focused console with **dark (default)** and **light (pitch)** themes.
+Implement as CSS variables; toggle via `data-theme="dark"|"light"` on `<html>`.
 
-## Color
+Files (target):
+
+```text
+vela-app/apps/console/src/styles/tokens.css        # dark
+vela-app/apps/console/src/styles/tokens-light.css  # light
+```
+
+Canvas mockup uses `canvasTokens` / `canvasTokensLight` — align console CSS to these tables.
+
+## Theme: dark (default)
 
 | Token | Value | Use |
 |---|---|---|
@@ -24,7 +35,23 @@ Dark, operator-focused console — high contrast, calm accents. Implement as CSS
 | `--color-danger` | `#f56565` | Errors, destructive |
 | `--color-focus` | `#3d8bfd` | Focus ring |
 
-## Typography
+## Theme: light (pitch / bright rooms)
+
+| Token | Value | Use |
+|---|---|---|
+| `--color-bg` | `#f4f6f9` | Page background |
+| `--color-surface` | `#ffffff` | Cards, panels |
+| `--color-border` | `#d8dee9` | Dividers |
+| `--color-text` | `#1a2332` | Primary text |
+| `--color-text-muted` | `#5c6b80` | Secondary |
+| `--color-primary` | `#2563eb` | Primary actions |
+| `--color-primary-hover` | `#1d4ed8` | Hover |
+| `--color-success` | `#059669` | Complete, approved |
+| `--color-warning` | `#d97706` | Awaiting approval |
+| `--color-danger` | `#dc2626` | Errors, destructive |
+| `--color-focus` | `#2563eb` | Focus ring |
+
+## Typography (both themes)
 
 | Token | Value |
 |---|---|
@@ -36,7 +63,7 @@ Dark, operator-focused console — high contrast, calm accents. Implement as CSS
 | `--text-lg` | `1.125rem` |
 | `--text-xl` | `1.25rem` |
 
-## Spacing & radius
+## Spacing & radius (both themes)
 
 | Token | Value |
 |---|---|
@@ -45,15 +72,12 @@ Dark, operator-focused console — high contrast, calm accents. Implement as CSS
 | `--radius-md` | `8px` |
 | `--radius-lg` | `12px` |
 
-## Elevation
+## i18n
 
-| Token | Value |
-|---|---|
-| `--shadow-sm` | `0 1px 2px rgba(0,0,0,0.4)` |
-| `--shadow-md` | `0 4px 12px rgba(0,0,0,0.35)` |
+UI copy SSOT: `COPY.en` / `COPY.th` in Canvas file. Extract to `src/i18n/en.json` / `th.json` at S6.
 
 ## Review questions
 
-1. Prefer darker (`#0a0e14`) or slightly lighter surface?  
-2. Approve gate: use **warning** accent border on approve screen?  
-3. Logo/wordmark — placeholder “Vela” text OK for PoC?
+1. Light theme sufficient for pitch rooms?  
+2. Approve gate: accent border (mockup) vs warning border — confirm in Canvas  
+3. Logo/wordmark — placeholder “Vela” OK for PoC?

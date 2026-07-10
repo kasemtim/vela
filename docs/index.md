@@ -1,8 +1,8 @@
 # Vela documentation index
 
 > **Status:** living  
-> **As of:** 2026-07-09  
-> **Doc sync:** ADR-0005 security parity; S0.9 plan; audits + cookbooks
+> **As of:** 2026-07-10  
+> **Doc sync:** Canvas UI SSOT cookbook; EN/TH + dark/light themes
 
 ## Start here
 
@@ -23,7 +23,7 @@
 | [adr/0004-s0-gap-closures.md](adr/0004-s0-gap-closures.md) | 2026-07-09 | D3/D4/D8–D12; D11 superseded → ADR-0005 |
 | [adr/0005-security-parity-across-environments.md](adr/0005-security-parity-across-environments.md) | 2026-07-09 | **Security parity** D13–D20; local = SaaS policy |
 | [spec/vela-implementation-readiness.md](spec/vela-implementation-readiness.md) | 2026-07-09 | Gates A–D + slices; §12 UI inventory |
-| [spec/vela-console-ux.md](spec/vela-console-ux.md) | 2026-07-09 | **Console UX contract** (from §12 + approval states) |
+| [spec/vela-console-ux.md](spec/vela-console-ux.md) | 2026-07-10 | **Console UX contract** (behaviour; visual → mockup cookbook) |
 | [spec/cloud-run-plan.md](spec/cloud-run-plan.md) | 2026-07-09 | Dual-track plan; Exp1–3; §8 approval UX |
 | [spec/local-docker-implementation-plan.md](spec/local-docker-implementation-plan.md) | 2026-07-09 | Local-all-Docker; **`vela-app/`**; MVP + S0.9 |
 | [spec/security-parity-implementation-plan.md](spec/security-parity-implementation-plan.md) | 2026-07-09 | **Executable** security uplift (S0.9, CI gates) |
@@ -31,7 +31,8 @@
 | [spec/api-cli-console-parity.md](spec/api-cli-console-parity.md) | 2026-07-09 | Parity matrix stub (Console ↔ API ↔ CLI) |
 | [spec/DESIGN-REVIEW.md](spec/DESIGN-REVIEW.md) | 2026-07-09 | **Frontend/backend draft package — NOT CONFIRMED** |
 | [spec/README.md](spec/README.md) | 2026-07-09 | Spec layer model (L0–L3) |
-| [spec/frontend/](spec/frontend/README.md) | 2026-07-09 | **DRAFT** — console implementation spec + wireframes |
+| [spec/frontend/](spec/frontend/README.md) | 2026-07-10 | **DRAFT** — implementation spec; visual → mockup cookbook |
+| [design/canvas/](design/canvas/README.md) | 2026-07-10 | Canvas mockup mirror (git-tracked) |
 | [spec/backend/](spec/backend/README.md) | 2026-07-09 | **DRAFT** — API implementation spec |
 | [spec/openapi/](spec/openapi/README.md) | 2026-07-09 | **DRAFT** — OpenAPI strategy (S1) |
 | [evidence/README.md](evidence/README.md) | 2026-07-09 | Proof registry (PROVEN / DESIGNED / BLOCKED) |
@@ -44,6 +45,7 @@
 | Path | Role |
 |---|---|
 | [cookbooks/local-dev.md](cookbooks/local-dev.md) | Compose-first local DX (S0 current / S0.9 saas target) |
+| [cookbooks/console-ui-mockup.md](cookbooks/console-ui-mockup.md) | **Visual SSOT** — Canvas mockup (EN/TH, dark/light) |
 | [cookbooks/console-screen-patterns.md](cookbooks/console-screen-patterns.md) | UI pattern catalog for §12 screens |
 | [cookbooks/api.md](cookbooks/api.md) | API examples (stub until S1+) |
 | [cookbooks/console-contribution.md](cookbooks/console-contribution.md) | Console contributor guide |
@@ -73,12 +75,14 @@
 | C — Cloud PoC ready | ⛔ BLOCKED (needs GCP) |
 | D — Production ready | ⛔ BLOCKED |
 
-## Design review (2026-07-09) — awaiting your sign-off
+## Design review — console mockup SSOT (2026-07-10)
 
-- [DESIGN-REVIEW.md](spec/DESIGN-REVIEW.md) — index, open decisions OD-1…OD-5, confirmation checklist
-- All `spec/frontend/` and `spec/backend/` files marked **DRAFT — NOT CONFIRMED**
-- Wireframes: ASCII in `spec/frontend/wireframes/` (shell + critical path)
-- Design tokens: PoC dark theme in `spec/frontend/05-design-tokens.md`
+- **[console-ui-mockup.md](cookbooks/console-ui-mockup.md)** — visual SSOT cookbook (14 screens, demo path, change process)
+- **Canvas:** `vela-saas-console-mockup` — interactive; repo mirror at [design/canvas/](design/canvas/vela-saas-console-mockup.canvas.tsx)
+- **Themes:** dark (ops) + light (pitch) — [05-design-tokens.md](spec/frontend/05-design-tokens.md)
+- **Languages:** EN / TH — toggle in Canvas toolbar; copy in `COPY.en` / `COPY.th`
+- Draft specs still **NOT CONFIRMED** — [DESIGN-REVIEW.md](spec/DESIGN-REVIEW.md)
+- ASCII wireframes **superseded** (archival only)
 
 ## Doc sync completed 2026-07-09 (security parity pass)
 
@@ -89,3 +93,4 @@
 - Doc consistency pass (Paige audit fixes): parity routes, readiness sync, baseline current/target
 - Paige round-2 nits: `.env.example`, local-dev goal tone, readiness RBAC footnote
 - Policy scaffold: `vela-app/policies/`
+- **2026-07-10:** Canvas mockup SSOT cookbook; dual theme + EN/TH; wireframes superseded

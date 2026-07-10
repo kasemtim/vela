@@ -1,42 +1,19 @@
 # Wireframe: App shell
 
-> **Status:** **DRAFT — NOT CONFIRMED**  
-> **As of:** 2026-07-09
+> **Status:** **SUPERSEDED** — use Canvas SSOT  
+> **As of:** 2026-07-10  
+> **Replace with:** [console-ui-mockup.md](../../cookbooks/console-ui-mockup.md)
+
+ASCII snapshot retained for diff history only. Do not edit — update
+`vela-saas-console-mockup.canvas.tsx` instead.
 
 ```text
 ┌──────────────────────────────────────────────────────────────────┐
 │  Vela          [Dashboard] [New]              operator ▾  ⚙     │
 ├────────────┬─────────────────────────────────────────────────────┤
-│            │                                                     │
 │  Projects  │              <main content / outlet>                │
-│  ────────  │                                                     │
-│  • Acme    │                                                     │
-│  • Beta    │                                                     │
-│            │                                                     │
 │  Settings  │                                                     │
-│            │                                                     │
 └────────────┴─────────────────────────────────────────────────────┘
 ```
 
-## Regions
-
-| Region | Content |
-|---|---|
-| Header | Logo, global nav, user menu (role badge) |
-| Sidebar | Recent projects (optional S6); links |
-| Main | Route outlet |
-
-## User menu
-
-```text
-┌─────────────────┐
-│ operator        │
-│ ─────────────── │
-│ Settings        │
-│ Sign out        │
-└─────────────────┘
-```
-
-## Mobile (deferred)
-
-Collapse sidebar to hamburger — not PoC priority.
+See Canvas mockup for dark/light themes and TH/EN copy.
