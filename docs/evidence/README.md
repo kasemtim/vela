@@ -1,7 +1,7 @@
 # Proof Evidence Registry
 
 > **Status:** living  
-> **As of:** 2026-07-09  
+> **As of:** 2026-07-10  
 > **Last product evidence:** 2026-06-07  
 > **See also:** [project-context.md](../../project-context.md), [docs/index.md](../index.md)
 
@@ -30,8 +30,9 @@ Evidence states:
 | IAM and VPC egress isolation | BLOCKED | Cloud (Gate C) |
 | Preview/final parity | DESIGNED | Implementation |
 | Resource and cost envelope | BLOCKED | Cloud (Gate C) |
-| S0 Compose scaffold smoke (`make up/health/test/cli-health`) | PROVEN (local, manual) | Implementation |
-| S0 scaffold + MVP gap audit | PROVEN (doc) | Implementation |
+| S0 Compose scaffold smoke (`make test-all` — containerized) | PROVEN (local) | Implementation |
+| S0 scaffold + MVP gap audit (2026-07-09) | PROVEN (doc) | Implementation |
+| MVP readiness audit (2026-07-10) | PROVEN (doc + smoke) | Implementation |
 | S0 scaffold security review | PROVEN (doc) | Implementation |
 | Security parity plan (ADR-0005) | PROVEN (doc) | Implementation |
 | S0.9 security uplift (saas-parity default) | DESIGNED | Implementation |
@@ -39,10 +40,10 @@ Evidence states:
 
 ## Gate narrative (mirrored)
 
-| Gate | State (2026-07-09) | Notes |
+| Gate | State (2026-07-10) | Notes |
 |---|---|---|
 | **A** — Local implementation ready | ✅ PASS | Slice 0 local proof retained |
-| **B** — Integration ready | ⏳ NOT YET | Needs implementation evidence |
+| **B** — Integration ready | ⏳ NOT YET | S0.9 + S1–S7; see [mvp-readiness-audit](mvp-readiness-audit-2026-07-10.md) |
 | **C** — Cloud PoC ready | ⛔ BLOCKED | Needs GCP proof environment; Slice 0.5 scaffolding only |
 | **D** — Production ready | ⛔ BLOCKED | Requires Gate C + ops bar |
 
@@ -53,6 +54,7 @@ Reports:
 
 - [local-renderer-proof-2026-06-07.md](local-renderer-proof-2026-06-07.md)
 - [s0-scaffold-audit-2026-07-09.md](s0-scaffold-audit-2026-07-09.md)
+- [mvp-readiness-audit-2026-07-10.md](mvp-readiness-audit-2026-07-10.md) — post-public launch; S0 done, MVP not started
 - [s0-security-review-2026-07-09.md](s0-security-review-2026-07-09.md) — remediated by [ADR-0005](../adr/0005-security-parity-across-environments.md)
 - Slice 0.5 evidence *contract* (not a completed run):
   [spikes/cloud-run-render/EVIDENCE.md](../../spikes/cloud-run-render/EVIDENCE.md)

@@ -1,8 +1,9 @@
 # Vela — Local Docker Implementation Plan
 
 > **Status:** living draft  
-> **Branch:** `plan/local-docker-app-scaffold`  
-> **As of:** 2026-07-10 (sync: ADR-0006 polyglot runtime; S0.9 before S1)  
+> **Branch:** `main` (merged from `plan/local-docker-app-scaffold` 2026-07-10)  
+> **As of:** 2026-07-10 (sync: ADR-0006 polyglot; public OSS; S0.9 before S1)  
+> **Latest audit:** [mvp-readiness-audit-2026-07-10.md](../evidence/mvp-readiness-audit-2026-07-10.md)  
 > **Related:** [ADR-0001](../adr/0001-platform-foundation.md),
 > [ADR-0002](../adr/0002-cloud-run-execution.md),
 > [ADR-0003](../adr/0003-s0-runtime-and-interim-worker.md) (D5 superseded),
@@ -387,7 +388,7 @@ block S1.
 
 ## 9. First PR checklist (`scaffold: vela-app workspace + local docker stack`)
 
-On branch `plan/local-docker-app-scaffold`:
+On branch `main` (merged 2026-07-10 from `plan/local-docker-app-scaffold`):
 
 1. [x] Create `vela-app/` tree + pnpm workspace + Node 22
 2. [x] Create `deploy/local/compose.yaml` (postgres, migrate, api, worker, console)

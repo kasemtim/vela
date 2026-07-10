@@ -14,7 +14,9 @@
 
 > **Superseded in part (2026-07-10):** [ADR-0006](../adr/0006-polyglot-runtime-and-oss-foundation.md) —
 > primary API is **Go** at `vela-app/apps/api/`; legacy Fastify at `apps/api-legacy-node/`.
-> See **§Current baseline** below for paths that changed since this audit.
+> See **§Current baseline** below for paths that changed since this audit.  
+> **Latest verification:** [mvp-readiness-audit-2026-07-10.md](mvp-readiness-audit-2026-07-10.md)
+> (post-public launch; containerized `make test-all`).
 
 ## Executive summary
 

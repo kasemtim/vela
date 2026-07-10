@@ -1,6 +1,7 @@
 # API / CLI / Console parity matrix
 
-> **Status:** living stub — **As of:** 2026-07-09  
+> **Status:** living stub — **As of:** 2026-07-10  
+> **Verified:** [mvp-readiness-audit-2026-07-10.md](../evidence/mvp-readiness-audit-2026-07-10.md) — 1/11 rows
 > **Authority:** [vela-console-ux.md](vela-console-ux.md) (console routes),
 > [vela-implementation-readiness.md §7](vela-implementation-readiness.md) (API),
 > [local-docker-implementation-plan.md](local-docker-implementation-plan.md) (slices)  

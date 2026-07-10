@@ -26,7 +26,7 @@
 | [spec/vela-implementation-readiness.md](spec/vela-implementation-readiness.md) | 2026-07-09 | Gates A–D + slices; §12 UI inventory |
 | [spec/vela-console-ux.md](spec/vela-console-ux.md) | 2026-07-10 | **Console UX contract** (behaviour; visual → mockup cookbook) |
 | [spec/cloud-run-plan.md](spec/cloud-run-plan.md) | 2026-07-09 | Dual-track plan; Exp1–3; §8 approval UX |
-| [spec/local-docker-implementation-plan.md](spec/local-docker-implementation-plan.md) | 2026-07-09 | Local-all-Docker; **`vela-app/`**; MVP + S0.9 |
+| [spec/local-docker-implementation-plan.md](spec/local-docker-implementation-plan.md) | 2026-07-10 | Local-all-Docker; **`vela-app/`**; MVP + S0.9 |
 | [spec/security-parity-implementation-plan.md](spec/security-parity-implementation-plan.md) | 2026-07-09 | **Executable** security uplift (S0.9, CI gates) |
 | [spec/security-baseline-v1.md](spec/security-baseline-v1.md) | 2026-07-09 | Customer/operator security baseline (Gate B) |
 | [spec/api-cli-console-parity.md](spec/api-cli-console-parity.md) | 2026-07-09 | Parity matrix stub (Console ↔ API ↔ CLI) |
@@ -37,7 +37,8 @@
 | [spec/backend/](spec/backend/README.md) | 2026-07-09 | **DRAFT** — API implementation spec |
 | [spec/openapi/](spec/openapi/README.md) | 2026-07-09 | **DRAFT** — OpenAPI strategy (S1) |
 | [evidence/README.md](evidence/README.md) | 2026-07-09 | Proof registry (PROVEN / DESIGNED / BLOCKED) |
-| [evidence/s0-scaffold-audit-2026-07-09.md](evidence/s0-scaffold-audit-2026-07-09.md) | 2026-07-09 | S0 + MVP gap audit |
+| [evidence/s0-scaffold-audit-2026-07-09.md](evidence/s0-scaffold-audit-2026-07-09.md) | 2026-07-09 | S0 + MVP gap audit (historical; see 2026-07-10) |
+| [evidence/mvp-readiness-audit-2026-07-10.md](evidence/mvp-readiness-audit-2026-07-10.md) | 2026-07-10 | **Latest** — post-public; S0 ✅, MVP ⏳, S0.9 blocks S1 |
 | [evidence/s0-security-review-2026-07-09.md](evidence/s0-security-review-2026-07-09.md) | 2026-07-09 | S0 security review → remediated by ADR-0005 |
 | [contracts/](contracts/) | 2026-07-10 | **SSOT** — JSON Schema + [README](contracts/README.md) |
 
@@ -69,10 +70,10 @@
 
 ## Gate narrative (summary)
 
-| Gate | State (2026-07-09) |
+| Gate | State (2026-07-10) |
 |---|---|
 | A — Local implementation ready | ✅ PASS |
-| B — Integration ready | ⏳ NOT YET (+ security baseline S0.9) |
+| B — Integration ready (MVP) | ⏳ NOT YET — [mvp-readiness-audit](evidence/mvp-readiness-audit-2026-07-10.md) |
 | C — Cloud PoC ready | ⛔ BLOCKED (needs GCP) |
 | D — Production ready | ⛔ BLOCKED |
 
@@ -98,4 +99,5 @@
 - **2026-07-10:** Canvas mobile viewport — 390px frame, bottom nav, 9 critical screens, goal line in toolbar
 - **2026-07-10:** Domain-first naming — `apps/api` (Go), legacy `*-legacy-node`; ADR-0006 §6
 - **2026-07-10:** ADR-0006 polyglot — Go API/CLI/orchestrator, Node render worker, contract SSOT
-- **2026-07-10:** Public-readiness pass — archive pre-Vela docs; demo operator names; containerized tests
+- **2026-07-10:** Public launch — repo public; `main` protected; merge `plan/local-docker-app-scaffold`
+- **2026-07-10:** MVP readiness audit — S0 complete, S0.9 blocks S1, Gate B not started

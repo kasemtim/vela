@@ -1,9 +1,9 @@
 # Vela — Project Context
 
 > **Status:** living  
-> **As of:** 2026-07-09  
+> **As of:** 2026-07-10  
 > **Last product evidence:** 2026-06-07 (local Thai render proof)  
-> **Last doc sync:** 2026-07-10 (`plan/local-docker-app-scaffold`, ADR-0006 polyglot)
+> **Last doc sync:** 2026-07-10 (public OSS launch; MVP readiness audit)
 
 ## What this is
 
@@ -37,10 +37,10 @@ Historical / superseded: [docs/archive/](docs/archive/README.md) (pre-Vela snaps
 
 ## PoC status (gate narrative)
 
-| Gate | Meaning | State (as of 2026-07-09) |
+| Gate | Meaning | State (as of 2026-07-10) |
 |---|---|---|
 | **A** — Local implementation ready | Architecture, schemas, runnable local proof | ✅ PASS |
-| **B** — Integration ready | Contract/idempotency/webhook/visual tests, audit chain, **security baseline v1** | ⏳ NOT YET (needs S0.9 + implementation evidence) |
+| **B** — Integration ready | Contract/idempotency/webhook/visual tests, audit chain, **security baseline v1** | ⏳ NOT YET (~5% product scope; S0.9 + S1–S7) |
 | **C** — Cloud PoC ready | linux/amd64 render, IAM/VPC, cancel/retry on GCP | ⛔ BLOCKED (needs GCP proof environment) |
 | **D** — Production ready | Gate C + load, security, DR, runbooks, cost ceiling | ⛔ BLOCKED |
 
@@ -91,13 +91,15 @@ runnable product source under `docs/` or `spikes/`.
 **D11 superseded** by [ADR-0005](docs/adr/0005-security-parity-across-environments.md)
 (D13–D20: security parity local = Cloud Run / SaaS policy).
 D7 deferred (S1/S2). D8 HyperFrames pin deferred until S5.
-S0 scaffold exists; **Slice S0.9 (security uplift) blocks S1**.
+S0 scaffold **complete** (containerized `make test-all`); **Slice S0.9 blocks S1**.
+Repo is **public** on GitHub (`kasemtim/vela`); `main` is branch-protected.
 
 **UX / cookbooks:** [docs/spec/vela-console-ux.md](docs/spec/vela-console-ux.md) (behaviour),
 [docs/cookbooks/console-ui-mockup.md](docs/cookbooks/console-ui-mockup.md) (visual SSOT — Canvas EN/TH, dark/light),
 [docs/cookbooks/](docs/cookbooks/).
 
-**Latest audits (2026-07-09):** [S0 scaffold + MVP gaps](docs/evidence/s0-scaffold-audit-2026-07-09.md),
+**Latest audits (2026-07-10):** [MVP readiness](docs/evidence/mvp-readiness-audit-2026-07-10.md),
+[S0 scaffold + MVP gaps](docs/evidence/s0-scaffold-audit-2026-07-09.md),
 [security review](docs/evidence/s0-security-review-2026-07-09.md),
 [security parity plan](docs/spec/security-parity-implementation-plan.md),
 [security baseline v1](docs/spec/security-baseline-v1.md).
