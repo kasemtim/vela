@@ -93,4 +93,4 @@
 - Doc consistency pass (Paige audit fixes): parity routes, readiness sync, baseline current/target
 - Paige round-2 nits: `.env.example`, local-dev goal tone, readiness RBAC footnote
 - Policy scaffold: `vela-app/policies/`
-- **2026-07-10:** Canvas mockup SSOT cookbook; dual theme + EN/TH; wireframes superseded
+- **2026-07-10:** Canvas theme fix — isolated Vela preview frame; cookbook architecture section
